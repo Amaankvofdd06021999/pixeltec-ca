@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en" class="dark"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixeltec - AI Services &amp; Pricing</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style id="aura-editor-visibility-style">.invisible { visibility: hidden !important; }
+</style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+body {
+font-family: 'Inter', sans-serif;
+background-color: #05080A;
+}
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+@keyframes reveal { from { opacity: 0; transform: translateY(20px); filter: blur(8px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }.reveal-on-scroll { animation: reveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-play-state: paused; }.reveal-on-scroll.is-visible { animation-play-state: running; }
+@keyframes marquee-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }.animate-marquee { display: flex; width: fit-content; animation: marquee-scroll 80s linear infinite; }.group\/footer:hover.animate-marquee { animation-play-state: paused; }
+</style>
+<link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist">.font-geist { font-family: 'Geist', sans-serif !important; }
+</style><link id="all-fonts-link-font-roboto" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-roboto">.font-roboto { font-family: 'Roboto', sans-serif !important; }</style><link id="all-fonts-link-font-montserrat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-montserrat">.font-montserrat { font-family: 'Montserrat', sans-serif !important; }</style><link id="all-fonts-link-font-poppins" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-poppins">.font-poppins { font-family: 'Poppins', sans-serif !important; }</style><link id="all-fonts-link-font-playfair" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&amp;display=swap"><style id="all-fonts-style-font-playfair">.font-playfair { font-family: 'Playfair Display', serif !important; }</style><link id="all-fonts-link-font-instrument-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-instrument-serif">.font-instrument-serif { font-family: 'Instrument Serif', serif !important; }</style><link id="all-fonts-link-font-merriweather" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&amp;display=swap"><style id="all-fonts-style-font-merriweather">.font-merriweather { font-family: 'Merriweather', serif !important; }</style><link id="all-fonts-link-font-bricolage" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-bricolage">.font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }</style><link id="all-fonts-link-font-jakarta" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-jakarta">.font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif !important; }</style><link id="all-fonts-link-font-manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-manrope">.font-manrope { font-family: 'Manrope', sans-serif !important; }</style><link id="all-fonts-link-font-space-grotesk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-space-grotesk">.font-space-grotesk { font-family: 'Space Grotesk', sans-serif !important; }</style><link id="all-fonts-link-font-work-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-work-sans">.font-work-sans { font-family: 'Work Sans', sans-serif !important; }</style><link id="all-fonts-link-font-pt-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-pt-serif">.font-pt-serif { font-family: 'PT Serif', serif !important; }</style><link id="all-fonts-link-font-geist-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist-mono">.font-geist-mono { font-family: 'Geist Mono', monospace !important; }</style><link id="all-fonts-link-font-space-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-space-mono">.font-space-mono { font-family: 'Space Mono', monospace !important; }</style><link id="all-fonts-link-font-quicksand" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-quicksand">.font-quicksand { font-family: 'Quicksand', sans-serif !important; }</style><link id="all-fonts-link-font-nunito" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-nunito">.font-nunito { font-family: 'Nunito', sans-serif !important; }</style><link id="all-fonts-link-font-newsreader" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..800&amp;display=swap"><style id="all-fonts-style-font-newsreader">.font-newsreader { font-family: 'Newsreader', serif !important; }</style><link id="all-fonts-link-font-google-sans-flex" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-google-sans-flex">.font-google-sans-flex { font-family: 'Google Sans Flex', sans-serif !important; }</style><link id="all-fonts-link-font-oswald" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-oswald">.font-oswald { font-family: 'Oswald', sans-serif !important; }</style><link id="all-fonts-link-font-dm-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-dm-sans">.font-dm-sans { font-family: 'DM Sans', sans-serif !important; }</style></head> <body class="bg-[#05080A] min-h-screen flex flex-col overflow-x-hidden selection:bg-[#c6f91f]/30 selection:text-[#c6f91f] text-white/70"> 
+
+<!-- Navigation -->
+<header class="border-dashed sticky bg-[#05080A]/90 w-full z-50 top-0 backdrop-blur-md border-b border-white/10">
+    <div class="grid grid-cols-12 h-16 sm:h-20 max-w-[1920px] mx-auto w-full">
+        <!-- Left Links -->
+        <div class="col-span-4 hidden md:flex items-center">
+            <a href="#services" class="flex items-center justify-center hover:text-white transition-colors border-dashed text-xs font-medium tracking-wide font-geist h-full border-white/10 border-r pr-8 pl-8"> SERVICES </a>
+            <a href="pricing.html" class="flex items-center justify-center hover:text-white transition-colors border-dashed text-xs font-medium tracking-wide font-geist h-full border-white/10 border-r pr-8 pl-8">PRICING</a>
+            <a href="index.html#work" class="h-full px-8 flex items-center justify-center text-xs font-medium tracking-wide hover:text-white transition-colors border-r border-dashed border-white/10 font-geist">WORK</a>
+        </div>
+        <!-- Mobile Menu Trigger -->
+        <div class="col-span-2 md:hidden flex items-center pl-6 border-r border-dashed border-white/10">
+            <button id="mobile-menu-btn" class="focus:outline-none" aria-label="Toggle mobile menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-white"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <!-- Logo Center -->
+        <div class="col-span-8 md:col-span-4 flex relative items-center justify-center">
+            <a href="#" class="inline-flex items-center justify-center gap-2">
+                <div class="w-6 h-6 bg-[#c6f91f] rounded-sm flex items-center justify-center text-black">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><path d="m9 12 2 2 4-4"></path></svg>
+                </div>
+                <span class="text-lg font-semibold text-white tracking-tight font-geist">Pixeltec</span>
+            </a>
+        </div>
+        <!-- Right Links -->
+        <div class="col-span-2 md:col-span-4 flex items-center justify-end">
+            <a href="about.html" class="hidden md:flex items-center justify-center hover:text-white transition-colors border-dashed text-xs font-medium tracking-wide font-geist h-full border-white/10 border-r border-l pr-8 pl-8">ABOUT</a>
+            <a href="#" class="h-full w-full md:w-auto px-8 flex items-center justify-center text-xs font-bold tracking-wide text-[#05080A] bg-white hover:bg-[#c6f91f] transition-colors gap-2 font-geist uppercase"> Book Discovery </a>
+        </div>
+    </div>
+</header>
+
+<!-- Mobile Menu Dropdown -->
+<div id="mobile-menu" class="hidden md:hidden fixed top-20 left-0 right-0 bg-[#05080A]/95 backdrop-blur-lg border-b border-white/10 z-40 overflow-hidden transition-all duration-300">
+    <nav class="flex flex-col">
+        <a href="#services" class="px-6 py-4 text-sm font-medium tracking-wide text-white/70 hover:text-white hover:bg-white/5 transition-colors border-b border-dashed border-white/10 font-geist">SERVICES</a>
+        <a href="pricing.html" class="px-6 py-4 text-sm font-medium tracking-wide text-white/70 hover:text-white hover:bg-white/5 transition-colors border-b border-dashed border-white/10 font-geist">PRICING</a>
+        <a href="index.html#work" class="px-6 py-4 text-sm font-medium tracking-wide text-white/70 hover:text-white hover:bg-white/5 transition-colors border-b border-dashed border-white/10 font-geist">WORK</a>
+        <a href="about.html" class="px-6 py-4 text-sm font-medium tracking-wide text-white/70 hover:text-white hover:bg-white/5 transition-colors border-b border-dashed border-white/10 font-geist">ABOUT</a>
+        <a href="#" class="px-6 py-4 text-sm font-bold tracking-wide text-[#05080A] bg-[#c6f91f] hover:bg-white transition-colors font-geist">BOOK DISCOVERY</a>
+    </nav>
+</div> 
+
+<!-- Main Content Wrapper -->
+<main class="flex-grow flex flex-col w-full max-w-[1920px] mx-auto border-dashed border-l border-r border-white/10"> 
+    
+    <!-- Hero Section --> 
+    <div class="border-dashed border-white/10 border-b relative overflow-hidden"> 
+         <!-- Green Aura Background Effect -->
+         <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-[600px] h-[600px] bg-[#c6f91f]/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+        
+        <div class="text-center max-w-4xl z-10 mr-auto ml-auto pt-24 pr-6 pb-20 pl-6 relative">
+             <div class="flex items-center justify-center gap-2 mb-8"> 
+                <span class="flex h-1.5 w-1.5 rounded-full bg-[#c6f91f] animate-pulse"></span> 
+                <p class="text-[#c6f91f] font-mono text-[10px] tracking-widest uppercase font-geist reveal-on-scroll"> What We Build </p> 
+            </div> 
+            <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-[1.05] font-medium text-white tracking-tighter font-geist mb-8 reveal-on-scroll">
+                We help product teams integrate AI into <span class="text-white/40">existing applications.</span>
+            </h1>
+            <p class="text-lg md:text-xl leading-relaxed font-light font-geist text-white/70 reveal-on-scroll max-w-2xl mx-auto">
+                From initial exploration to production deployment. Every engagement is tailored to where you are in your AI journey.
+            </p>
+        </div>
+    </div>
+
+    <!-- Category 1: Discovery & Strategy -->
+    <section id="services" class="border-dashed bg-[#05080A] border-white/10 border-b pt-24 pb-24">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="mb-16">
+                 <div class="flex items-center gap-3 mb-4"> 
+                    <span class="uppercase text-xs font-semibold text-[#c6f91f] tracking-widest font-geist"> 01. Discovery &amp; Strategy </span> 
+                </div> 
+                <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white font-light tracking-tighter mb-4 font-geist reveal-on-scroll"> Start with data, not hype. </h2> 
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Service 1.1 -->
+                <div class="border border-white/10 p-8 rounded-lg bg-white/[0.02] hover:border-white/20 transition-all reveal-on-scroll flex flex-col">
+                    <h3 class="text-white text-xl font-medium mb-2 font-geist reveal-on-scroll">AI Opportunity Audit</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed font-geist mb-6 reveal-on-scroll">You have a product. You're not sure where AI fits. We analyze your application to identify high-impact opportunities.</p>
+                    
+                    <div class="space-y-4 mb-8 flex-1">
+                        <div class="text-xs uppercase tracking-widest text-slate-500 font-semibold mb-2">What's Included</div>
+                        <ul class="space-y-2">
+                             <li class="flex items-start gap-3 text-sm text-slate-300 font-geist"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c6f91f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Product walkthrough &amp; journey analysis</li>
+                             <li class="flex items-start gap-3 text-sm text-slate-300 font-geist"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c6f91f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Effort vs. impact prioritization matrix</li>
+                             <li class="flex items-start gap-3 text-sm text-slate-300 font-geist"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c6f91f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5"><polyline points="20 6 9 17 4 12"></polyline></svg> 3 prototype concepts with wireframes</li>
+                        </ul>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 mb-6 pt-6 border-t border-white/5">
+                        <span class="text-xs bg-white/5 border border-white/10 px-2 py-1 rounded text-slate-400 font-geist">5-7 Days</span>
+                         <span class="text-xs bg-white/5 border border-white/10 px-2 py-1 rounded text-slate-400 font-geist">$4k - $6k</span>
+                    </div>
+                    
+                    <button class="w-full py-3 border border-white/10 rounded text-sm font-medium text-white hover:bg-white/5 transition-colors font-geist group flex items-center justify-center gap-2 reveal-on-scroll">
+                        Book Audit Call
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-0.5 transition-transform"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Service 1.2 -->
+                <div class="border border-white/10 p-8 rounded-lg bg-white/[0.02] hover:border-white/20 transition-all reveal-on-scroll flex flex-col">
+                    <h3 class="text-white text-xl font-medium mb-2 font-geist reveal-on-scroll">Technical Feasibility Assessment</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed font-geist mb-6 reveal-on-scroll">You have an AI idea. You need to know if it's buildable. We evaluate your concept against constraints and data.</p>
+                    
+                    <div class="space-y-4 mb-8 flex-1">
+                        <div class="text-xs uppercase tracking-widest text-slate-500 font-semibold mb-2">What's Included</div>
+                        <ul class="space-y-2">
+                             <li class="flex items-start gap-3 text-sm text-slate-300 font-geist"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c6f91f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Technical architecture review</li>
+                             <li class="flex items-start gap-3 text-sm text-slate-300 font-geist"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c6f91f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Data availability &amp; quality assessment</li>
+                             <li class="flex items-start gap-3 text-sm text-slate-300 font-geist"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c6f91f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Build vs. Buy analysis</li>
+                        </ul>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 mb-6 pt-6 border-t border-white/5">
+                        <span class="text-xs bg-white/5 border border-white/10 px-2 py-1 rounded text-slate-400 font-geist">1-2 Weeks</span>
+                         <span class="text-xs bg-white/5 border border-white/10 px-2 py-1 rounded text-slate-400 font-geist">$6k - $10k</span>
+                    </div>
+                    
+                    <button class="w-full py-3 border border-white/10 rounded text-sm font-medium text-white hover:bg-white/5 transition-colors font-geist group flex items-center justify-center gap-2 reveal-on-scroll">
+                        Book Assessment Call
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-0.5 transition-transform"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category 2: Rapid Prototyping -->
+    <section class="border-dashed bg-[#05080A] border-white/10 border-b pt-24 pb-24 relative overflow-hidden">
+        <div class="absolute top-1/2 left-0 -translate-y-1/2 -translate-x-1/4 w-[800px] h-[800px] bg-[#c6f91f]/5 rounded-full blur-[100px] pointer-events-none z-0"></div>
+
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="mb-16">
+                 <div class="flex items-center gap-3 mb-4"> 
+                    <span class="uppercase text-xs font-semibold text-[#c6f91f] tracking-widest font-geist"> 02. Rapid Prototyping </span> 
+                </div> 
+                <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white font-light tracking-tighter mb-4 font-geist reveal-on-scroll"> Validate with code. </h2> 
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Service 2.1 (Highlighted) -->
+                <div class="lg:col-span-2 border border-[#c6f91f]/40 p-10 rounded-lg bg-[#c6f91f]/5 relative reveal-on-scroll flex flex-col md:flex-row gap-8">
+                    <div class="absolute top-0 right-0 bg-[#c6f91f] text-black text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-bl rounded-tr-lg font-geist">Signature Offering</div>
+                    
+                    <div class="flex-1">
+                        <h3 class="text-white text-2xl font-medium mb-2 font-geist reveal-on-scroll">2-Week Prototype Sprint</h3>
+                        <p class="text-sm text-white/80 leading-relaxed font-geist mb-6 reveal-on-scroll">You have a hypothesis. We build a working AI prototype in 14 days so you can test it with real users. No mockups, actual working code.</p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+                            <div>
+                                <div class="text-[10px] uppercase tracking-widest text-[#c6f91f] font-bold mb-3">Days 1-3: Define</div>
+                                <ul class="space-y-1 text-sm text-white/70 font-geist">
+                                    <li>• User story mapping</li>
+                                    <li>• Tech approach selection</li>
+                                    <li>• Scope lock</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="text-[10px] uppercase tracking-widest text-[#c6f91f] font-bold mb-3">Days 4-10: Build</div>
+                                <ul class="space-y-1 text-sm text-white/70 font-geist">
+                                    <li>• Core functionality</li>
+                                    <li>• AI model integration</li>
+                                    <li>• UI/UX implementation</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="md:w-64 flex flex-col justify-between border-l border-white/10 md:pl-8 pt-8 md:pt-0 border-t md:border-t-0">
+                         <div>
+                            <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold mb-2">Deliverables</div>
+                             <ul class="space-y-2 mb-6">
+                                 <li class="flex items-center gap-2 text-sm text-white font-geist"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Functional AI App</li>
+                                 <li class="flex items-center gap-2 text-sm text-white font-geist"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Source Code</li>
+                                 <li class="flex items-center gap-2 text-sm text-white font-geist"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Hosted Demo</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <div class="mb-4">
+                                <span class="text-2xl font-light text-white font-geist block">$12k - $18k</span>
+                                <span class="text-xs text-white/50 font-geist">2 Weeks Timeline</span>
+                            </div>
+                            <button class="w-full py-3 bg-[#c6f91f] rounded text-sm font-medium text-black hover:bg-[#b0e010] transition-colors font-geist reveal-on-scroll">
+                                Book Sprint Call
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2.2 -->
+                <div class="border border-white/10 p-8 rounded-lg bg-white/[0.02] hover:border-white/20 transition-all reveal-on-scroll flex flex-col">
+                    <h3 class="text-white text-xl font-medium mb-2 font-geist reveal-on-scroll">Extended Sprint</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed font-geist mb-6 reveal-on-scroll">For complex features needing extra iteration, multiple AI models, or sophisticated UI.</p>
+                    
+                    <div class="space-y-4 mb-8 flex-1">
+                        <ul class="space-y-2">
+                             <li class="flex items-start gap-3 text-sm text-slate-300 font-geist"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c6f91f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Multiple model testing</li>
+                             <li class="flex items-start gap-3 text-sm text-slate-300 font-geist"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c6f91f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5"><polyline points="20 6 9 17 4 12"></polyline></svg> User testing sessions</li>
+                             <li class="flex items-start gap-3 text-sm text-slate-300 font-geist"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c6f91f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Edge case handling</li>
+                        </ul>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 mb-6 pt-6 border-t border-white/5">
+                        <span class="text-xs bg-white/5 border border-white/10 px-2 py-1 rounded text-slate-400 font-geist">3-4 Weeks</span>
+                         <span class="text-xs bg-white/5 border border-white/10 px-2 py-1 rounded text-slate-400 font-geist">$20k - $30k</span>
+                    </div>
+                    
+                    <button class="w-full py-3 border border-white/10 rounded text-sm font-medium text-white hover:bg-white/5 transition-colors font-geist reveal-on-scroll">
+                        Book Extended Sprint
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category 3: Production -->
+    <section class="border-dashed bg-[#05080A] border-white/10 border-b pt-24 pb-24">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="mb-16">
+                 <div class="flex items-center gap-3 mb-4"> 
+                    <span class="uppercase text-xs font-semibold text-[#c6f91f] tracking-widest font-geist"> 03. Production Implementation </span> 
+                </div> 
+                <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white font-light tracking-tighter mb-4 font-geist reveal-on-scroll"> Scale with confidence. </h2> 
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Service 3.1 -->
+                <div class="border border-white/10 p-8 rounded-lg bg-white/[0.02] hover:border-white/20 transition-all reveal-on-scroll flex flex-col">
+                    <h3 class="text-white text-xl font-medium mb-2 font-geist reveal-on-scroll">AI Feature Development</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed font-geist mb-6 reveal-on-scroll">From validated prototype to production-ready feature. We build for scale, security, and real-world usage.</p>
+                    
+                    <div class="space-y-4 mb-8 flex-1">
+                        <div class="text-xs uppercase tracking-widest text-slate-500 font-semibold mb-2">Scope</div>
+                        <ul class="space-y-2">
+                             <li class="flex items-start gap-3 text-sm text-slate-300 font-geist"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c6f91f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Production Architecture &amp; Security</li>
+                             <li class="flex items-start gap-3 text-sm text-slate-300 font-geist"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c6f91f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Backend AI Pipeline Development</li>
+                             <li class="flex items-start gap-3 text-sm text-slate-300 font-geist"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c6f91f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Load testing &amp; Team Training</li>
+                        </ul>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 mb-6 pt-6 border-t border-white/5">
+                        <span class="text-xs bg-white/5 border border-white/10 px-2 py-1 rounded text-slate-400 font-geist">4-8 Weeks</span>
+                         <span class="text-xs bg-white/5 border border-white/10 px-2 py-1 rounded text-slate-400 font-geist">$35k - $80k</span>
+                    </div>
+                    
+                    <button class="w-full py-3 border border-white/10 rounded text-sm font-medium text-white hover:bg-white/5 transition-colors font-geist reveal-on-scroll">
+                        Book Implementation
+                    </button>
+                </div>
+
+                <!-- Service 3.2 -->
+                <div class="border border-white/10 p-8 rounded-lg bg-white/[0.02] hover:border-white/20 transition-all reveal-on-scroll flex flex-col">
+                    <h3 class="text-white text-xl font-medium mb-2 font-geist reveal-on-scroll">Full Product AI Integration</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed font-geist mb-6 reveal-on-scroll">End-to-end AI transformation. For products that need multiple cohesive AI features, not just bolt-ons.</p>
+                    
+                    <div class="space-y-4 mb-8 flex-1">
+                        <div class="text-xs uppercase tracking-widest text-slate-500 font-semibold mb-2">Scope</div>
+                        <ul class="space-y-2">
+                             <li class="flex items-start gap-3 text-sm text-slate-300 font-geist"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c6f91f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Unified AI Strategy &amp; Architecture</li>
+                             <li class="flex items-start gap-3 text-sm text-slate-300 font-geist"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c6f91f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Multi-feature development (Core + Secondary)</li>
+                             <li class="flex items-start gap-3 text-sm text-slate-300 font-geist"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c6f91f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Cross-feature intelligence</li>
+                        </ul>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 mb-6 pt-6 border-t border-white/5">
+                        <span class="text-xs bg-white/5 border border-white/10 px-2 py-1 rounded text-slate-400 font-geist">3-5 Months</span>
+                         <span class="text-xs bg-white/5 border border-white/10 px-2 py-1 rounded text-slate-400 font-geist">$100k - $250k+</span>
+                    </div>
+                    
+                    <button class="w-full py-3 border border-white/10 rounded text-sm font-medium text-white hover:bg-white/5 transition-colors font-geist reveal-on-scroll">
+                        Book Strategy Call
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category 4: Specialized -->
+    <section class="border-dashed bg-[#05080A] border-white/10 border-b pt-24 pb-24">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="mb-16">
+                 <div class="flex items-center gap-3 mb-4"> 
+                    <span class="uppercase text-xs font-semibold text-[#c6f91f] tracking-widest font-geist"> 04. Specialized Services </span> 
+                </div> 
+                <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white font-light tracking-tighter mb-4 font-geist reveal-on-scroll"> Solve specific problems. </h2> 
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Specialized 1 -->
+                <div class="border border-white/10 p-6 rounded hover:border-white/20 transition-colors bg-[#0B0F13] reveal-on-scroll">
+                    <h4 class="text-white font-medium mb-2 font-geist text-lg">AI Sandbox Environment</h4>
+                    <p class="text-sm text-slate-400 font-geist mb-4 h-20 reveal-on-scroll">Test AI features without touching production. A functional replica of your app in an isolated environment.</p>
+                    <div class="flex items-baseline justify-between pt-4 border-t border-white/5">
+                        <span class="text-xs text-[#c6f91f]">Custom Scoping</span>
+                        <a href="#" class="text-xs text-white underline decoration-dashed hover:text-[#c6f91f] transition-colors">Book Sandbox →</a>
+                    </div>
+                </div>
+                <!-- Specialized 2 -->
+                <div class="border border-white/10 p-6 rounded hover:border-white/20 transition-colors bg-[#0B0F13] reveal-on-scroll">
+                    <h4 class="text-white font-medium mb-2 font-geist text-lg">AI UX Design Sprint</h4>
+                    <p class="text-sm text-slate-400 font-geist mb-4 h-20 reveal-on-scroll">Design AI interactions users understand. Prompt design, error states, and progressive disclosure.</p>
+                    <div class="flex items-baseline justify-between pt-4 border-t border-white/5">
+                        <span class="text-xs text-[#c6f91f]">$15k - $25k</span>
+                        <a href="#" class="text-xs text-white underline decoration-dashed hover:text-[#c6f91f] transition-colors">Book Design Sprint →</a>
+                    </div>
+                </div>
+                <!-- Specialized 3 -->
+                <div class="border border-white/10 p-6 rounded hover:border-white/20 transition-colors bg-[#0B0F13] reveal-on-scroll">
+                    <h4 class="text-white font-medium mb-2 font-geist text-lg">AI Feature Rescue</h4>
+                    <p class="text-sm text-slate-400 font-geist mb-4 h-20 reveal-on-scroll">Launched an AI feature that's underperforming? We diagnose prompt issues, model selection, and fix it.</p>
+                    <div class="flex items-baseline justify-between pt-4 border-t border-white/5">
+                        <span class="text-xs text-[#c6f91f]">$15k - $40k</span>
+                        <a href="#" class="text-xs text-white underline decoration-dashed hover:text-[#c6f91f] transition-colors">Book Rescue →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category 5: Support -->
+    <section class="border-dashed bg-[#05080A] border-white/10 border-b pt-24 pb-24">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="mb-10">
+                 <div class="flex items-center justify-center gap-3 mb-4"> 
+                    <span class="uppercase text-xs font-semibold text-[#c6f91f] tracking-widest font-geist"> 05. Support </span> 
+                </div> 
+                <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white font-light tracking-tighter mb-4 font-geist reveal-on-scroll"> Stay ahead. </h2> 
+                <p class="text-white/70 font-geist max-w-lg mx-auto reveal-on-scroll">Dedicated hours for maintenance, optimization, and new features.</p>
+            </div>
+            
+            <div class="inline-grid grid-cols-1 md:grid-cols-3 gap-px bg-white/10 border border-white/10 rounded overflow-hidden text-left">
+                <div class="bg-[#0B0F13] p-8 hover:bg-[#11151a] transition-colors">
+                    <h4 class="text-white font-medium mb-2">Essential</h4>
+                    <p class="text-2xl text-white font-light mb-4 reveal-on-scroll">$8k<span class="text-sm text-slate-500">/mo</span></p>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li>• 20 Hours / month</li>
+                        <li>• Maintenance &amp; minor fixes</li>
+                        <li>• Monthly check-in</li>
+                    </ul>
+                </div>
+                <div class="bg-[#0B0F13] p-8 hover:bg-[#11151a] transition-colors relative">
+                    <div class="absolute top-0 right-0 w-2 h-2 bg-[#c6f91f]"></div>
+                    <h4 class="text-white font-medium mb-2">Growth</h4>
+                    <p class="text-2xl text-white font-light mb-4 reveal-on-scroll">$15k<span class="text-sm text-slate-500">/mo</span></p>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li>• 40 Hours / month</li>
+                        <li>• Feature iterations</li>
+                        <li>• Bi-weekly strategy calls</li>
+                    </ul>
+                </div>
+                <div class="bg-[#0B0F13] p-8 hover:bg-[#11151a] transition-colors">
+                    <h4 class="text-white font-medium mb-2">Scale</h4>
+                    <p class="text-2xl text-white font-light mb-4 reveal-on-scroll">Custom</p>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li>• 80+ Hours / month</li>
+                        <li>• Dedicated allocation</li>
+                        <li>• Embedded workflows</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section id="capabilities" class="border-dashed bg-[#05080A] border-white/10 border-b pt-24 pb-24"> 
+        <div class="max-w-6xl mx-auto px-6"> 
+             <div class="mb-16"> 
+                <div class="flex items-center gap-3 mb-4"> 
+                    <span class="uppercase text-xs font-semibold text-[#c6f91f] tracking-widest font-geist"> Capabilities </span> 
+                </div> 
+                <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white font-light tracking-tighter mb-4 font-geist leading-[1.1] reveal-on-scroll"> What types of AI we implement. </h2> 
+            </div> 
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cap 1 -->
+                <div class="border border-white/10 p-6 rounded hover:border-white/20 transition-colors bg-[#0B0F13] reveal-on-scroll">
+                    <h4 class="text-white font-medium mb-2 font-geist">Conversational AI</h4>
+                    <p class="text-sm text-slate-400 font-geist reveal-on-scroll">Chatbots, assistants, and guided workflows that understand context and multi-turn handling.</p>
+                </div>
+                <!-- Cap 2 -->
+                <div class="border border-white/10 p-6 rounded hover:border-white/20 transition-colors bg-[#0B0F13] reveal-on-scroll">
+                    <h4 class="text-white font-medium mb-2 font-geist">Intelligent Search</h4>
+                    <p class="text-sm text-slate-400 font-geist reveal-on-scroll">Semantic understanding beyond keywords. Personalized recommendations and smart filtering.</p>
+                </div>
+                <!-- Cap 3 -->
+                <div class="border border-white/10 p-6 rounded hover:border-white/20 transition-colors bg-[#0B0F13] reveal-on-scroll">
+                    <h4 class="text-white font-medium mb-2 font-geist">Document Intelligence</h4>
+                    <p class="text-sm text-slate-400 font-geist reveal-on-scroll">Extract, process, and understand documents at scale. Summarization and classification.</p>
+                </div>
+                <!-- Cap 4 -->
+                <div class="border border-white/10 p-6 rounded hover:border-white/20 transition-colors bg-[#0B0F13] reveal-on-scroll">
+                    <h4 class="text-white font-medium mb-2 font-geist">Content Generation</h4>
+                    <p class="text-sm text-slate-400 font-geist reveal-on-scroll">Writing assistance, template-based generation, and content enhancement.</p>
+                </div>
+                <!-- Cap 5 -->
+                <div class="border border-white/10 p-6 rounded hover:border-white/20 transition-colors bg-[#0B0F13] reveal-on-scroll">
+                    <h4 class="text-white font-medium mb-2 font-geist">Workflow Automation</h4>
+                    <p class="text-sm text-slate-400 font-geist reveal-on-scroll">Smart routing, approval automation, and predictive task management.</p>
+                </div>
+                 <!-- Cap 6 -->
+                <div class="border border-white/10 p-6 rounded hover:border-white/20 transition-colors bg-[#0B0F13] reveal-on-scroll">
+                    <h4 class="text-white font-medium mb-2 font-geist">Data Insights</h4>
+                    <p class="text-sm text-slate-400 font-geist reveal-on-scroll">Natural language querying (Text-to-SQL), automated reporting, and trend identification.</p>
+                </div>
+            </div>
+
+            <!-- Tech Stack Mini Section -->
+            <div class="mt-16 pt-16 border-t border-dashed border-white/10">
+                <div class="text-xs uppercase tracking-widest text-slate-500 font-semibold mb-6 text-center">Technology Stack</div>
+                <div class="flex flex-wrap justify-center gap-4 text-sm font-mono text-slate-400">
+                    <span class="px-3 py-1 border border-white/10 rounded bg-white/5">Claude &amp; GPT-4</span>
+                    <span class="px-3 py-1 border border-white/10 rounded bg-white/5">LangChain</span>
+                    <span class="px-3 py-1 border border-white/10 rounded bg-white/5">Pinecone</span>
+                    <span class="px-3 py-1 border border-white/10 rounded bg-white/5">Next.js</span>
+                    <span class="px-3 py-1 border border-white/10 rounded bg-white/5">Python</span>
+                    <span class="px-3 py-1 border border-white/10 rounded bg-white/5">AWS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engagement Process -->
+    <section id="process" class="border-dashed bg-[#05080A] border-white/10 border-b pt-24 pb-24">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="mb-16 text-center">
+                 <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white font-light tracking-tighter mb-4 font-geist reveal-on-scroll"> How it works. </h2> 
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <div class="relative group">
+                    <div class="text-[#c6f91f] text-sm font-mono mb-2">01</div>
+                    <div class="h-px w-full bg-white/10 mb-4 group-hover:bg-[#c6f91f] transition-colors"></div>
+                    <h4 class="text-white font-medium mb-1">Discovery</h4>
+                    <p class="text-xs text-slate-500 reveal-on-scroll">Free 30-min chat to align on goals.</p>
+                </div>
+                <div class="relative group">
+                    <div class="text-[#c6f91f] text-sm font-mono mb-2">02</div>
+                    <div class="h-px w-full bg-white/10 mb-4 group-hover:bg-[#c6f91f] transition-colors"></div>
+                    <h4 class="text-white font-medium mb-1">Proposal</h4>
+                    <p class="text-xs text-slate-500 reveal-on-scroll">Scope, timeline, and fixed investment.</p>
+                </div>
+                <div class="relative group">
+                    <div class="text-[#c6f91f] text-sm font-mono mb-2">03</div>
+                    <div class="h-px w-full bg-white/10 mb-4 group-hover:bg-[#c6f91f] transition-colors"></div>
+                    <h4 class="text-white font-medium mb-1">Kickoff</h4>
+                    <p class="text-xs text-slate-500 reveal-on-scroll">Setup comms and start first sprint.</p>
+                </div>
+                <div class="relative group">
+                    <div class="text-[#c6f91f] text-sm font-mono mb-2">04</div>
+                    <div class="h-px w-full bg-white/10 mb-4 group-hover:bg-[#c6f91f] transition-colors"></div>
+                    <h4 class="text-white font-medium mb-1">Build</h4>
+                    <p class="text-xs text-slate-500 reveal-on-scroll">Iterative dev with regular demos.</p>
+                </div>
+                <div class="relative group">
+                    <div class="text-[#c6f91f] text-sm font-mono mb-2">05</div>
+                    <div class="h-px w-full bg-white/10 mb-4 group-hover:bg-[#c6f91f] transition-colors"></div>
+                    <h4 class="text-white font-medium mb-1">Delivery</h4>
+                    <p class="text-xs text-slate-500 reveal-on-scroll">Docs, training, and source code.</p>
+                </div>
+                <div class="relative group">
+                    <div class="text-[#c6f91f] text-sm font-mono mb-2">06</div>
+                    <div class="h-px w-full bg-white/10 mb-4 group-hover:bg-[#c6f91f] transition-colors"></div>
+                    <h4 class="text-white font-medium mb-1">Support</h4>
+                    <p class="text-xs text-slate-500 reveal-on-scroll">30 days included post-launch support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="border-dashed bg-[#05080A] border-white/10 border-b pt-24 pb-24">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white font-light tracking-tight mb-12 font-geist text-center reveal-on-scroll">Common Questions</h2>
+            
+            <div class="space-y-8">
+                <div>
+                    <h4 class="text-white font-medium mb-2">How do you price projects?</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed reveal-on-scroll">We price based on scope and complexity, not hourly rates. Every proposal includes clear deliverables and fixed investment. No surprise bills.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-2">Can you work with our existing team?</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed reveal-on-scroll">Absolutely. We often work alongside internal engineering and product teams. We integrate into your workflows, not the other way around.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-2">What if the project scope changes?</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed reveal-on-scroll">We handle changes through a simple change request process. If scope expands significantly, we'll discuss timeline and investment adjustments before proceeding.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-8">
+                    <div>
+                         <h4 class="text-white font-medium mb-2">Do you sign NDAs?</h4>
+                        <p class="text-sm text-slate-400 leading-relaxed reveal-on-scroll">Yes, we sign comprehensive NDAs before any discovery conversations. Your IP is protected.</p>
+                    </div>
+                     <div>
+                         <h4 class="text-white font-medium mb-2">What do you need from us?</h4>
+                        <p class="text-sm text-slate-400 leading-relaxed reveal-on-scroll">Access to stakeholders for decisions, system access, and responsiveness to feedback.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA --> 
+    <section class="border-dashed bg-[#05080A] border-white/10 border-b pt-24 pb-24"> 
+        <div class="max-w-4xl mx-auto px-6 text-center"> 
+             <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white font-light tracking-tighter mb-8 font-geist leading-[1.1] reveal-on-scroll"> Ready to start? </h2> 
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                 <button class="w-full sm:w-auto px-8 py-4 bg-[#c6f91f] text-black font-medium tracking-wide text-sm rounded hover:bg-[#b0e010] transition-colors font-geist reveal-on-scroll"> 
+                    Book Discovery Call 
+                </button> 
+                <button class="w-full sm:w-auto px-8 py-4 bg-transparent border border-white/10 text-white font-medium tracking-wide text-sm rounded hover:bg-white/5 transition-colors font-geist reveal-on-scroll"> 
+                    Email hello@pixeltec.io
+                </button> 
+            </div>
+        </div> 
+    </section> 
+
+</main> 
+
+<footer class="border-dashed bg-[#05080A] border-white/10 border-t pt-20 pb-10"> 
+    <div class="max-w-6xl mx-auto w-full flex flex-col font-geist"> 
+        <!-- Top Section: Green --> 
+        <div class="relative bg-[#c6f91f] text-black w-full overflow-hidden border-x border-t border-dashed border-white/10"> 
+            <!-- Grid Pattern Overlay --> 
+            <div class="absolute inset-0 grid grid-cols-4 w-full h-full pointer-events-none"> 
+                <div class="border-r border-dashed border-black/10 h-full"></div> 
+                <div class="border-r border-dashed border-black/10 h-full"></div> 
+                <div class="border-r border-dashed border-black/10 h-full"></div> 
+                <div class="h-full"></div> 
+            </div> 
+            <div class="relative z-10 px-6 py-16 md:px-12 md:py-20 flex flex-col justify-between min-h-[400px]"> 
+                <!-- Large Email Header --> 
+                <a href="mailto:hello@pixeltec.io" class="group flex items-start justify-between w-full mb-24 md:mb-32 reveal-on-scroll">
+                    <span class="text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-none break-all font-semibold tracking-tighter text-center">hi@pixeltec.ca</span> 
+                    <div class="pt-2 md:pt-6"> 
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-10 h-10 md:w-20 md:h-20 transform group-hover:-translate-y-2 group-hover:translate-x-2 transition-transform duration-300"> <path d="M7 7h10v10"></path> <path d="M7 17 17 7"></path> </svg> 
+                    </div> 
+                </a> 
+                <!-- Info Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 md:text-base leading-relaxed z-20 text-sm font-medium relative"> 
+                    <!-- Col 1: Contact --> 
+                    <div class="flex flex-col gap-x-4 gap-y-4"> 
+                        <p class="reveal-on-scroll font-semibold">Vancouver, BC</p> 
+                        <p class="max-w-[200px] text-black/80 reveal-on-scroll"> Helping product teams ship AI features since 2023. </p> 
+                    </div> 
+                    <!-- Col 2: Services --> 
+                    <div class="flex flex-col gap-4"> 
+                        <span class="block text-black/50 font-semibold tracking-tight reveal-on-scroll"> Services </span> 
+                        <div class="flex flex-col gap-2"> 
+                            <a href="#" class="hover:text-black/60 transition-colors reveal-on-scroll"> AI Audits </a> 
+                            <a href="#" class="hover:text-black/60 transition-colors reveal-on-scroll"> Rapid Prototyping </a> 
+                            <a href="#" class="hover:text-black/60 transition-colors reveal-on-scroll"> Implementation </a> 
+                        </div> 
+                    </div> 
+                    <!-- Col 3: Company --> 
+                    <div class="flex flex-col gap-4 gap-x-4 gap-y-4"> 
+                        <span class="block text-black/50 font-semibold tracking-tight reveal-on-scroll"> Company </span> 
+                        <div class="flex flex-col gap-2"> 
+                            <a href="#about" class="hover:text-black/60 transition-colors reveal-on-scroll"> About Us </a> 
+                            <a href="#pricing" class="hover:text-black/60 transition-colors reveal-on-scroll"> Pricing </a> 
+                        </div> 
+                    </div> 
+                    <!-- Col 4: Social --> 
+                    <div class="flex flex-col gap-4"> 
+                        <span class="block text-black/50 font-semibold tracking-tight reveal-on-scroll"> Connect </span> 
+                        <div class="flex flex-col gap-2"> 
+                            <a href="#" class="hover:text-black/60 transition-colors reveal-on-scroll"> LinkedIn </a> 
+                            <a href="#" class="hover:text-black/60 transition-colors reveal-on-scroll"> Twitter </a> 
+                        </div> 
+                    </div> 
+                </div> 
+            </div> 
+        </div> 
+        <!-- Bottom Section: Black --> 
+        <div class="relative bg-[#05080A] text-white w-full overflow-hidden border-x border-b border-dashed border-white/10"> 
+            <!-- Grid Pattern Overlay --> 
+            <div class="absolute inset-0 grid grid-cols-4 w-full h-full pointer-events-none opacity-20"> 
+                <div class="border-r border-dashed border-white/20 h-full"></div> 
+                <div class="border-r border-dashed border-white/20 h-full"></div> 
+                <div class="border-r border-dashed border-white/20 h-full"></div> 
+                <div class="h-full"></div> 
+            </div> 
+            <!-- Massive Brand Text --> 
+            <div class="relative z-10 w-full flex justify-center items-end leading-none select-none pt-12"> 
+                <h1 class="text-[20vw] font-semibold tracking-tighter text-center leading-[0.75] mb-[-0.08em] mix-blend-screen text-white reveal-on-scroll"> PIXELTEC </h1> 
+            </div> 
+        </div> 
+    </div> 
+</footer> 
+
+<script>
+    // Wait for DOM to be fully loaded
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!mobileMenuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+
+            // Close menu when clicking a link
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        // Simple Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    // Add delay based on index if desired, or random, or just sequential
+                    // For robustness, we just add the class
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '50px' });
+
+        // Select elements to animate
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Initialize Icons if using script based approach (though CDN usually handles it automatically)
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+    });
+</script> 
+</body></html>
