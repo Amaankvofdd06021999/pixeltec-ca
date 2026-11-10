@@ -1,0 +1,7 @@
+<svg class="sketch art art-plane" viewBox="0 0 640 560" role="img" aria-label="A paper plane carrying a message" xmlns="http://www.w3.org/2000/svg"><g class="art-ink" fill="none" stroke="#253b78" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <g class="no-draw"><path class="trail" d="M40 470Q130 500 190 440Q244 380 186 352Q130 334 138 392Q156 462 300 372" stroke-width="5"/></g>
+        <g class="letter"><rect x="64" y="120" width="140" height="96" rx="8" fill="#f3df86" stroke-width="5"/><path d="M68 126L134 176L200 126" stroke-width="5"/></g>
+        <g class="clouds" stroke-width="5"><path d="M430 470Q420 440 452 438Q462 410 496 422Q530 412 536 444Q566 448 556 474Z" fill="#e7e7f7"/><path d="M380 96Q374 76 396 74Q404 56 426 64Q448 58 452 80Q470 84 464 100Z" fill="#e7e7f7"/></g>
+        <g class="plane-fly"><g class="plane-body"><path d="M300 372L318 452L366 396Z" fill="#ccd9ed"/><path d="M150 300L548 150L404 430L300 372Z" fill="#faf7ec"/><path d="M300 372L548 150"/></g></g>
+        <g class="floaters"><path class="f1" d="M560 282L565.0 295.0L578 300L565.0 305.0L560 318L555.0 305.0L542 300L555.0 295.0Z" fill="#f3df86" stroke-width="5"/><path class="f2" d="M242 110h24M254 98v24" stroke-width="5"/></g>
+        </g></svg>

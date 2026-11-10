@@ -1,0 +1,15 @@
+<svg class="sketch art art-rocket" viewBox="0 0 640 560" role="img" aria-label="A rocket lifting off" xmlns="http://www.w3.org/2000/svg"><g class="art-ink" fill="none" stroke="#253b78" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <g class="stars"><path class="s1" d="M96 74L102.2 89.8L118 96L102.2 102.2L96 118L89.8 102.2L74 96L89.8 89.8Z" fill="#f3df86" stroke-width="5"/><path class="s2" d="M533 86h26M546 73v26" stroke-width="5"/><path class="s3" d="M566 284L570.5 295.5L582 300L570.5 304.5L566 316L561.5 304.5L550 300L561.5 295.5Z" fill="#faf7ec" stroke-width="5"/><path class="s4" d="M60 300h20M70 290v20" stroke-width="5"/><circle class="s5" cx="470" cy="46" r="7" fill="#eeb4a0" stroke-width="4"/></g>
+        <g class="planet"><circle cx="524" cy="456" r="34" fill="#e7e7f7" stroke-width="5"/><path d="M476 470Q524 498 578 440" stroke-width="5"/></g>
+        <g class="speed"><path d="M150 392L96 446M196 434L150 480M118 344L78 384" stroke-width="5"/></g>
+        <g class="puffs" stroke-width="5"><circle class="p1" cx="150" cy="494" r="26" fill="#faf7ec"/><circle class="p2" cx="196" cy="514" r="18" fill="#faf7ec"/><circle class="p3" cx="108" cy="520" r="14" fill="#faf7ec"/></g>
+        <g class="fly"><g transform="rotate(38 320 280)">
+        <g class="flame"><path d="M282 404Q262 470 320 548Q378 470 358 404Z" fill="#eeb4a0" stroke-width="5"/><path d="M298 404Q290 448 320 496Q350 448 342 404Z" fill="#f3df86" stroke-width="5"/></g>
+        <path d="M262 312Q200 348 204 432L270 392Z" fill="#eeb4a0"/><path d="M378 312Q440 348 436 432L370 392Z" fill="#eeb4a0"/>
+        <path d="M320 44Q232 150 250 330L264 404H376L390 330Q408 150 320 44Z" fill="#faf7ec"/>
+        <path d="M320 44Q278 92 262 150H378Q362 92 320 44Z" fill="#ccd9ed"/>
+        <circle cx="320" cy="226" r="37" fill="#ccd9ed"/><circle cx="320" cy="226" r="22" stroke-width="4"/><g class="no-brush"><path d="M306 216q6-10 18-10" stroke="#faf7ec" stroke-width="5"/></g>
+        <path d="M252 322H388"/><path d="M320 340V404" stroke-width="5"/>
+        <path d="M284 404H356L348 426H292Z" fill="#253b78"/>
+        </g></g>
+        </g></svg>

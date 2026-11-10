@@ -1,0 +1,139 @@
+/* Pixeltec motion layer — original vector choreography, no remote dependencies. */
+.ink-progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 3px;
+  z-index: 80;
+  pointer-events: none;
+  transform-origin: left;
+  background: var(--ink);
+  transform: scaleX(0);
+}
+.motion-enter {
+  transition: opacity 0.7s ease,
+    translate 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.motion-enter.is-waiting {
+  opacity: 0;
+  translate: 0 35px;
+}
+.motion-enter.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+.step-grid article,
+.three-columns article,
+.deliverables article {
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.article-art .sketch {
+  transition: transform 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+}
+.article-card:hover .article-art .sketch {
+  transform: scale(1.06);
+}
+.process-chapter {
+  position: relative;
+}
+.process-chapter:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  bottom: 8%;
+  width: 1px;
+  background: var(--ink);
+  opacity: 0.2;
+  transform-origin: top;
+  transform: scaleY(var(--chapter-progress, 0));
+}
+.process-chapter .chapter-art {
+  transform: translateY(var(--chapter-y, 0px));
+  transition: transform 0.12s linear;
+}
+.story-scene.active[data-scene="1"] .sketch {
+  animation: interface-float 5s ease-in-out infinite;
+}
+.contact-banner .banner-doodle {
+  translate: var(--launch-x, 0px) var(--launch-y, 0px);
+}
+.circle-cta {
+  transition: transform 0.3s, scale 0.35s;
+}
+@keyframes sketch-spark {
+  0%,
+  100% {
+    opacity: 0.6;
+    scale: 0.98;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.03;
+  }
+}
+@keyframes hello-wave {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20%,
+  60% {
+    transform: rotate(-14deg);
+  }
+  40%,
+  80% {
+    transform: rotate(9deg);
+  }
+}
+@keyframes hello-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-2deg);
+  }
+}
+@keyframes happy-foot {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+@keyframes interface-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+.no-motion .motion-enter {
+  opacity: 1;
+  translate: none;
+}
+.no-motion .chapter-art,
+.no-motion .banner-doodle {
+  transform: none !important;
+  translate: none !important;
+}
+@media (max-width: 800px) {
+  .process-chapter:after {
+    display: none;
+  }
+  .process-chapter .chapter-art {
+    transform: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-enter {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}

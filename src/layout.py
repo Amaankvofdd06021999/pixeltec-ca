@@ -1,0 +1,130 @@
+"""The page shell: document head, site header and footer."""
+
+import re
+from html import escape
+from pathlib import Path
+
+from components import arrow, button
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / 'dist'
+DEFAULT_DESCRIPTION = (
+    'Pixeltec is a design and technology studio for brands, digital products, business systems, '
+    'web apps, and motion. Human thinking, thoughtfully built.'
+)
+LOGO = '<span class="logo-flower">✳</span><span class="logo-word">P<i>ix</i>ELTEC</span>'
+# The home page plays a short intro once per browser tab. The head script decides before first paint;
+# src/static/app.js lifts the loader, and CSS hides it on its own if the script never runs.
+LOADER_HEAD = '<script>try{if(!sessionStorage.getItem("pixeltec-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("loading")}catch(e){}</script>'
+LOADER = (
+    '<div class="loader" aria-hidden="true"><div class="loader-words">'
+    '<span class="pxw">SK<i>et</i>CH</span><span class="pxw">PI<i>xe</i>LS</span><span class="pxw">ID<i>ea</i>S</span></div>'
+    '<div class="loader-count" role="presentation">'
+    '<span class="col late"><i>&nbsp;</i><i>1</i></span>'
+    '<span class="col">' + ''.join(f'<i>{d}</i>' for d in range(10)) + '<i>0</i></span>'
+    '<span class="col">' + ''.join(f'<i>{d}</i>' for _ in range(10) for d in range(10)) + '<i>0</i></span>'
+    '<b>%</b>'
+    + '</div><p>Warming up the good ideas</p></div>'
+)
+PAGES = []  # Routes rendered so far, in build order. Written to page-manifest.json.
+
+
+def header(active):
+    links = [
+        ('Work', '/work/'),
+        ('Services', '/services/'),
+        ('Studio', '/studio/'),
+        ('Our process', '/process/'),
+        ('Journal', '/journal/'),
+    ]
+    nav = ''.join(
+        f'<a href="{url}"' + (' aria-current="page"' if active == url else '') + f'>{text}</a>'
+        for text, url in links
+    )
+    return f'''
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+        <a class="logo" href="/" aria-label="Pixeltec home">{LOGO}</a>
+        <nav aria-label="Main navigation" class="desktop-nav">
+            {nav}
+        </nav>
+        {button('Let’s talk',kind='nav-cta')}
+        <button class="menu-toggle" aria-controls="mobile-menu" aria-expanded="false">Menu <span>+</span></button>
+    </header>
+    <nav id="mobile-menu" aria-label="Mobile navigation" hidden>
+        {nav}
+        <a href="/contact/">Let’s talk {arrow()}</a>
+        <a href="/faq/">FAQs</a>
+    </nav>
+    '''
+
+
+def footer():
+    return f'''
+    <footer>
+        <div class="footer-main">
+            <a class="logo" href="/" aria-label="Pixeltec home">{LOGO}</a>
+            <p>Curious minds.<br>Good things in the making.</p>
+            <div>
+                <a href="/services/">Services</a>
+                <a href="/work/">Work</a>
+                <a href="/studio/">Studio</a>
+            </div>
+            <div>
+                <a href="/process/">Our process</a>
+                <a href="/journal/">Journal</a>
+                <a href="/contact/">Contact</a>
+            </div>
+            <div>
+                <a href="/faq/">FAQs</a>
+                <a href="/privacy/">Privacy</a>
+                <a href="mailto:hi@pixeltec.ca">hi@pixeltec.ca {arrow()}</a>
+            </div>
+        </div>
+        <div class="footer-bottom"><span>© <span data-year>2026</span> Pixeltec. A little human, a lot of possibility.</span>
+            <button id="motion-toggle" aria-pressed="false">Motion: on</button>
+            <a href="#top">Back to top ↑</a>
+        </div>
+    </footer>
+    '''
+
+
+def page(slug, title, body, active='', theme='', desc=None, filename=None, noindex=False):
+    """Render one page into dist/.
+
+    Newlines and indentation in templates are removed from the output, so a template line may only
+    break between tags, never inside a run of text. Pass filename to write a file outside the
+    route list, such as 404.html.
+    """
+    url = '/' + slug.strip('/') + '/' if slug else '/'
+    path = DIST / filename if filename else DIST / slug / 'index.html'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    desc = escape(desc or DEFAULT_DESCRIPTION, quote=True)
+    robots = '<meta name="robots" content="noindex">' if noindex else ''
+    # p5.brush re-inks the illustrations (src/static/ink.js). It must load before ink.js.
+    brush = '<script defer src="/assets/brush.js"></script>'
+    html = f'''<!doctype html>
+    <html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="theme-color" content="#e7e7f7">
+        <title>{escape(title)} — Pixeltec</title>
+        <meta name="description" content="{desc}">
+        {robots}
+        <meta property="og:title" content="{escape(title, quote=True)} — Pixeltec">
+        <meta property="og:description" content="{desc}">
+        <link rel="icon" href="/assets/favicon.svg">
+        <link rel="preload" href="/assets/bayon.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="/style.css">
+        {brush}
+        {LOADER_HEAD if theme == "home" else ""}
+        <script defer src="/app.js"></script>
+        <link rel="stylesheet" href="/motion.css"><link rel="stylesheet" href="/art.css">
+        <script defer src="/motion.js"></script><script defer src="/art.js"></script><script defer src="/ink.js"></script>
+    </head>
+    <body class="{theme}" id="top">{LOADER if theme == "home" else ""}{header(active)}<main id="main">{body}</main>{footer()}</body>
+    </html>'''
+    path.write_text(re.sub(r'\n\s*', '', html), encoding='utf-8')
+    if not filename:
+        PAGES.append(url)

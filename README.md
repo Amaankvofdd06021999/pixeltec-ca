@@ -1,0 +1,82 @@
+# Pixeltec — a human-centred design and technology studio
+
+A complete 19-page static agency website with original hand-sketched illustrations, scroll-driven storytelling, and detailed service content. Python 3 generates the site into `dist/`, which you publish on a static host. There are no dependencies to install.
+
+## Build and edit
+
+```sh
+make build    # regenerate dist/ (same as: python3 src/build.py)
+make check    # build, then check markup, links, anchors and the route manifest
+make serve    # build and preview at http://localhost:8080
+make artwork  # re-export the SVGs in artwork/
+make package  # check, export artwork, and write a ZIP to exports/
+```
+
+`dist/` is generated and wiped on every build, so never edit it. It is not tracked in git; run `make build` before deploying, or set that as your host's build command.
+
+| To change | Edit |
+| --- | --- |
+| Service, FAQ and journal copy | `src/content.py` |
+| A page's layout and copy | `src/pages/` (one module per page group) |
+| Shared fragments such as buttons, cards and the call to action | `src/components.py` |
+| Document head, header and footer | `src/layout.py` |
+| Illustrations | `src/illustrations.py` |
+| Styles, scripts, fonts and other assets | `src/static/` (copied into `dist/` as they are) |
+
+Template line breaks are removed from the output, so a line in a template may only break between tags, never inside text. `page-manifest.json` is generated and lists the routes. Open issues and launch tasks are in `docs/BACKLOG.md`.
+
+## Creative direction
+
+| Reference | What we took from it | How Pixeltec uses it |
+| --- | --- | --- |
+| dontboardme.com | One large character anchors the hero. The headline splits around it and a leash trails into the next section. | The computer character sits on the hero's bottom edge. The headline splits left and right of it, and its legs and power cable hang into the next section. |
+| designme.agency | Services as a numbered accordion. Work as split panels with tags, a summary and a large visual. | `service_list()` and `work_cases()` in `src/components.py`. Concept studies replace client case studies, and a "What we explored" list replaces testimonials. |
+| p5-brush.cargo.site | Natural pencil and brush texture. | p5.brush 3.0.0 (standalone build) redraws every line of every illustration with a soft pencil brush, a lighter retrace and a little wobble (`src/static/ink.js`). The clean SVG lines remain as the fallback where WebGL2 is missing. |
+| takke.co, kargul.studio, phionike.com | Plain service descriptions, connected design and engineering, a visible process with AI. | Service detail pages, concept studies and the process page. |
+
+Palette: cream #faf7ec, blue ink #253b78, lavender #e7e7f7, blue #ccd9ed, yellow #f3df86, coral #eeb4a0 and pink #f1dad8.
+
+Type: Bayon for headings and Manrope for everything else. Magic Pixel is used only as a wordmark: bold capitals with one or two middle letters in its pixel script, for the logo (P*ix*ELTEC) and one word in a display heading (ID*ea*S). See `docs/FONTS.md`.
+
+No tilt: buttons, cards, panels and notes sit square to the grid, at rest and on hover. Only the character moves.
+
+## Pages
+
+Home; services overview; five service details (branding, business systems and tools, web and SaaS apps, product design and engineering, video and motion); studio; process; work overview; Orbit and Morrow concept details; FAQs; journal overview; three full journal notes; contact; website privacy. A separate 404 page is included.
+
+## Interactions and motion
+
+- Home intro: a short loader cycles three wordmarks while a percentage rolls up from 0 to 100, then lifts as the hero character rises into place. It plays once per browser tab and never with reduced motion.
+- Hero character: blinks, follows the pointer with its eyes, waves once on load and when "Say hello" is pressed, and swings its legs while its seat is on screen. Its power cable draws itself into the next section on scroll.
+- Twelve animated illustrations (`src/illustrations.py`). Each one builds as it scrolls into view, moves with the scroll position, follows the pointer, and changes when clicked: the bulb switches on and off, the rocket launches, the brand board swaps palette, the video pauses.
+- Sticky three-stage scroll story with progressive line drawing, reversible stage changes and matching captions.
+- Hand-inked lines: as each illustration nears the screen, p5.brush draws its outlines in pencil and they fade in stroke by stroke. The pencil lines move with every animation.
+- Services open as the page scrolls over them, on native `<details>` elements. A row opens when its heading crosses a line just below the middle of the screen and closes when the heading drops back under it, so everything that moves is below what is being read and the scroll position is never corrected mid-scroll. Rows can still be opened and closed by hand.
+- The mouse cursor is a pencil crayon (`src/static/assets/cursor-pencil.svg`), with a second drawing with pressure marks over anything clickable (`cursor-pencil-press.svg`). Both are set once as `--cursor` and `--cursor-press` in `src/static/style.css`; use `cursor: var(--cursor-press)` instead of `cursor: pointer`. Text fields keep the normal text cursor.
+- Mobile navigation with Escape handling; native accessible FAQ disclosures.
+- Work filters with visible state and result count.
+- OS reduced-motion preference and a manual motion switch. Both stop every illustration.
+- Service-specific inquiry links preselect the corresponding service.
+- Contact validates locally, prepares a visible email draft, and offers email-app handoff or copy. It does not submit to a backend or store visitor data.
+
+## Content and launch notes
+
+Work examples are explicitly fictional concepts. No fabricated clients, results, testimonials or team biographies are presented. Replace these with approved case studies when available. Confirm the working contact address (`hi@pixeltec.ca`) before public launch. The review deployment does not alter pixeltec.ca.
+
+## Verification
+
+`make check` covers markup balance, duplicate IDs, one H1 per page, titles and descriptions, local links and anchors, CSS asset URLs and manifest routes. Run it before every deploy.
+
+Interactions need a browser. The last full pass covered all 19 routes and the 404 page at 1440px, 900px, 768px and 390px with no JavaScript errors or horizontal overflow, and nothing rotated at rest or on hover. It confirmed that:
+
+- the loader plays once and clears itself;
+- every illustration that is laid out gets inked, with no clean strokes left showing;
+- illustrations respond to scroll, pointer and click, and pause when off screen or when motion is off;
+- services open in order while scrolling down and back up, at desktop, tablet and phone widths, with no jump in the row being read;
+- the cable drawing, wave, scroll story, work filter, inquiry draft and mobile menu work.
+
+The browser used for this pass renders WebGL in software, so inking speed on real devices was not measured. Sending through an email app has not been tested.
+
+## Motion
+
+Effects are in `src/static/app.js`, `src/static/motion.js` and `src/static/motion.css`. `docs/ANIMATION-GUIDE.md` maps each effect to its code. Fourteen portable SVGs are in `artwork/`.

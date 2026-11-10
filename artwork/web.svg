@@ -1,0 +1,15 @@
+<svg class="sketch art art-web" viewBox="0 0 640 560" role="img" aria-label="A website with a cursor pressing its button" xmlns="http://www.w3.org/2000/svg"><g class="art-ink" fill="none" stroke="#253b78" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M84 92Q84 70 106 70H534Q556 70 556 92V420Q556 442 534 442H106Q84 442 84 420Z" fill="#faf7ec"/>
+        <path d="M84 124H556"/>
+        <circle cx="114" cy="97" r="7" fill="#eeb4a0" stroke-width="4"/><circle cx="138" cy="97" r="7" fill="#f3df86" stroke-width="4"/><circle cx="162" cy="97" r="7" fill="#ccd9ed" stroke-width="4"/>
+        <rect x="204" y="85" width="232" height="24" rx="12" fill="#e7e7f7" stroke-width="4"/>
+        <g class="web-copy"><path d="M120 172H296M120 204H258" stroke-width="16"/><path d="M118 236H232" stroke-width="6" opacity=".5"/></g>
+        <rect class="web-btn" x="116" y="262" width="122" height="42" rx="21" fill="#f3df86"/>
+        <path class="burst" d="M250 254l10-14M256 283h20M250 312l10 14" stroke-width="5"/>
+        <g class="web-image"><rect x="340" y="150" width="186" height="156" rx="10" fill="#ccd9ed"/><circle class="sun" cx="482" cy="204" r="17" fill="#f3df86" stroke-width="5"/><path d="M344 302L402 226L436 264L466 222L522 302Z" fill="#faf7ec" stroke-width="5"/></g>
+        <g class="card" style="--i:0"><rect x="116" y="334" width="126" height="84" rx="8" fill="#f1dad8" stroke-width="5"/><path d="M134 362H206M134 386H184" stroke-width="5"/></g>
+        <g class="card" style="--i:1"><rect x="257" y="334" width="126" height="84" rx="8" fill="#e7e7f7" stroke-width="5"/><path d="M275 362H347M275 386H325" stroke-width="5"/></g>
+        <g class="card" style="--i:2"><rect x="398" y="334" width="126" height="84" rx="8" fill="#ccd9ed" stroke-width="5"/><path d="M416 362H488M416 386H466" stroke-width="5"/></g>
+        <g class="cursor"><path d="M0 0V52L14 40L25 64L37 59L26 36L45 35Z" fill="#eeb4a0" stroke-width="5"/></g>
+        <path d="M190 506Q320 488 450 506" stroke-width="4" opacity=".4"/>
+        </g></svg>

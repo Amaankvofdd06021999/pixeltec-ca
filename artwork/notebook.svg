@@ -1,0 +1,12 @@
+<svg class="sketch art art-notebook" viewBox="0 0 640 560" role="img" aria-label="An open notebook with notes being written" xmlns="http://www.w3.org/2000/svg"><g class="art-ink" fill="none" stroke="#253b78" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M80 132L310 112V452L80 472Z" fill="#faf7ec"/><path d="M330 112L560 132V472L330 452Z" fill="#faf7ec"/>
+        <path d="M320 104V458"/><path d="M304 150q16-16 32 0M304 212q16-16 32 0M304 274q16-16 32 0M304 336q16-16 32 0M304 398q16-16 32 0" stroke-width="5"/>
+        <g class="no-draw" stroke-width="5"><path class="write" style="--i:0" pathLength="1" d="M110 182L280 168"/><path class="write" style="--i:1" pathLength="1" d="M110 220L280 206"/><path class="write" style="--i:2" pathLength="1" d="M110 258L236 248"/></g>
+        <path d="M110 304L272 292V402L110 414Z" fill="#e7e7f7" stroke-width="5"/><circle cx="236" cy="328" r="11" fill="#f3df86" stroke-width="4"/><path d="M118 406L164 350L196 380L226 348L268 398" stroke-width="5"/>
+        <path d="M362 166L500 176" stroke-width="14"/>
+        <g class="no-draw" stroke-width="5"><path class="write" style="--i:3" pathLength="1" d="M360 208L530 222"/><path class="write" style="--i:4" pathLength="1" d="M360 244L530 258"/><path class="write" style="--i:5" pathLength="1" d="M360 280L476 290"/></g>
+        <g class="sticky"><path d="M426 326L532 334L526 432L420 424Z" fill="#f3df86" stroke-width="5"/><path d="M446 362L506 366M444 390L490 393" stroke-width="5"/></g>
+        <g class="ribbon"><path d="M482 124V214L499 198L516 214V127Z" fill="#eeb4a0" stroke-width="5"/></g>
+        <g class="note-pencil"><path d="M420 470L432 448L560 490L548 512Z" fill="#f3df86" stroke-width="5"/><path d="M560 490L548 512L592 510Z" fill="#faf7ec" stroke-width="5"/><path d="M420 470L432 448L412 442L400 464Z" fill="#eeb4a0" stroke-width="5"/></g>
+        <g class="floaters"><path class="f1" d="M586 54L591.6 68.4L606 74L591.6 79.6L586 94L580.4 79.6L566 74L580.4 68.4Z" fill="#f3df86" stroke-width="5"/><path class="f2" d="M34 86h24M46 74v24" stroke-width="5"/></g>
+        </g></svg>

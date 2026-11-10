@@ -1,0 +1,9 @@
+<svg class="sketch art art-bubbles" viewBox="0 0 640 560" role="img" aria-label="Speech bubbles with a question and an answer on its way" xmlns="http://www.w3.org/2000/svg"><g class="art-ink" fill="none" stroke="#253b78" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <g class="bubble b1"><path d="M84 112Q84 80 116 80H364Q396 80 396 112V252Q396 284 364 284H214L150 340L164 284H116Q84 284 84 252Z" fill="#faf7ec"/>
+        <g class="mark"><path d="M200 156Q204 122 242 122Q282 124 280 160Q278 184 246 198V218" stroke-width="14"/><circle cx="246" cy="248" r="9" fill="#253b78" stroke="none"/></g></g>
+        <g class="bubble b2"><path d="M300 332Q300 304 328 304H528Q556 304 556 332V420Q556 448 528 448H500L512 496L452 448H328Q300 448 300 420Z" fill="#f3df86"/>
+        <g class="dots" stroke="none" fill="#253b78"><circle style="--i:0" cx="386" cy="376" r="11"/><circle style="--i:1" cx="428" cy="376" r="11"/><circle style="--i:2" cx="470" cy="376" r="11"/></g>
+        <path class="answer" d="M398 376l20 20l40-44" stroke-width="10"/></g>
+        <g class="bubble b3"><path d="M452 108Q452 88 472 88H540Q560 88 560 108V150Q560 170 540 170H502L484 192L488 170H472Q452 170 452 150Z" fill="#eeb4a0" stroke-width="5"/><path d="M506 108V134" stroke-width="8"/><circle cx="506" cy="152" r="5" fill="#253b78" stroke="none"/></g>
+        <g class="floaters"><path class="f1" d="M47 440h26M60 427v26" stroke-width="5"/><path class="f2" d="M214 420L219.6 434.4L234 440L219.6 445.6L214 460L208.4 445.6L194 440L208.4 434.4Z" fill="#f3df86" stroke-width="5"/><circle class="f3" cx="596" cy="250" r="8" fill="#ccd9ed" stroke-width="4"/></g>
+        </g></svg>

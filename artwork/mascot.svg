@@ -1,0 +1,20 @@
+<svg class="sketch character " viewBox="-70 0 1180 1240" role="img" aria-label="A smiling retro computer holding a pencil" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#253b78" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <g class="left-leg"><path d="M402 780Q394 955 420 1048Q434 1104 414 1146" stroke-width="16"/><path d="M430 1138Q450 1200 404 1205L318 1207Q278 1201 294 1164Q320 1126 384 1134Z" fill="#faf7ec"/><path d="M300 1184L436 1185" stroke-width="5"/></g>
+    <g class="right-leg"><path d="M598 780Q612 950 590 1040Q576 1100 598 1146" stroke-width="16"/><path d="M582 1138Q562 1200 608 1205L694 1207Q734 1201 718 1164Q692 1126 628 1134Z" fill="#faf7ec"/><path d="M576 1185L712 1184" stroke-width="5"/></g>
+    <g class="left-arm"><path d="M216 448Q96 446 74 308" stroke-width="16"/><circle cx="68" cy="262" r="46" fill="#faf7ec"/><path d="M46 266Q44 248 54 238M72 262Q72 244 82 234"/></g>
+    <g class="spark"><path d="M-18 214L-52 196M8 164L-6 128M72 158L78 120"/></g>
+    <g class="computer-body">
+    <path d="M216 152Q213 122 246 120L760 116Q793 116 795 149L801 762Q802 797 767 799L239 804Q204 804 204 769Z" fill="#faf7ec"/>
+    <path class="tuft" d="M470 116Q456 70 424 54M500 114Q500 60 522 28M530 115Q552 80 588 72"/>
+    <path class="screen" d="M285 216Q284 192 308 191L695 188Q720 188 721 213L725 561Q725 585 700 586L305 590Q281 590 280 566Z" fill="#ccd9ed" stroke-width="6"/>
+    <g class="no-brush"><path d="M314 304Q312 240 372 224" stroke="#faf7ec" stroke-width="7"/></g>
+    <g class="face"><ellipse class="eye" cx="412" cy="362" rx="17" ry="31" fill="#253b78" stroke="none"/><ellipse class="eye" cx="590" cy="362" rx="17" ry="31" fill="#253b78" stroke="none"/><path class="eye-closed" d="M390 366q22 16 44 0M568 366q22 16 44 0"/><path class="smile" d="M440 444Q500 512 562 444"/><g class="no-brush"><path d="M336 446h44M622 446h44" stroke="#eeb4a0" stroke-width="22"/></g></g>
+    <circle class="power" cx="287" cy="692" r="14" fill="#f3df86" stroke-width="6"/>
+    <path d="M334 682L424 681M334 705L402 704" stroke-width="6"/>
+    <path d="M520 692L662 690"/>
+    <path class="hatch" d="M774 262L752 304M778 336L752 384M780 416L754 464M780 496L756 544M780 576L756 624M780 656L758 700M770 724L750 764M250 742L232 776M290 748L270 782" stroke-width="5"/>
+    </g>
+    <g class="right-arm"><path d="M790 458Q905 472 940 374" stroke-width="16"/>
+    <g class="pencil"><path d="M1019 113L1061 127L949 441L908 427Z" fill="#f3df86"/><path d="M908 427L949 441L905 500Z" fill="#faf7ec"/><path d="M919 482L906 477L905 500Z" fill="#253b78"/><path d="M1019 113L1061 127L1072 95L1031 81Z" fill="#eeb4a0"/><path d="M1040 120L928 434" stroke-width="4"/></g>
+    <circle cx="956" cy="338" r="46" fill="#faf7ec"/><path d="M936 322Q950 312 966 318M938 346Q954 338 972 344"/></g>
+</g></svg>

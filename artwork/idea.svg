@@ -1,0 +1,17 @@
+<svg class="sketch art art-idea" viewBox="0 0 640 560" role="img" aria-label="A lightbulb that lights up" xmlns="http://www.w3.org/2000/svg"><g class="art-ink" fill="none" stroke="#253b78" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <g class="rays"><path d="M320 52V18M210 86L188 58M430 86L452 58M138 176L102 164M502 176L538 164M128 290L92 302M512 290L548 302"/></g>
+        <g class="bulb">
+        <path class="glass" d="M250 372Q246 318 212 284Q168 238 186 172Q208 96 320 94Q432 96 454 172Q472 238 428 284Q394 318 390 372Z" fill="#faf7ec"/>
+        <path class="filament" d="M288 370L297 270Q270 264 276 242Q284 222 304 246Q320 264 336 246Q356 222 364 242Q370 264 343 270L352 370" stroke-width="6"/>
+        <path d="M228 152Q206 196 222 238" stroke-width="5" opacity=".45"/>
+        </g>
+        <g class="base"><path d="M252 372H388L381 446H259Z" fill="#ccd9ed"/><path d="M257 397H383M259 421H381" stroke-width="5"/><path d="M286 446Q320 490 354 446Z" fill="#253b78"/></g>
+        <g class="floaters">
+        <path class="f1" d="M82 96h28M96 82v28"/>
+        <path class="f2" d="M548 376L554.7 393.3L572 400L554.7 406.7L548 424L541.3 406.7L524 400L541.3 393.3Z" fill="#f3df86" stroke-width="5"/>
+        <path class="f3" d="M64 420q14-16 28 0t28 0" stroke-width="5"/>
+        <circle class="f4" cx="560" cy="110" r="9" fill="#eeb4a0" stroke-width="5"/>
+        <path class="f5" d="M510 482h20M520 472v20" stroke-width="5"/>
+        </g>
+        <path d="M216 522Q320 506 424 522" stroke-width="4" opacity=".4"/>
+        </g></svg>

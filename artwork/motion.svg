@@ -1,0 +1,13 @@
+<svg class="sketch art art-motion" viewBox="0 0 640 560" role="img" aria-label="A video player with a bouncing ball and a timeline" xmlns="http://www.w3.org/2000/svg"><g class="art-ink" fill="none" stroke="#253b78" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="70" y="60" width="500" height="296" rx="14" fill="#ccd9ed"/>
+        <g class="no-draw"><path class="arc" d="M112 322Q172 118 232 322Q282 190 332 322Q372 240 412 322Q444 274 476 322" stroke-width="4" opacity=".55"/></g>
+        <g class="skins" stroke-width="4" opacity=".35"><circle cx="172" cy="220" r="16"/><circle cx="282" cy="256" r="16"/><circle cx="372" cy="281" r="16"/></g>
+        <circle class="ball" r="17" fill="#eeb4a0" stroke-width="5"><animateMotion dur="2.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .6 1" path="M112 322Q172 118 232 322Q282 190 332 322Q372 240 412 322Q444 274 476 322"/></circle>
+        <g class="play"><circle cx="500" cy="118" r="34" fill="#faf7ec" stroke-width="5"/><path class="play-icon" d="M490 102L518 118L490 134Z" fill="#253b78" stroke-width="4"/><path class="pause-icon" d="M491 104V132M509 104V132" stroke-width="8"/></g>
+        <rect x="70" y="400" width="500" height="92" rx="10" fill="#faf7ec"/>
+        <path d="M96 400v16M140 400v9M184 400v16M228 400v9M272 400v16M316 400v9M360 400v16M404 400v9M448 400v16M492 400v9M536 400v16" stroke-width="4"/>
+        <rect x="96" y="430" width="186" height="20" rx="6" fill="#eeb4a0" stroke-width="4"/><rect x="296" y="430" width="232" height="20" rx="6" fill="#e7e7f7" stroke-width="4"/><rect x="140" y="460" width="264" height="18" rx="6" fill="#f3df86" stroke-width="4"/>
+        <g class="keys"><path d="M140 394l9 9l-9 9l-9-9Z" fill="#f3df86" stroke-width="4"/><path d="M272 394l9 9l-9 9l-9-9Z" fill="#f3df86" stroke-width="4"/><path d="M404 394l9 9l-9 9l-9-9Z" fill="#f3df86" stroke-width="4"/></g>
+        <g class="playhead"><path d="M88 372H108L98 388Z" fill="#253b78" stroke-width="4"/><path d="M98 388V500" stroke-width="5"/></g>
+        <g class="floaters"><path class="f1" d="M34 196h24M46 184v24" stroke-width="5"/><path class="f2" d="M596 250L601.0 263.0L614 268L601.0 273.0L596 286L591.0 273.0L578 268L591.0 263.0Z" fill="#f3df86" stroke-width="5"/></g>
+        </g></svg>

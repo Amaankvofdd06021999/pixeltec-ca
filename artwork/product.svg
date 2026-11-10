@@ -1,0 +1,17 @@
+<svg class="sketch art art-product" viewBox="0 0 640 560" role="img" aria-label="A phone prototype assembled from interface components" xmlns="http://www.w3.org/2000/svg"><g class="art-ink" fill="none" stroke="#253b78" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <g class="no-draw"><path class="flow" d="M180 166H214M172 318H214M460 180H426M486 330H426" stroke-width="5"/></g>
+        <g class="comp from-left" style="--i:0"><rect x="60" y="120" width="120" height="92" rx="10" fill="#f1dad8" stroke-width="5"/><path d="M62 122L178 210M178 122L62 210" stroke-width="4"/></g>
+        <g class="comp from-left" style="--i:1"><rect x="68" y="298" width="104" height="40" rx="20" fill="#f3df86" stroke-width="5"/><path d="M94 318H146" stroke-width="5"/></g>
+        <g class="comp from-right" style="--i:0"><rect x="460" y="148" width="124" height="66" rx="10" fill="#e7e7f7" stroke-width="5"/><path d="M478 172H552M478 192H528" stroke-width="5"/></g>
+        <g class="comp from-right" style="--i:1"><circle cx="522" cy="330" r="36" fill="#ccd9ed" stroke-width="5"/><path d="M505 330l12 12l22-24"/></g>
+        <rect x="214" y="36" width="212" height="452" rx="30" fill="#faf7ec"/>
+        <path d="M292 60H348" stroke-width="8"/><path d="M290 466H350" stroke-width="5"/>
+        <circle cx="262" cy="118" r="19" fill="#eeb4a0" stroke-width="5"/><path d="M294 110H388M294 130H352" stroke-width="5"/>
+        <rect x="238" y="158" width="164" height="100" rx="12" fill="#ccd9ed" stroke-width="5"/>
+        <g class="no-draw"><path class="chart" pathLength="1" d="M254 236L286 206L316 222L352 184L388 198" stroke-width="5"/></g>
+        <path d="M240 296H318" stroke-width="5"/>
+        <rect class="toggle-track" x="346" y="281" width="56" height="30" rx="15" fill="#e7e7f7" stroke-width="5"/><circle class="toggle-knob" cx="362" cy="296" r="9" fill="#253b78" stroke="none"/>
+        <path d="M240 344H402" stroke-width="5"/><circle class="slider-knob" cx="240" cy="344" r="11" fill="#f3df86" stroke-width="5"/>
+        <rect class="cta" x="238" y="382" width="164" height="46" rx="23" fill="#f3df86" stroke-width="5"/><path d="M290 405H350" stroke-width="5"/>
+        <g class="floaters"><path class="f1" d="M108 440h24M120 428v24" stroke-width="5"/><path class="f2" d="M534 442L539.6 456.4L554 462L539.6 467.6L534 482L528.4 467.6L514 462L528.4 456.4Z" fill="#f3df86" stroke-width="5"/></g>
+        </g></svg>
