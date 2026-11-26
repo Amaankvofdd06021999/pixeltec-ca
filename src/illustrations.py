@@ -11,9 +11,9 @@ import math
 _GROUP = '<g class="art-ink" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">'
 
 
-def _art(name, label, inner):
+def _art(name, label, inner, box='0 0 640 560'):
     return (
-        f'<svg class="sketch art art-{name}" viewBox="0 0 640 560" role="img" aria-label="{label}" xmlns="http://www.w3.org/2000/svg">'
+        f'<svg class="sketch art art-{name}" viewBox="{box}" role="img" aria-label="{label}" xmlns="http://www.w3.org/2000/svg">'
         + _GROUP
         + inner
         + '</g></svg>'
@@ -165,6 +165,181 @@ def motion():
         <g class="playhead"><path d="M88 372H108L98 388Z" fill="currentColor" stroke-width="4"/><path d="M98 388V500" stroke-width="5"/></g>
         <g class="floaters"><path class="f1" d="{_plus(46, 196, 12)}" stroke-width="5"/><path class="f2" d="{_star(596, 268, 18)}" fill="var(--yellow)" stroke-width="5"/></g>
         ''',
+    )
+
+
+def crm():
+    flow = 'M190 250V318Q190 340 212 340H262'
+    leads = ''.join(
+        f'<circle class="lead" style="--i:{i};--dx:{dx}px" cx="{x}" cy="{y}" r="13" fill="var(--{c})" stroke-width="5"/>'
+        for i, (x, y, dx, c) in enumerate([(140, 50, 50, 'coral'), (192, 30, -2, 'blue'), (244, 54, -54, 'pink')])
+    )
+    columns = ''.join(
+        f'<rect class="col{" won" if i == 2 else ""}" style="--i:{i}" x="{280 + i * 103}" y="284" width="88" height="176" rx="8" fill="var(--lavender)" stroke-width="4"/>'
+        for i in range(3)
+    )
+    cards = ''.join(
+        f'<rect class="col" style="--i:{i}" x="{292 + i * 103}" y="324" width="64" height="28" rx="6" fill="var(--paper)" stroke-width="4"/>'
+        for i in range(3)
+    )
+    return _art(
+        'crm',
+        'Leads dropping into a funnel and moving across a sales pipeline, with a text reply on a phone',
+        f'''
+        <g class="leads">{leads}</g>
+        <g class="funnel"><path d="M80 92H300L222 204V250H158V204Z" fill="var(--yellow)"/><path d="M112 132H268" stroke-width="5" opacity=".5"/></g>
+        <g class="no-draw"><path class="flow" d="{flow}"/></g>
+        <g class="packets" stroke="none" fill="var(--coral)"><circle r="8"><animateMotion dur="1.8s" repeatCount="indefinite" path="{flow}"/></circle></g>
+        <rect x="262" y="266" width="330" height="214" rx="12" fill="var(--paper)"/>
+        {columns}
+        <path d="M292 304H352M395 304H455M528 304H558" stroke-width="8"/>
+        <g class="no-draw" stroke-width="5"><path class="tick" pathLength="1" d="M498 304l7 7l13-15"/></g>
+        {cards}
+        <g class="deal"><rect x="292" y="366" width="64" height="30" rx="6" fill="var(--coral)" stroke-width="4"/><path d="M304 381H340" stroke-width="4"/></g>
+        <g class="phone-wrap"><g class="phone">
+        <rect x="62" y="300" width="112" height="200" rx="18" fill="var(--blue)"/>
+        <rect x="76" y="322" width="84" height="150" rx="8" fill="var(--paper)" stroke-width="4"/>
+        <rect class="msg" style="--i:0" x="84" y="334" width="56" height="22" rx="10" fill="var(--lavender)" stroke-width="4"/>
+        <rect class="msg" style="--i:1" x="96" y="366" width="56" height="22" rx="10" fill="var(--coral)" stroke-width="4"/>
+        <g class="typing" stroke="none" fill="currentColor"><circle class="dot" style="--i:0" cx="104" cy="414" r="4"/><circle class="dot" style="--i:1" cx="118" cy="414" r="4"/><circle class="dot" style="--i:2" cx="132" cy="414" r="4"/></g>
+        <path d="M106 486H130" stroke-width="5"/>
+        </g></g>
+        <g class="floaters"><path class="f1" d="{_plus(592, 72, 12)}" stroke-width="5"/><path class="f2" d="{_star(430, 96, 20)}" fill="var(--yellow)" stroke-width="5"/><circle class="f3" cx="36" cy="250" r="9" fill="var(--coral)" stroke-width="5"/></g>
+        ''',
+    )
+
+
+_MINI = '0 0 240 150'
+
+
+def pipeline():
+    cols = ''.join(
+        f'<rect class="{"col won" if i == 2 else "col"}" x="{24 + i * 68}" y="26" width="56" height="100" rx="6" fill="var(--lavender)" stroke-width="4"/>'
+        for i in range(3)
+    )
+    cards = ''.join(
+        f'<rect x="{32 + i * 68}" y="52" width="40" height="18" rx="4" fill="var(--paper)" stroke-width="4"/>' for i in range(3)
+    )
+    return _art(
+        'pipeline',
+        'A pipeline board with a deal moving to the won column',
+        f'''
+        <rect x="10" y="10" width="220" height="130" rx="10" fill="var(--paper)" stroke-width="5"/>
+        {cols}<path d="M34 40h36M102 40h36M170 40h36" stroke-width="5"/>{cards}
+        <g class="deal"><rect x="32" y="84" width="40" height="22" rx="4" fill="var(--coral)" stroke-width="4"/></g>
+        ''',
+        box=_MINI,
+    )
+
+
+def leadform():
+    return _art(
+        'leadform',
+        'A lead form filling itself in and booking a day on the calendar',
+        f'''
+        <rect x="16" y="10" width="136" height="130" rx="10" fill="var(--paper)" stroke-width="5"/>
+        <rect x="32" y="28" width="104" height="20" rx="5" fill="none" stroke-width="4"/><rect x="32" y="58" width="104" height="20" rx="5" fill="none" stroke-width="4"/>
+        <g class="no-draw" stroke-width="4"><path class="write" style="--i:0" pathLength="1" d="M42 38H104"/><path class="write" style="--i:1" pathLength="1" d="M42 68H92"/></g>
+        <g class="send"><rect class="send-btn" x="32" y="94" width="62" height="26" rx="13" fill="var(--blue)" stroke-width="4"/></g>
+        <path d="M152 84H168" stroke-width="4"/>
+        <rect x="170" y="46" width="58" height="60" rx="8" fill="var(--paper)" stroke-width="5"/><path d="M170 64H228" stroke-width="4"/><path d="M186 38v14M212 38v14" stroke-width="5"/>
+        <rect class="day" x="189" y="74" width="20" height="22" rx="4" fill="var(--lavender)" stroke-width="3"/>
+        <g class="no-draw"><path class="tick" pathLength="1" d="M193 85l4 4l8-9" stroke-width="3"/></g>
+        ''',
+        box=_MINI,
+    )
+
+
+def autoflow():
+    return _art(
+        'autoflow',
+        'An email, a short wait and a text reply sent automatically',
+        f'''
+        <g class="no-draw"><path class="flow" d="M70 74H96M144 74H172" stroke-width="4"/></g>
+        <g class="packets" stroke="none" fill="var(--coral)"><circle r="5"><animateMotion dur="2s" repeatCount="indefinite" path="M70 74H172"/></circle></g>
+        <rect x="12" y="54" width="58" height="40" rx="6" fill="var(--paper)" stroke-width="5"/><path d="M15 58L41 78L67 58" stroke-width="4"/>
+        <circle cx="120" cy="74" r="24" fill="var(--yellow)" stroke-width="5"/><path d="M120 60V74H131" stroke-width="4"/>
+        <g class="bubble"><path d="M186 92L182 106L200 92" fill="var(--lavender)" stroke-width="4"/><rect class="bubble-fill" x="172" y="52" width="58" height="42" rx="16" fill="var(--lavender)" stroke-width="5"/>
+        <g stroke="none" fill="currentColor"><circle class="dot" style="--i:0" cx="190" cy="73" r="3.5"/><circle class="dot" style="--i:1" cx="201" cy="73" r="3.5"/><circle class="dot" style="--i:2" cx="212" cy="73" r="3.5"/></g></g>
+        ''',
+        box=_MINI,
+    )
+
+
+def migrate():
+    movers = ''.join(
+        f'<circle class="mover" style="--i:{i};--dy:{dy}px" cx="50" cy="75" r="7" fill="var(--{c})" stroke-width="3"/>'
+        for i, (dy, c) in enumerate([(-25, 'coral'), (1, 'yellow'), (27, 'pink')])
+    )
+    return _art(
+        'migrate',
+        'Contacts moving from an old spreadsheet into a new CRM',
+        f'''
+        <g class="sheet"><rect x="10" y="30" width="80" height="90" rx="6" fill="var(--paper)" stroke-width="5"/><path d="M10 60H90M10 90H90M50 30V120" stroke-width="3"/></g>
+        <g class="no-draw"><path class="flow" d="M96 75H144" stroke-width="4"/></g>
+        <rect x="150" y="24" width="80" height="102" rx="10" fill="var(--blue)" stroke-width="5"/>
+        <circle cx="168" cy="50" r="7" fill="var(--paper)" stroke-width="3"/><circle cx="168" cy="76" r="7" fill="var(--paper)" stroke-width="3"/><circle cx="168" cy="102" r="7" fill="var(--paper)" stroke-width="3"/>
+        <path d="M182 50H216M182 76H216M182 102H216" stroke-width="4"/>
+        {movers}
+        ''',
+        box=_MINI,
+    )
+
+
+def roadmap():
+    road = 'M40 236C100 236 110 220 160 220S400 240 480 240S720 220 800 220S1040 240 1120 240S1200 226 1240 226'
+    stops = ''.join(
+        f'<g class="stop" style="--at:{at}"><circle cx="{x}" cy="{y}" r="12" fill="var(--paper)" stroke-width="5"/><circle class="stop-on" cx="{x}" cy="{y}" r="7" fill="var(--yellow)" stroke="none"/></g>'
+        for x, y, at in [(160, 220, 0.1), (480, 240, 0.37), (800, 220, 0.63), (1120, 240, 0.9)]
+    )
+    people = ''.join(
+        f'<g class="person" style="--i:{i}"><circle cx="{x}" cy="{y}" r="14" fill="var(--{c})" stroke-width="5"/><path d="M{x - 22} {y + 46}Q{x} {y + 14} {x + 22} {y + 46}" stroke-width="5"/></g>'
+        for i, (x, y, c) in enumerate([(1080, 146, 'lavender'), (1120, 138, 'yellow'), (1160, 146, 'pink')])
+    )
+    lanes = ''.join(
+        f'<rect x="{414 + i * 48}" y="76" width="36" height="90" rx="5" fill="var(--paper)" stroke-width="4"/>' for i in range(3)
+    )
+    slots = ''.join(
+        f'<rect class="slot" style="--i:{i}" x="{x}" y="{y}" width="26" height="16" rx="4" fill="var(--{c})" stroke-width="4"/>'
+        for i, (x, y, c) in enumerate([(419, 86, 'coral'), (467, 86, 'yellow'), (419, 110, 'yellow'), (515, 86, 'coral')])
+    )
+    return _art(
+        'roadmap',
+        'A road with four stops: a map, a pipeline plan, a tested workflow and a team switching it on',
+        f'''
+        <path class="road" d="{road}" stroke-width="6"/>
+        <path class="trail" pathLength="1" d="{road}" stroke="var(--coral)" stroke-width="6"/>
+        {stops}
+        <g class="stn" style="--at:0.1;--i:0">
+        <path d="M85 66L135 50L185 66L235 50V164L185 180L135 164L85 180Z" fill="var(--paper)"/><path d="M135 50V164M185 66V180" stroke-width="4"/>
+        <g class="no-draw"><path class="flow" d="M100 156Q120 110 150 128T214 90" stroke-width="4"/></g>
+        <g class="pin"><path d="M214 84C202 68 198 60 198 54a16 16 0 0 1 32 0c0 6-4 14-16 30Z" fill="var(--coral)" stroke-width="5"/><circle cx="214" cy="54" r="5" fill="var(--paper)" stroke-width="3"/></g>
+        </g>
+        <g class="stn" style="--at:0.37;--i:1">
+        <rect x="400" y="46" width="160" height="134" rx="10" fill="var(--lavender)"/>
+        <path d="M414 62h36M462 62h36M510 62h36" stroke-width="6"/>
+        {lanes}{slots}
+        <g class="pen"><path d="M576 66L590 72L562 156L548 150Z" fill="var(--yellow)" stroke-width="5"/><path d="M548 150L562 156L552 172Z" fill="var(--paper)" stroke-width="5"/></g>
+        </g>
+        <g class="stn" style="--at:0.63;--i:2">
+        <path d="M800 66V76M800 124L760 150M800 124L840 150" stroke-width="5"/>
+        <circle cx="800" cy="52" r="14" fill="var(--yellow)" stroke-width="5"/>
+        <path d="M800 76L824 100L800 124L776 100Z" fill="var(--paper)" stroke-width="5"/>
+        <rect x="732" y="150" width="44" height="30" rx="6" fill="var(--lavender)" stroke-width="5"/><rect x="824" y="150" width="44" height="30" rx="6" fill="var(--coral)" stroke-width="5"/>
+        <g class="no-draw" stroke-width="5"><path class="tick" style="--i:0" pathLength="1" d="M744 165l6 6l12-12"/><path class="tick" style="--i:1" pathLength="1" d="M836 165l6 6l12-12"/></g>
+        <g class="packets" stroke="none"><circle r="6" fill="var(--coral)"><animateMotion dur="2.4s" repeatCount="indefinite" path="M800 52V124L754 152"/></circle><circle r="6" fill="currentColor"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite" path="M800 52V124L846 152"/></circle></g>
+        </g>
+        <g class="stn s4" style="--at:0.9;--i:3">
+        <rect x="1060" y="56" width="120" height="52" rx="26" fill="var(--paper)" stroke="none"/>
+        <rect class="track-on" x="1060" y="56" width="120" height="52" rx="26" fill="var(--yellow)" stroke="none"/>
+        <rect x="1060" y="56" width="120" height="52" rx="26" fill="none" stroke-width="5"/>
+        <circle class="knob" cx="1086" cy="82" r="18" fill="var(--coral)" stroke-width="5"/>
+        {people}
+        </g>
+        <g class="no-brush token" style="offset-path: path('{road}')"><circle r="15" fill="var(--coral)" stroke-width="5"/><circle r="5" fill="var(--paper)" stroke="none"/></g>
+        <g class="floaters"><path class="f1" d="{_plus(40, 70, 12)}" stroke-width="5"/><path class="f2" d="{_star(640, 70, 20)}" fill="var(--yellow)" stroke-width="5"/><circle class="f3" cx="1240" cy="80" r="9" fill="var(--coral)" stroke-width="5"/></g>
+        ''',
+        box='0 0 1280 300',
     )
 
 
@@ -340,6 +515,12 @@ SKETCHES = {
     'systems': system,
     'brand': brand,
     'motion': motion,
+    'crm': crm,
+    'pipeline': pipeline,
+    'leadform': leadform,
+    'autoflow': autoflow,
+    'migrate': migrate,
+    'roadmap': roadmap,
     'rocket': rocket,
     'product': product,
     'notebook': notebook,

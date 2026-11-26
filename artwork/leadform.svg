@@ -1,0 +1,10 @@
+<svg class="sketch art art-leadform" viewBox="0 0 240 150" role="img" aria-label="A lead form filling itself in and booking a day on the calendar" xmlns="http://www.w3.org/2000/svg"><g class="art-ink" fill="none" stroke="#253b78" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="16" y="10" width="136" height="130" rx="10" fill="#faf7ec" stroke-width="5"/>
+        <rect x="32" y="28" width="104" height="20" rx="5" fill="none" stroke-width="4"/><rect x="32" y="58" width="104" height="20" rx="5" fill="none" stroke-width="4"/>
+        <g class="no-draw" stroke-width="4"><path class="write" style="--i:0" pathLength="1" d="M42 38H104"/><path class="write" style="--i:1" pathLength="1" d="M42 68H92"/></g>
+        <g class="send"><rect class="send-btn" x="32" y="94" width="62" height="26" rx="13" fill="#ccd9ed" stroke-width="4"/></g>
+        <path d="M152 84H168" stroke-width="4"/>
+        <rect x="170" y="46" width="58" height="60" rx="8" fill="#faf7ec" stroke-width="5"/><path d="M170 64H228" stroke-width="4"/><path d="M186 38v14M212 38v14" stroke-width="5"/>
+        <rect class="day" x="189" y="74" width="20" height="22" rx="4" fill="#e7e7f7" stroke-width="3"/>
+        <g class="no-draw"><path class="tick" pathLength="1" d="M193 85l4 4l8-9" stroke-width="3"/></g>
+        </g></svg>

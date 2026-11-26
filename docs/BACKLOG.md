@@ -35,3 +35,4 @@ Known issues from the codebase audit on 5 November 2026, most important first.
 - Colours are defined twice: in `src/static/style.css` and in `PALETTE` in `src/export_artwork.py`.
 - The `product` service reuses the `web` browser illustration, so those two service pages look alike.
 - CSS and JavaScript ship unminified. `style.css` is one large file and could be split by page or component.
+- Confirm every figure on the pricing page (`PACKAGES`, `OFFERS` and `PRICING_PAYMENT` in `src/content.py`). They are placeholders derived from the other version's proposal, converted to CAD and USD, and must be Pixeltec's real starting prices before launch. Confirm the payment terms and the sales-tax sentence too.

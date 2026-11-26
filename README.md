@@ -1,18 +1,18 @@
 # Pixeltec — a human-centred design and technology studio
 
-A complete 19-page static agency website with original hand-sketched illustrations, scroll-driven storytelling, and detailed service content. Python 3 generates the site into `dist/`, which you publish on a static host. There are no dependencies to install.
+A complete 21-page static agency website with original hand-sketched illustrations, scroll-driven storytelling, and detailed service content. Python 3 generates the site into `dist/`, which you publish on a static host. There are no dependencies to install.
 
 ## Build and edit
 
 ```sh
 make build    # regenerate dist/ (same as: python3 src/build.py)
 make check    # build, then check markup, links, anchors and the route manifest
-make serve    # build and preview at http://localhost:8080
+make serve    # build and preview at http://localhost:8080 (src/serve.py, which tells the browser never to cache)
 make artwork  # re-export the SVGs in artwork/
 make package  # check, export artwork, and write a ZIP to exports/
 ```
 
-`dist/` is generated and wiped on every build, so never edit it. It is not tracked in git; run `make build` before deploying, or set that as your host's build command.
+`dist/` is generated and wiped on every build, so never edit it. It is not tracked in git; run `make build` before deploying, or set that as your host's build command. `vercel.json` does this for Vercel: it runs `python3 src/build.py`, serves `dist/`, and redirects the old site's `/about`, `/services.html` and `/pricing.html` URLs.
 
 | To change | Edit |
 | --- | --- |
@@ -36,21 +36,25 @@ Template line breaks are removed from the output, so a line in a template may on
 
 Palette: cream #faf7ec, blue ink #253b78, lavender #e7e7f7, blue #ccd9ed, yellow #f3df86, coral #eeb4a0 and pink #f1dad8.
 
-Type: Bayon for headings and Manrope for everything else. Magic Pixel is used only as a wordmark: bold capitals with one or two middle letters in its pixel script, for the logo (P*ix*ELTEC) and one word in a display heading (ID*ea*S). See `docs/FONTS.md`.
+Type: ZT Hakimi for headings and Manrope for everything else. Magic Pixel is used only as a wordmark: bold capitals with one or two middle letters in its pixel script, for the logo (P*ix*ELTEC) and one word in a display heading (ID*ea*S). See `docs/FONTS.md`.
 
 No tilt: buttons, cards, panels and notes sit square to the grid, at rest and on hover. Only the character moves.
 
 ## Pages
 
-Home; services overview; five service details (branding, business systems and tools, web and SaaS apps, product design and engineering, video and motion); studio; process; work overview; Orbit and Morrow concept details; FAQs; journal overview; three full journal notes; contact; website privacy. A separate 404 page is included.
+Home; services overview; six service details (branding, business systems and tools, GoHighLevel CRM and automation, web and SaaS apps, product design and engineering, video and motion); studio; process; work overview; Orbit and Morrow concept details; FAQs; journal overview; three full journal notes; contact; website privacy. A separate 404 page is included.
 
 ## Interactions and motion
 
 - Home intro: a short loader cycles three wordmarks while a percentage rolls up from 0 to 100, then lifts as the hero character rises into place. It plays once per browser tab and never with reduced motion.
-- Hero character: blinks, follows the pointer with its eyes, waves once on load and when "Say hello" is pressed, and swings its legs while its seat is on screen. Its power cable draws itself into the next section on scroll.
-- Twelve animated illustrations (`src/illustrations.py`). Each one builds as it scrolls into view, moves with the scroll position, follows the pointer, and changes when clicked: the bulb switches on and off, the rocket launches, the brand board swaps palette, the video pauses.
+- Hero character: blinks, follows the pointer with its eyes, waves and blinks once on load, and swings its legs while its seat is on screen. Its power cable draws itself into the next section on scroll.
+- Every character (the hero and the smaller ones on inner pages) waves and blinks when the pointer reaches it or it is tapped.
+- Eighteen animated illustrations (`src/illustrations.py`). Each one builds as it scrolls into view, moves with the scroll position, follows the pointer, and changes when clicked: the bulb switches on and off, the rocket launches, the brand board swaps palette, the video pauses, the CRM deal is won, the roadmap switch flips. The four small GHL deliverable drawings play when their row is hovered.
 - Sticky three-stage scroll story with progressive line drawing, reversible stage changes and matching captions.
 - Hand-inked lines: as each illustration nears the screen, p5.brush draws its outlines in pencil and they fade in stroke by stroke. The pencil lines move with every animation.
+- A pricing page (`src/pages/pricing.py`, data in `PACKAGES`, `OFFERS` and friends in `src/content.py`): three packages per service behind tabs, bundles, the Starter Sprint, care plans and the deal. Prices are in the HTML in both CAD and USD; the toggle (`currency_toggle()`, `price()`) shows one and remembers the choice. The figures are placeholders until confirmed (`docs/BACKLOG.md`).
+- Pixel dissolves (`src/static/pixel.js`): a band marked `data-pixel-reveal` dissolves in from paper as it scrolls into view, and every link to another page of the site pixelates the page out and the next one in. Both stand down with reduced motion and the footer switch.
+- The wordmark closes every page at full width (`.footer-mark`, sized by `fitMark()` in `src/static/app.js`).
 - Services open as the page scrolls over them, on native `<details>` elements. A row opens when its heading crosses a line just below the middle of the screen and closes when the heading drops back under it, so everything that moves is below what is being read and the scroll position is never corrected mid-scroll. Rows can still be opened and closed by hand.
 - The mouse cursor is a pencil crayon (`src/static/assets/cursor-pencil.svg`), with a second drawing with pressure marks over anything clickable (`cursor-pencil-press.svg`). Both are set once as `--cursor` and `--cursor-press` in `src/static/style.css`; use `cursor: var(--cursor-press)` instead of `cursor: pointer`. Text fields keep the normal text cursor.
 - Mobile navigation with Escape handling; native accessible FAQ disclosures.

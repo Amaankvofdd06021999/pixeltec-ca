@@ -89,5 +89,5 @@ def build():
         'contact',
         'Let’s talk',
         contact,
-        desc='Tell Pixeltec about your next branding, website, product, business systems, or motion project.',
+        desc='Tell Pixeltec about your next branding, website, product, business systems, GoHighLevel, or motion project.',
     )

@@ -67,7 +67,7 @@
     { threshold: 0.12 },
   );
   all(
-    ".section-heading, .svc, .case, .article-card, .step-grid article, .three-columns article, .deliverables article, .role-grid, .output",
+    ".section-heading, .svc, .case, .article-card, .step-grid article, .three-columns article, .deliverables article, .role-grid, .output, .pkg, .bundle, .care, .sprint, .footer-mark",
   ).forEach((el, i) => {
     el.classList.add("motion-enter");
     el.style.setProperty("--reveal-delay", `${(i % 3) * 65}ms`);
@@ -91,22 +91,22 @@
     mascot.style.setProperty("--look-x", "0px");
     mascot.style.setProperty("--look-y", "0px");
   });
-  const hello = one(".wave-hello");
-  let waveTimer;
-  function wave() {
-    if (!mascot || off()) return;
-    clearTimeout(waveTimer);
-    mascot.classList.remove("waving");
-    requestAnimationFrame(() => requestAnimationFrame(() => mascot.classList.add("waving")));
-    waveTimer = setTimeout(() => mascot.classList.remove("waving"), 2700);
+  // Every character waves and blinks when the pointer reaches it, or when it is tapped.
+  const greetTimers = new WeakMap();
+  function greet(svg) {
+    if (off()) return;
+    clearTimeout(greetTimers.get(svg));
+    svg.classList.remove("waving");
+    requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.add("waving")));
+    greetTimers.set(svg, setTimeout(() => svg.classList.remove("waving"), 2700));
   }
-  hello?.addEventListener("click", () => {
-    hello.textContent = "Hello, curious human";
-    wave();
-    setTimeout(() => (hello.textContent = "Say hello"), 2700);
+  all("svg.hero-mascot, svg.character:not(.asleep)").forEach((svg) => {
+    const body = svg.querySelector(".computer-body") || svg;
+    body.addEventListener("pointerenter", () => greet(svg));
+    svg.addEventListener("click", () => greet(svg));
   });
   // One greeting after the page settles.
-  if (mascot) setTimeout(wave, document.documentElement.classList.contains("loading") ? 3200 : 1100);
+  if (mascot && !off()) setTimeout(() => greet(mascot), document.documentElement.classList.contains("loading") ? 3200 : 1100);
   new MutationObserver(() => {
     if (off()) {
       all(".is-waiting").forEach((e) => e.classList.remove("is-waiting"));

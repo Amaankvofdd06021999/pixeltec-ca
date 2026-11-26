@@ -1,7 +1,7 @@
 @font-face {
-  font-family: Bayon;
-  src: url("/assets/bayon.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "ZT Hakimi";
+  src: url("/assets/hakimi.woff2") format("woff2");
+  font-weight: 400 700;
   font-display: swap;
 }
 @font-face {
@@ -26,7 +26,7 @@
   --pink: #f1dad8;
   --line: #253b783b;
   --body: Manrope, Arial, sans-serif;
-  --display: Bayon, Impact, sans-serif;
+  --display: "ZT Hakimi", Arial, sans-serif;
   --pixel: "Magic Pixel", var(--body);
   /* The pencil crayon cursor. The second one, with pressure marks, is for anything clickable.
      The numbers are the tip of the pencil inside each 32px image. */
@@ -89,16 +89,15 @@ p {
 h1,
 h2 {
   font-family: var(--display);
-  font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: -0.7px;
-  text-transform: uppercase;
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
 }
 h1 {
-  font-size: clamp(80px, 8.5vw, 132px);
+  font-size: clamp(44px, 5.6vw, 84px);
 }
 h2 {
-  font-size: clamp(54px, 5.5vw, 86px);
+  font-size: clamp(36px, 3.9vw, 56px);
 }
 h3 {
   font-size: 23px;
@@ -273,9 +272,6 @@ summary:focus-visible {
 .manifesto-bottom > p {
   font-size: 14px;
   max-width: 470px;
-}
-.mini-scribble {
-  width: 115px;
 }
 .manifesto-bottom .button {
   margin-left: 20px;
@@ -853,6 +849,38 @@ details > p {
 .deliverables p {
   font-size: 12px;
   margin-top: 10px;
+}
+.deliverable-art {
+  flex: none;
+  align-self: center;
+  width: 150px;
+  margin-left: auto;
+  opacity: 0;
+  transform: translateX(14px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.deliverables article:is(:hover, :focus-within) .deliverable-art {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none) {
+  .deliverable-art {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 600px) {
+  .deliverable-art {
+    width: 96px;
+  }
+}
+.steps-art {
+  margin-top: 50px;
+}
+.steps-art + .step-grid {
+  margin-top: 20px;
 }
 .step-grid {
   display: grid;
@@ -1432,9 +1460,6 @@ legend {
     font-size: 11px;
     padding: 13px 18px;
   }
-  .mini-scribble {
-    width: 100px;
-  }
   .story-sticky {
     padding-top: 55px;
   }
@@ -1518,8 +1543,9 @@ legend {
   #mobile-menu a {
     padding: 10px 0;
     font-family: var(--display);
-    font-size: 35px;
-    text-transform: uppercase;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
     border-bottom: 1px solid var(--line);
     line-height: 1.3;
   }
@@ -1548,9 +1574,6 @@ legend {
     flex-wrap: wrap;
     gap: 15px;
     margin-top: 30px;
-  }
-  .mini-scribble {
-    width: 80px;
   }
   .manifesto-bottom > p {
     flex: 1;
@@ -2364,8 +2387,40 @@ and its legs and cable hang into the next section. -----------------------------
   transform-box: fill-box;
   animation: blink 7s infinite;
 }
-.hero-mascot.waving .left-arm {
+.hero-mascot .left-arm,
+.character .left-arm {
+  transform-origin: 216px 448px;
+}
+:is(.hero-mascot, .character).waving .left-arm {
   animation: hello-wave 1.3s ease-in-out 2;
+}
+/* Every character waves and blinks when the pointer reaches it (motion.js adds .waving). */
+.hero-mascot :is(.computer-body, .left-arm, .right-arm) {
+  pointer-events: auto;
+  cursor: var(--cursor-press);
+}
+.character {
+  cursor: var(--cursor-press);
+}
+.character .eye {
+  transform-origin: center;
+  transform-box: fill-box;
+}
+:is(.hero-mascot, .character).waving .eye {
+  animation: greet-blink 0.9s ease-in-out;
+}
+@keyframes greet-blink {
+  0%,
+  20%,
+  50%,
+  70%,
+  100% {
+    transform: scaleY(1);
+  }
+  10%,
+  60% {
+    transform: scaleY(0.08);
+  }
 }
 .hero-line,
 .hero-intro {
@@ -2424,11 +2479,10 @@ and its legs and cable hang into the next section. -----------------------------
 }
 .svc > summary h3 {
   font-family: var(--display);
-  font-size: 44px;
-  font-weight: 400;
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 500;
   line-height: 1.05;
-  letter-spacing: 0;
-  text-transform: uppercase;
+  letter-spacing: -0.03em;
 }
 .svc > summary > .svc-short {
   font-size: 14px;
@@ -2619,7 +2673,7 @@ and its legs and cable hang into the next section. -----------------------------
     font-size: 13px;
   }
   .svc > summary h3 {
-    font-size: 36px;
+    font-size: 30px;
   }
   .svc-panel {
     gap: 32px;
@@ -2997,4 +3051,564 @@ a:hover > span > .arrow {
 }
 .svc.is-closing .svc-toggle:after {
   display: block;
+}
+
+/* ---------------------------------------------------------------------------
+   Pricing
+   --------------------------------------------------------------------------- */
+.currency-toggle {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--ink);
+  border-radius: 100px;
+  background: var(--paper);
+}
+.currency-toggle button {
+  padding: 9px 16px;
+  border-radius: 100px;
+  background: none;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.currency-toggle button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+/* Both amounts are in the HTML; the toggle shows one. Without JavaScript both show. */
+html[data-currency="CAD"] [data-cur="USD"],
+html[data-currency="USD"] [data-cur="CAD"] {
+  display: none;
+}
+.price {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.35em;
+}
+.price-amount {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.18em;
+}
+.price-q,
+.price-cur {
+  font-size: 13px;
+  font-weight: 600;
+  color: #425176;
+}
+.price-numeral {
+  column-gap: 0.4em;
+}
+.price-numeral .price-amount {
+  gap: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(40px, 3.4vw, 50px);
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.price-numeral .price-sym {
+  font-size: 0.6em;
+  margin-right: 0.04em;
+}
+.price-numeral .price-cur {
+  margin-left: 0.45em;
+  letter-spacing: 0.04em;
+}
+.price-inline .price-amount {
+  font-weight: 650;
+}
+.price-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 36px;
+  scrollbar-width: none;
+}
+.price-tabs button {
+  position: relative;
+  padding: 16px 16px;
+  background: none;
+  font-size: 13px;
+  font-weight: 650;
+  color: #425176;
+  white-space: nowrap;
+}
+.price-tabs button[aria-selected="true"] {
+  color: var(--ink);
+}
+.price-tabs button[aria-selected="true"]:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--ink);
+}
+.price-panel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.price-panel[hidden] {
+  display: none;
+}
+.price-panel:not([hidden]) {
+  animation: panel-in 0.3s ease both;
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+  }
+}
+.pkg,
+.bundle,
+.care {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.pkg-chosen {
+  border-color: var(--ink);
+}
+.pkg-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 26px;
+  margin-bottom: 18px;
+}
+.pkg-service {
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 100px;
+  background: var(--yellow);
+  font-size: 11px;
+  font-weight: 650;
+}
+.pkg h3,
+.bundle h3,
+.care h3 {
+  font-size: 26px;
+}
+.pkg-for {
+  margin: 6px 0 18px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.pkg-meta {
+  margin-top: 8px;
+  font-size: 12px;
+}
+.pkg-list {
+  margin: 22px 0 0;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  display: grid;
+  gap: 9px;
+  font-size: 13px;
+  color: #425176;
+}
+.pkg-list li {
+  position: relative;
+  padding-left: 22px;
+}
+.pkg-list li:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: rotate(-45deg);
+}
+.pkg .button,
+.bundle .button {
+  justify-content: center;
+  margin-top: auto;
+  padding-top: 26px;
+}
+.pkg .button {
+  margin-top: 30px;
+  padding: 14px 20px;
+}
+.bundle .button {
+  margin-top: 26px;
+  padding: 14px 20px;
+}
+.bundle-band {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding: 34px;
+  background: var(--lavender);
+  border-radius: 22px;
+}
+.bundle .pkg-list {
+  margin-top: 0;
+  padding-top: 0;
+  border: 0;
+  margin-bottom: 24px;
+}
+.sprint-section {
+  padding-top: 0;
+}
+.sprint {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+  padding: 50px 48px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 22px;
+}
+.sprint p {
+  margin-top: 18px;
+  max-width: 520px;
+  color: var(--paper);
+  opacity: 0.85;
+}
+.sprint .price-q,
+.sprint .price-cur {
+  color: var(--paper);
+  opacity: 0.8;
+}
+.sprint .eyebrow {
+  color: var(--yellow);
+}
+.sprint-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 20px;
+}
+.sprint-side .button {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--ink);
+}
+.sprint-side .button:hover {
+  background: var(--paper);
+  border-color: var(--paper);
+}
+.care-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.care .price {
+  margin-top: 22px;
+}
+.deal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+.deal h3 {
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+.deal-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.deal-list li {
+  display: grid;
+  gap: 4px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.deal-list b {
+  font-size: 15px;
+}
+.deal-list span,
+.deal-plain,
+.deal-pay span {
+  font-size: 13px;
+  color: #425176;
+  line-height: 1.6;
+}
+.deal-side {
+  display: grid;
+  gap: 34px;
+  align-content: start;
+}
+.deal-side p {
+  font-size: 14px;
+}
+.deal-plain {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+.deal-pay {
+  display: grid;
+  gap: 12px;
+}
+.deal-pay b {
+  display: block;
+  font-size: 14px;
+}
+@media (max-width: 1000px) {
+  .price-panel,
+  .bundle-band,
+  .care-grid,
+  .deal,
+  .sprint {
+    grid-template-columns: 1fr;
+  }
+  .sprint {
+    padding: 36px 28px;
+  }
+  .sprint-side {
+    align-items: flex-start;
+  }
+  .bundle-band {
+    padding: 20px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The wordmark that closes every page, sized by app.js to span the full width.
+   --------------------------------------------------------------------------- */
+.footer-mark {
+  overflow: hidden;
+  padding: 28px 0 0;
+  line-height: 1.2;
+}
+.footer-mark .logo-word {
+  display: block;
+  width: max-content;
+  font-size: 100px;
+  letter-spacing: 0;
+  line-height: 1.2;
+  margin: -0.18em 0 -0.2em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------------------
+   Pixel dissolves (src/static/pixel.js): canvases drawn at one pixel per 16px cell.
+   --------------------------------------------------------------------------- */
+.pixel-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.pixel-page {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  pointer-events: none;
+}
+.pixel-page.is-on {
+  display: block;
+}
+/* A page arriving from another page of the site starts under paper until pixel.js takes over. */
+html.pixel-in:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 299;
+  background: var(--paper);
+  animation: pixel-failsafe 0s 1.5s forwards;
+}
+@keyframes pixel-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   ZT Hakimi display sizes. Hakimi is much wider than the condensed face it replaced, so every
+   heading tuned for that face is re-sized here, in sentence case.
+   --------------------------------------------------------------------------- */
+h3 {
+  letter-spacing: -0.01em;
+}
+.hero-title {
+  font-size: clamp(56px, 6.2vw, 92px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+.manifesto h2,
+.contact-banner h2 {
+  font-size: clamp(38px, 4.4vw, 64px);
+  line-height: 1.02;
+}
+.story-heading h2,
+.ai-section h2,
+.service-overview h2,
+.related h2,
+.studio-note h2,
+.split-note h2,
+.process-chapter h2,
+.case-details h2,
+.section-heading h2 {
+  font-size: clamp(36px, 3.9vw, 56px);
+}
+.page-hero h1,
+.wide-hero h1,
+.article-hero h1,
+.contact-page h1 {
+  font-size: clamp(44px, 5.6vw, 84px);
+}
+.case-hero h1 {
+  font-size: clamp(56px, 7vw, 110px);
+}
+.case-hero h1 > .aside {
+  letter-spacing: 0;
+}
+.svc > summary > .svc-no,
+.step-grid .step-no,
+.three-columns article > span,
+.loader-count,
+.morrow-brand > span {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.svc > summary > .svc-no {
+  font-size: 22px;
+}
+h1 .pxw,
+h2 .pxw {
+  font-size: 1.1em;
+}
+@media (max-width: 1000px) {
+  .hero-title {
+    font-size: clamp(40px, 9vw, 84px);
+  }
+}
+@media (min-width: 601px) and (max-width: 1000px) {
+  .hero-title {
+    font-size: clamp(44px, 8.4vw, 84px);
+  }
+}
+@media (max-width: 600px) {
+  :root {
+    --line-a-em: 6.9;
+    --line-b-em: 6.4;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The deal on the home page: three packages, the Starter Sprint and the three promises.
+   --------------------------------------------------------------------------- */
+.deal-section .section-heading {
+  align-items: end;
+}
+.deal-section .section-heading > div > p {
+  margin-top: 22px;
+  max-width: 52ch;
+  font-size: 16px;
+}
+.deal-section .sprint {
+  margin-top: 18px;
+}
+.price-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--line);
+}
+.price-bar .price-tabs {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: -1px;
+  border-bottom: 0;
+}
+.price-bar .currency-toggle {
+  flex: none;
+  margin-bottom: 10px;
+}
+.pkg-compact .pkg-meta {
+  margin-bottom: 22px;
+}
+.pkg-compact .button {
+  margin-top: auto;
+}
+@media (max-width: 800px) {
+  .price-bar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .price-bar .currency-toggle {
+    align-self: flex-start;
+    margin-bottom: 0;
+  }
+}
+.promises {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+.promises b {
+  display: block;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.promises p {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.bridge {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(22px, 1.9vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.section-foot .bridge {
+  margin-left: 24px;
+  margin-right: auto;
+}
+@media (max-width: 1000px) {
+  .promises {
+    grid-template-columns: 1fr;
+  }
+  .section-foot {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .section-foot .bridge {
+    margin-left: 0;
+  }
 }

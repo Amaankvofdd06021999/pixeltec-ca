@@ -10,7 +10,7 @@ check: build
 	$(PYTHON) src/check.py
 
 serve: build
-	$(PYTHON) -m http.server $(PORT) --directory dist
+	$(PYTHON) src/serve.py $(PORT)
 
 artwork:
 	$(PYTHON) src/export_artwork.py

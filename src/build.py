@@ -4,10 +4,10 @@ import json
 import shutil
 
 from layout import DIST, PAGES, ROOT
-from pages import contact, faq, home, journal, not_found, privacy, process, services, studio, work
+from pages import contact, faq, home, journal, not_found, pricing, privacy, process, services, studio, work
 
 STATIC = ROOT / 'src' / 'static'
-PAGE_MODULES = (home, services, studio, process, work, faq, journal, contact, privacy, not_found)
+PAGE_MODULES = (home, services, pricing, studio, process, work, faq, journal, contact, privacy, not_found)
 
 
 def main():

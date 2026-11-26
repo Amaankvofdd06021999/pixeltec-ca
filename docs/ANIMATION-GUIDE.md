@@ -12,6 +12,7 @@ The original vector artwork and readable animation source are included. No anima
 | Services opening on scroll | `src/static/app.js`: `updateServices` decides, `setService` animates the row height (`serviceTiming`, `SERVICE_LINE`); `src/static/style.css`: `.svc.is-moving`, `.svc.is-closing`. Service illustrations are inked while their row is still closed (`widthOf` in `src/static/ink.js`) |
 | Home intro loader and rolling percentage | `src/layout.py`: `LOADER`; `src/static/style.css`: `.loader`, `.loader-count`; timing in `src/static/app.js` |
 | Illustration artwork | `src/illustrations.py`, one function per illustration |
+| Pixel dissolves: bands marked `data-pixel-reveal`, and the page-to-page transition | `src/static/pixel.js` (the dissolve runs on a canvas at one pixel per 16px cell); cover styles at the end of `src/static/style.css`; `PIXEL_HEAD` in `src/layout.py` starts the arriving page under paper |
 | Illustration animation: scroll build, scroll position, pointer, click | `src/static/art.css`, one block per illustration |
 | Scroll, pointer and click values for illustrations | `src/static/art.js` |
 | Stroke-by-stroke sketch entrances | `src/static/app.js`: `drawSketch` |

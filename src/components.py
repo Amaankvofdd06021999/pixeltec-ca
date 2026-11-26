@@ -2,7 +2,7 @@
 
 from html import escape
 
-from content import ARTICLES, CONCEPTS, SERVICES
+from content import ARTICLES, CONCEPTS, OFFERS, PACKAGES, SERVICES
 from illustrations import SKETCHES, rocket
 
 
@@ -25,6 +25,26 @@ def button(text, href='/contact/', kind=''):
 
 def label(text):
     return '<div class="eyebrow">' + text + '</div>'
+
+
+def price(amounts, prefix='', qualifier='', kind='numeral'):
+    """A price in both currencies. style.css shows the one chosen by the currency toggle."""
+    parts = ''.join(
+        f'<span class="price-amount" data-cur="{cur}"><span class="price-sym">$</span><span class="price-num">{amounts[cur]:,}</span><span class="price-cur">{cur}</span></span>'
+        for cur in ('CAD', 'USD')
+    )
+    before = f'<span class="price-q">{prefix} </span>' if prefix else ''
+    after = f'<span class="price-q"> {qualifier}</span>' if qualifier else ''
+    return f'<span class="price price-{kind}">{before}{parts}{after}</span>'
+
+
+def currency_toggle():
+    return (
+        '<div class="currency-toggle" role="group" aria-label="Currency">'
+        '<button type="button" data-currency="CAD" aria-pressed="true">$ CAD</button>'
+        '<button type="button" data-currency="USD" aria-pressed="false">$ USD</button>'
+        '</div>'
+    )
 
 
 def faqs(items):
@@ -152,3 +172,71 @@ def article_cards():
         )
         + '</div>'
     )
+
+
+def package_card(pkg, compact=False):
+    service = next(s for s in SERVICES if s['slug'] == pkg['service'])
+    chip = '<span class="chip">Most chosen</span>' if pkg['chosen'] else ''
+    if compact:
+        action = button('See what’s included', '/pricing/?service=' + pkg['service'] + '#packages', 'outline')
+        items = ''
+    else:
+        action = button('Choose ' + pkg['name'], '/contact/?service=' + pkg['service'] + '&amp;package=' + pkg['id'], 'outline')
+        items = '<ul class="pkg-list">' + ''.join(f'<li>{item}</li>' for item in pkg['includes']) + '</ul>'
+    return f'''
+    <article class="pkg{' pkg-chosen' if pkg['chosen'] else ''}{' pkg-compact' if compact else ''}">
+        <div class="pkg-top"><span class="pkg-service">{pkg['tier']}</span>{chip}</div>
+        <h3>{pkg['name']}</h3>
+        <p class="pkg-for">{pkg['for']}</p>
+        {price(pkg['price'], prefix='from' if pkg['from'] else '')}
+        <p class="pkg-meta">{pkg['timeline']} · {pkg['revisions']}</p>
+        {items}
+        {action}
+    </article>
+    '''
+
+
+def price_tabs(compact=False):
+    """Service tabs over three package cards each, with the currency switch beside the tabs."""
+    tabs = ''.join(
+        f'<button role="tab" id="tab-{s["slug"]}" aria-selected="{"true" if i == 0 else "false"}" aria-controls="panel-{s["slug"]}" data-tab="{s["slug"]}" tabindex="{0 if i == 0 else -1}">{s["name"]}</button>'
+        for i, s in enumerate(SERVICES)
+    )
+    panels = ''.join(
+        f'<div class="price-panel" role="tabpanel" id="panel-{s["slug"]}" aria-labelledby="tab-{s["slug"]}" data-panel="{s["slug"]}"{"" if i == 0 else " hidden"}>'
+        + ''.join(package_card(p, compact) for p in PACKAGES if p['service'] == s['slug'])
+        + '</div>'
+        for i, s in enumerate(SERVICES)
+    )
+    return (
+        f'<div class="price-bar"><div class="price-tabs" role="tablist" aria-label="Pricing by service">{tabs}</div>{currency_toggle()}</div>'
+        + panels
+    )
+
+
+def starter_sprint(eyebrow, title, tag='h3'):
+    sprint = next(o for o in OFFERS if o['id'] == 'starter-sprint')
+    return f'''
+    <div class="sprint">
+        <div>
+            {label(eyebrow)}
+            <{tag}>{title}</{tag}>
+            <p>{sprint['summary']}</p>
+        </div>
+        <div class="sprint-side">
+            {price(sprint['price'])}
+            {button('Book a Starter Sprint', '/contact/?offer=starter-sprint')}
+        </div>
+    </div>
+    '''
+
+
+PROMISES = [
+    ('Fixed scope', 'Everything we will deliver is written down before we start.'),
+    ('Weekly check-ins', 'You see progress every week and decide what happens next.'),
+    ('You own everything', 'Files, designs and code are yours when the project is paid.'),
+]
+
+
+def promises():
+    return '<div class="promises">' + ''.join(f'<div><b>{t}</b><p>{d}</p></div>' for t, d in PROMISES) + '</div>'

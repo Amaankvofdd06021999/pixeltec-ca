@@ -14,6 +14,9 @@ These are original Pixeltec illustrations. Open the static SVGs in Figma, Illust
 - `notebook.svg` — open notebook
 - `bubbles.svg` — speech bubbles
 - `plane.svg` — paper plane
+- `crm.svg` — funnel into a CRM pipeline, for the GoHighLevel service
+- `pipeline.svg`, `leadform.svg`, `autoflow.svg`, `migrate.svg` — the four small GoHighLevel deliverable drawings
+- `roadmap.svg` — the GoHighLevel setup roadmap
 - `mascot-animated.svg` — standalone CSS-animated character
 - `cable-animated.svg` — standalone looping line-drawing animation
 

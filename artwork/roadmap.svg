@@ -1,0 +1,33 @@
+<svg class="sketch art art-roadmap" viewBox="0 0 1280 300" role="img" aria-label="A road with four stops: a map, a pipeline plan, a tested workflow and a team switching it on" xmlns="http://www.w3.org/2000/svg"><g class="art-ink" fill="none" stroke="#253b78" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path class="road" d="M40 236C100 236 110 220 160 220S400 240 480 240S720 220 800 220S1040 240 1120 240S1200 226 1240 226" stroke-width="6"/>
+        <path class="trail" pathLength="1" d="M40 236C100 236 110 220 160 220S400 240 480 240S720 220 800 220S1040 240 1120 240S1200 226 1240 226" stroke="#eeb4a0" stroke-width="6"/>
+        <g class="stop" style="--at:0.1"><circle cx="160" cy="220" r="12" fill="#faf7ec" stroke-width="5"/><circle class="stop-on" cx="160" cy="220" r="7" fill="#f3df86" stroke="none"/></g><g class="stop" style="--at:0.37"><circle cx="480" cy="240" r="12" fill="#faf7ec" stroke-width="5"/><circle class="stop-on" cx="480" cy="240" r="7" fill="#f3df86" stroke="none"/></g><g class="stop" style="--at:0.63"><circle cx="800" cy="220" r="12" fill="#faf7ec" stroke-width="5"/><circle class="stop-on" cx="800" cy="220" r="7" fill="#f3df86" stroke="none"/></g><g class="stop" style="--at:0.9"><circle cx="1120" cy="240" r="12" fill="#faf7ec" stroke-width="5"/><circle class="stop-on" cx="1120" cy="240" r="7" fill="#f3df86" stroke="none"/></g>
+        <g class="stn" style="--at:0.1;--i:0">
+        <path d="M85 66L135 50L185 66L235 50V164L185 180L135 164L85 180Z" fill="#faf7ec"/><path d="M135 50V164M185 66V180" stroke-width="4"/>
+        <g class="no-draw"><path class="flow" d="M100 156Q120 110 150 128T214 90" stroke-width="4"/></g>
+        <g class="pin"><path d="M214 84C202 68 198 60 198 54a16 16 0 0 1 32 0c0 6-4 14-16 30Z" fill="#eeb4a0" stroke-width="5"/><circle cx="214" cy="54" r="5" fill="#faf7ec" stroke-width="3"/></g>
+        </g>
+        <g class="stn" style="--at:0.37;--i:1">
+        <rect x="400" y="46" width="160" height="134" rx="10" fill="#e7e7f7"/>
+        <path d="M414 62h36M462 62h36M510 62h36" stroke-width="6"/>
+        <rect x="414" y="76" width="36" height="90" rx="5" fill="#faf7ec" stroke-width="4"/><rect x="462" y="76" width="36" height="90" rx="5" fill="#faf7ec" stroke-width="4"/><rect x="510" y="76" width="36" height="90" rx="5" fill="#faf7ec" stroke-width="4"/><rect class="slot" style="--i:0" x="419" y="86" width="26" height="16" rx="4" fill="#eeb4a0" stroke-width="4"/><rect class="slot" style="--i:1" x="467" y="86" width="26" height="16" rx="4" fill="#f3df86" stroke-width="4"/><rect class="slot" style="--i:2" x="419" y="110" width="26" height="16" rx="4" fill="#f3df86" stroke-width="4"/><rect class="slot" style="--i:3" x="515" y="86" width="26" height="16" rx="4" fill="#eeb4a0" stroke-width="4"/>
+        <g class="pen"><path d="M576 66L590 72L562 156L548 150Z" fill="#f3df86" stroke-width="5"/><path d="M548 150L562 156L552 172Z" fill="#faf7ec" stroke-width="5"/></g>
+        </g>
+        <g class="stn" style="--at:0.63;--i:2">
+        <path d="M800 66V76M800 124L760 150M800 124L840 150" stroke-width="5"/>
+        <circle cx="800" cy="52" r="14" fill="#f3df86" stroke-width="5"/>
+        <path d="M800 76L824 100L800 124L776 100Z" fill="#faf7ec" stroke-width="5"/>
+        <rect x="732" y="150" width="44" height="30" rx="6" fill="#e7e7f7" stroke-width="5"/><rect x="824" y="150" width="44" height="30" rx="6" fill="#eeb4a0" stroke-width="5"/>
+        <g class="no-draw" stroke-width="5"><path class="tick" style="--i:0" pathLength="1" d="M744 165l6 6l12-12"/><path class="tick" style="--i:1" pathLength="1" d="M836 165l6 6l12-12"/></g>
+        <g class="packets" stroke="none"><circle r="6" fill="#eeb4a0"><animateMotion dur="2.4s" repeatCount="indefinite" path="M800 52V124L754 152"/></circle><circle r="6" fill="#253b78"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite" path="M800 52V124L846 152"/></circle></g>
+        </g>
+        <g class="stn s4" style="--at:0.9;--i:3">
+        <rect x="1060" y="56" width="120" height="52" rx="26" fill="#faf7ec" stroke="none"/>
+        <rect class="track-on" x="1060" y="56" width="120" height="52" rx="26" fill="#f3df86" stroke="none"/>
+        <rect x="1060" y="56" width="120" height="52" rx="26" fill="none" stroke-width="5"/>
+        <circle class="knob" cx="1086" cy="82" r="18" fill="#eeb4a0" stroke-width="5"/>
+        <g class="person" style="--i:0"><circle cx="1080" cy="146" r="14" fill="#e7e7f7" stroke-width="5"/><path d="M1058 192Q1080 160 1102 192" stroke-width="5"/></g><g class="person" style="--i:1"><circle cx="1120" cy="138" r="14" fill="#f3df86" stroke-width="5"/><path d="M1098 184Q1120 152 1142 184" stroke-width="5"/></g><g class="person" style="--i:2"><circle cx="1160" cy="146" r="14" fill="#f1dad8" stroke-width="5"/><path d="M1138 192Q1160 160 1182 192" stroke-width="5"/></g>
+        </g>
+        <g class="no-brush token" style="offset-path: path('M40 236C100 236 110 220 160 220S400 240 480 240S720 220 800 220S1040 240 1120 240S1200 226 1240 226')"><circle r="15" fill="#eeb4a0" stroke-width="5"/><circle r="5" fill="#faf7ec" stroke="none"/></g>
+        <g class="floaters"><path class="f1" d="M28 70h24M40 58v24" stroke-width="5"/><path class="f2" d="M640 50L645.6 64.4L660 70L645.6 75.6L640 90L634.4 75.6L620 70L634.4 64.4Z" fill="#f3df86" stroke-width="5"/><circle class="f3" cx="1240" cy="80" r="9" fill="#eeb4a0" stroke-width="5"/></g>
+        </g></svg>

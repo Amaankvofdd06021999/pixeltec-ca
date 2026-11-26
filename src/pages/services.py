@@ -11,7 +11,7 @@ def build():
         <div>
             {label('OUR SERVICES / THE WHOLE PICTURE')}
             <h1>Good thinking.<br>Hands-on making.</h1>
-            <p>From how your brand feels to how your business runs. Five connected disciplines, shaped around what you need.</p>
+            <p>From how your brand feels to how your business runs. Six connected disciplines, shaped around what you need.</p>
             {button('Find your starting point','/contact/')}
         </div>
         {art('mascot')}
@@ -43,10 +43,11 @@ def build():
     '''
     page('services', 'Services', services, '/services/')
     for s in SERVICES:
+        minis = [art(name, 'deliverable-art') for name in s.get('deliverable_art', [])] or [''] * len(s['deliverables'])
         deliver = (
             '<div class="deliverables">'
             + ''.join(
-                f'<article><span>0{i+1}</span><div><h3>{t}</h3><p>{d}</p></div></article>'
+                f'<article><span>0{i+1}</span><div><h3>{t}</h3><p>{d}</p></div>{minis[i]}</article>'
                 for i, (t, d) in enumerate(s['deliverables'])
             )
             + '</div>'
@@ -62,6 +63,7 @@ def build():
         related = ''.join(
             f'<a href="/services/{r["slug"]}/">{r["name"]} {arrow()}</a>' for r in SERVICES if r != s
         )
+        steps_art = art(s['steps_art'], 'steps-art') if 'steps_art' in s else ''
         body = f'''
         <section class="page-hero {s['color']}">
             <div>
@@ -88,6 +90,7 @@ def build():
         <section class="section blue">
             {label('A THOUGHTFUL WAY FORWARD')}
             <h2>How the pieces<br>come together.</h2>
+            {steps_art}
             {steps}
         </section>
         <section class="section home-faq cream">

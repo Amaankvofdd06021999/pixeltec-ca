@@ -49,11 +49,11 @@
 }
 
 /* Lines that draw themselves: the clean stroke uses a dash offset, the inked one a wipe. */
-.art :is(.tick, .squiggle, .chart, .write) {
+.art :is(.tick, .squiggle, .chart, .write, .trail) {
   stroke-dasharray: 1;
   stroke-dashoffset: calc(1 - var(--drawn, 1));
 }
-.art .ink:is(.tick, .squiggle, .chart, .write) {
+.art .ink:is(.tick, .squiggle, .chart, .write, .trail) {
   clip-path: inset(-30% calc((1 - var(--drawn, 1)) * 100%) -30% -30%);
 }
 
@@ -249,6 +249,221 @@
 }
 .art-motion.poke .play {
   animation: art-pop 0.45s;
+}
+
+/* CRM: leads drop into the funnel, the deal moves along the pipeline with the scroll,
+   the phone types a reply. Click wins the deal. */
+.art-crm .leads {
+  opacity: var(--b);
+}
+.art-crm .lead {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.art-crm.in-view .lead {
+  animation: art-drop 2.4s ease-in infinite;
+  animation-delay: calc(var(--i) * -0.8s);
+}
+.art-crm .funnel {
+  transform: translate(calc(var(--mx) * 10px), calc(var(--my) * 6px));
+  transition: transform 0.35s ease-out;
+}
+.art-crm .col {
+  transform: translateY(calc((1 - var(--b)) * (24px + var(--i) * 16px)));
+  opacity: var(--b);
+}
+.art-crm .won {
+  transition: fill 0.4s;
+}
+.art-crm.is-on .won {
+  fill: var(--yellow);
+}
+.art-crm .tick {
+  --drawn: var(--b);
+}
+.art-crm .deal {
+  transform: translateX(calc(clamp(0, var(--p) * 1.6 - 0.3, 1) * 206px));
+  transition: transform 0.3s ease-out;
+}
+.art-crm:hover .deal {
+  transform: translate(calc(clamp(0, var(--p) * 1.6 - 0.3, 1) * 206px), -6px);
+}
+.art-crm.is-on .deal {
+  transform: translateX(206px);
+  transition-duration: 0.6s;
+}
+.art-crm .phone-wrap {
+  transform: translate(calc(var(--mx) * -6px), calc(var(--my) * -4px));
+  transition: transform 0.35s ease-out;
+}
+.art-crm .phone {
+  transform-origin: 118px 400px;
+}
+.art-crm.poke .phone {
+  animation: art-pop 0.45s;
+}
+.art-crm .msg {
+  transform: translateY(calc((1 - clamp(0, var(--b) * 2 - var(--i) * 0.6, 1)) * 14px));
+  opacity: clamp(0, var(--b) * 2 - var(--i) * 0.6, 1);
+}
+.art-crm.in-view .dot {
+  animation: art-type 1.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.15s);
+}
+.art-crm:hover .dot {
+  animation-duration: 0.6s;
+}
+
+/* Small drawings beside the GHL deliverables. Each plays when its row is hovered or focused,
+   moves a little with the scroll, and clicking holds the finished state. */
+.art-pipeline .deal {
+  transform: translateX(calc(clamp(0, (var(--p) - 0.2) * 2.5, 1) * 68px));
+  transition: transform 0.45s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.deliverables article:is(:hover, :focus-within) .art-pipeline .deal,
+.art-pipeline.is-on .deal {
+  transform: translateX(136px);
+}
+.art-pipeline .won,
+.art-leadform :is(.day, .send-btn),
+.art-autoflow .bubble-fill {
+  transition: fill 0.35s 0.2s;
+}
+.deliverables article:is(:hover, :focus-within) .art-pipeline .won,
+.art-pipeline.is-on .won,
+.deliverables article:is(:hover, :focus-within) .art-leadform .day,
+.art-leadform.is-on .day {
+  fill: var(--yellow);
+}
+.art-leadform .write {
+  --drawn: clamp(0, (var(--p) - 0.25) * 4 - var(--i) * 0.5, 1);
+}
+.art-leadform .tick {
+  --drawn: 0;
+}
+.deliverables article:is(:hover, :focus-within) .art-leadform :is(.write, .tick),
+.art-leadform.is-on :is(.write, .tick) {
+  --drawn: 1;
+}
+.art-leadform .send {
+  transition: transform 0.2s;
+}
+.deliverables article:is(:hover, :focus-within) .art-leadform .send,
+.art-leadform.is-on .send {
+  transform: translateY(2px);
+}
+.deliverables article:is(:hover, :focus-within) .art-leadform .send-btn,
+.art-leadform.is-on .send-btn {
+  fill: var(--coral);
+}
+.art-autoflow .packets {
+  opacity: var(--b);
+}
+.art-autoflow.in-view .dot {
+  animation: art-type 1.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.15s);
+}
+.deliverables article:is(:hover, :focus-within) .art-autoflow .dot {
+  animation-duration: 0.6s;
+}
+.art-autoflow .bubble {
+  transform-origin: 200px 72px;
+  transform: translateY(calc((0.5 - var(--p)) * 10px));
+}
+.deliverables article:is(:hover, :focus-within) .art-autoflow .bubble-fill,
+.art-autoflow.is-on .bubble-fill {
+  fill: var(--coral);
+}
+.art-autoflow.poke .bubble {
+  animation: art-pop 0.45s;
+}
+.art-migrate .mover {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: var(--b);
+}
+.art-migrate.in-view .mover {
+  animation: art-move 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.85s);
+}
+.deliverables article:is(:hover, :focus-within) .art-migrate .mover {
+  animation-duration: 1.3s;
+}
+.art-migrate .sheet {
+  transform: translateX(calc((0.5 - var(--p)) * 10px));
+  transition: opacity 0.4s;
+}
+.art-migrate.is-on .sheet {
+  opacity: 0.35;
+}
+
+/* Roadmap: a lead travels the road with the scroll and wakes each stop as it arrives.
+   Stops lean toward the pointer; click flips the launch switch and the team nods. */
+.art-roadmap {
+  --d: clamp(0, (var(--p) - 0.12) * 2.7, 1);
+}
+.art-roadmap :is(.stn, .stop) {
+  --lit: clamp(0, (var(--d) - var(--at)) * 10 + 0.5, 1);
+}
+.art-roadmap .trail {
+  --drawn: var(--d);
+}
+.art-roadmap .stn {
+  transform: translate(calc(var(--mx) * (3px + var(--i) * 2px)), calc((1 - var(--lit)) * 12px));
+  opacity: calc(0.4 + var(--lit) * 0.6);
+  transition: transform 0.3s ease-out;
+}
+.art-roadmap .stop-on {
+  opacity: var(--lit);
+}
+.art-roadmap .token {
+  display: none;
+  offset-distance: calc(var(--d) * 100%);
+  offset-rotate: 0deg;
+  transition: offset-distance 0.2s ease-out;
+}
+@supports (offset-path: path("M0 0")) {
+  .art-roadmap .token {
+    display: inline;
+  }
+}
+.art-roadmap .pin {
+  transition: transform 0.3s;
+}
+.art-roadmap:hover .pin {
+  transform: translateY(-8px);
+}
+.art-roadmap .slot {
+  transform: translateY(calc((1 - clamp(0, var(--lit) * 3 - var(--i) * 0.5, 1)) * -24px));
+  opacity: clamp(0, var(--lit) * 3 - var(--i) * 0.5, 1);
+}
+.art-roadmap .pen {
+  transform: translate(calc(var(--mx) * -10px), calc(var(--my) * 6px));
+  transition: transform 0.35s ease-out;
+}
+.art-roadmap .tick {
+  --drawn: clamp(0, var(--lit) * 2 - var(--i), 1);
+}
+.art-roadmap .s4 {
+  --on: var(--lit);
+}
+.art-roadmap.is-on .s4 {
+  --on: calc(1 - var(--lit));
+}
+.art-roadmap .track-on {
+  opacity: var(--on);
+}
+.art-roadmap .knob {
+  transform: translateX(calc(var(--on) * 68px));
+  transition: transform 0.4s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.art-roadmap.in-view:hover .person {
+  animation: art-nod 1.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.25s);
+}
+.art-roadmap.in-view.poke .person {
+  animation: art-nod 0.5s ease-in-out 2;
+  animation-delay: calc(var(--i) * 0.08s);
 }
 
 /* Rocket: climbs with the scroll, flame flickers, hover boosts it. */
@@ -464,6 +679,41 @@
   50% {
     transform: scale(0.6);
     opacity: 0.55;
+  }
+}
+@keyframes art-drop {
+  0% {
+    transform: translateY(-24px);
+    opacity: 0;
+  }
+  15% {
+    transform: none;
+    opacity: 1;
+  }
+  70% {
+    transform: translate(var(--dx), 120px) scale(0.7);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), 160px) scale(0.5);
+    opacity: 0;
+  }
+}
+@keyframes art-move {
+  0% {
+    transform: none;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    transform: translate(118px, var(--dy));
+    opacity: 1;
+  }
+  100% {
+    transform: translate(118px, var(--dy));
+    opacity: 0;
   }
 }
 @keyframes art-pulse {

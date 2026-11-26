@@ -122,6 +122,69 @@ SERVICES = [
         ],
     },
     {
+        'slug': 'gohighlevel',
+        'name': 'GoHighLevel CRM & automation',
+        'short': 'Every lead, followed up.',
+        'title': 'Every lead answered.\nEvery follow-up sent.',
+        'art': 'crm',
+        'color': 'lavender',
+        'deliverable_art': ['pipeline', 'leadform', 'autoflow', 'migrate'],
+        'steps_art': 'roadmap',
+        'intro': 'GoHighLevel (GHL) brings your CRM, funnels, booking, email, texts and pipeline into one place. We set it up around the way you sell, so new leads hear back quickly and nobody slips through the cracks.',
+        'problem': 'Leads arrive from everywhere. Following up shouldn’t rely on memory.',
+        'body': 'We map how enquiries come in, who answers them, and what happens next. Then we build the pipeline, pages and automations in GHL to match, in your branding, with a team that knows how to use it.',
+        'deliverables': [
+            (
+                'Account & pipeline setup',
+                'Users, custom fields, tags and pipeline stages that match how you sell.',
+            ),
+            (
+                'Funnels, forms & booking',
+                'Branded landing pages, forms, surveys and calendars that send every lead to the right place.',
+            ),
+            (
+                'Automations & follow-up',
+                'Email and text replies, reminders, missed-call text back and review requests, with a person stepping in where it matters.',
+            ),
+            (
+                'Migration & handover',
+                'Contacts moved from your old tools, phone and email connected, team training, and notes on how it all works.',
+            ),
+        ],
+        'steps': [
+            (
+                'Map the customer journey',
+                'We follow a lead from first click to booked job, and note where people wait or drop off.',
+            ),
+            (
+                'Design the pipeline',
+                'We agree the stages, fields, tags and who owns each step before building anything.',
+            ),
+            (
+                'Build and test',
+                'We build the funnels and workflows, then run test leads through every path, including the awkward ones.',
+            ),
+            (
+                'Launch and train',
+                'We switch it on, train your team, and review the first weeks of real leads together.',
+            ),
+        ],
+        'faq': [
+            (
+                'Do we need our own GoHighLevel account?',
+                'We can work inside your existing account or help you choose a plan and open a new one. The subscription is billed by GoHighLevel and stays in your name.',
+            ),
+            (
+                'Can you move us over from another CRM?',
+                'Usually, yes. We check what your current tool can export, move contacts, tags and open deals, and test the import before switching over.',
+            ),
+            (
+                'Will text messages work straight away?',
+                'Business texting usually needs your number registered with the carriers first, and approval can take a while. We prepare the registration with you and plan the launch around it.',
+            ),
+        ],
+    },
+    {
         'slug': 'web-saas',
         'name': 'Web & SaaS apps',
         'short': 'Built to be used. And loved.',
@@ -460,4 +523,193 @@ CONCEPTS = [
             'Applications across packaging, web, and motion',
         ],
     },
+]
+
+# Pricing. Starting prices in Canadian and US dollars. PLACEHOLDER FIGURES: every amount below is a
+# proposal to be confirmed by Pixeltec before launch (see docs/BACKLOG.md). Each service has three
+# sizes; 'from' marks a package that is quoted after discovery.
+PACKAGES = [
+    {
+        'id': 'brand-start', 'service': 'branding', 'name': 'Brand Start', 'tier': 'Start',
+        'price': {'CAD': 2000, 'USD': 1500}, 'from': False, 'timeline': '2–3 weeks', 'revisions': '2 rounds',
+        'for': 'New businesses that need a professional identity, fast.',
+        'includes': ['Logo and core identity', 'Colour palette and typography', 'Logo files for print and web', 'One-page brand sheet'],
+        'chosen': False,
+    },
+    {
+        'id': 'brand-grow', 'service': 'branding', 'name': 'Brand Grow', 'tier': 'Grow',
+        'price': {'CAD': 4800, 'USD': 3500}, 'from': False, 'timeline': '4–5 weeks', 'revisions': '3 rounds',
+        'for': 'Growing businesses refreshing how they show up everywhere.',
+        'includes': ['Everything in Brand Start', 'Positioning workshop', 'Full identity system', 'Brand guidelines', 'Social and stationery templates'],
+        'chosen': True,
+    },
+    {
+        'id': 'brand-scale', 'service': 'branding', 'name': 'Brand Scale', 'tier': 'Scale',
+        'price': {'CAD': 9500, 'USD': 7000}, 'from': True, 'timeline': '6–8 weeks', 'revisions': '3 rounds',
+        'for': 'Businesses repositioning or launching a new brand.',
+        'includes': ['Everything in Brand Grow', 'Strategy and naming', 'Messaging and tone of voice', 'Packaging and signage direction', 'Launch toolkit'],
+        'chosen': False,
+    },
+    {
+        'id': 'web-start', 'service': 'web-saas', 'name': 'Website Start', 'tier': 'Start',
+        'price': {'CAD': 3400, 'USD': 2500}, 'from': False, 'timeline': '3–4 weeks', 'revisions': '2 rounds',
+        'for': 'A sharp, fast site for a small business.',
+        'includes': ['Up to 6 pages', 'Responsive design and build', 'Search and analytics setup', 'Contact and booking integration'],
+        'chosen': False,
+    },
+    {
+        'id': 'web-grow', 'service': 'web-saas', 'name': 'Website Grow', 'tier': 'Grow',
+        'price': {'CAD': 8000, 'USD': 6000}, 'from': False, 'timeline': '5–7 weeks', 'revisions': '3 rounds',
+        'for': 'Businesses that need their website to bring in enquiries.',
+        'includes': ['10–15 custom pages', 'Research and wireframes', 'An editor so your team can update it', 'Search, analytics and speed work', 'Training and handover'],
+        'chosen': True,
+    },
+    {
+        'id': 'web-app', 'service': 'web-saas', 'name': 'App Build', 'tier': 'Scale',
+        'price': {'CAD': 16000, 'USD': 12000}, 'from': True, 'timeline': '8–12 weeks', 'revisions': 'Weekly reviews',
+        'for': 'Web app MVPs, customer portals and SaaS products.',
+        'includes': ['Product discovery', 'UX and UI design', 'Design system', 'Development and testing', 'Launch support'],
+        'chosen': False,
+    },
+    {
+        'id': 'systems-start', 'service': 'business-systems', 'name': 'Systems Start', 'tier': 'Start',
+        'price': {'CAD': 4000, 'USD': 3000}, 'from': False, 'timeline': '3–4 weeks', 'revisions': '2 rounds',
+        'for': 'Fixing one painful workflow or spreadsheet.',
+        'includes': ['Process mapping session', 'One internal tool or workflow', 'Connection to one tool you already use', 'Team training'],
+        'chosen': False,
+    },
+    {
+        'id': 'systems-grow', 'service': 'business-systems', 'name': 'Systems Grow', 'tier': 'Grow',
+        'price': {'CAD': 10800, 'USD': 8000}, 'from': False, 'timeline': '6–8 weeks', 'revisions': '3 rounds',
+        'for': 'Teams running operations on spreadsheets and chat.',
+        'includes': ['Operations dashboard or CRM', 'Connections to your tools', 'Automated reports', 'Roles and permissions', 'Training and documentation'],
+        'chosen': True,
+    },
+    {
+        'id': 'systems-scale', 'service': 'business-systems', 'name': 'Systems Scale', 'tier': 'Scale',
+        'price': {'CAD': 21500, 'USD': 16000}, 'from': True, 'timeline': '10–16 weeks', 'revisions': 'Weekly reviews',
+        'for': 'Multi-team platforms and complex operations.',
+        'includes': ['Full discovery and architecture', 'Multi-team platform', 'Advanced integrations', 'Testing and security review', 'Rollout support'],
+        'chosen': False,
+    },
+    {
+        'id': 'ghl-start', 'service': 'gohighlevel', 'name': 'GHL Start', 'tier': 'Start',
+        'price': {'CAD': 2000, 'USD': 1500}, 'from': False, 'timeline': '2–3 weeks', 'revisions': '2 rounds',
+        'for': 'Getting every lead into one place, with a fast reply.',
+        'includes': ['Account and pipeline setup', 'One funnel or landing page', 'Booking calendar and forms', 'Lead follow-up automation', 'Team training'],
+        'chosen': False,
+    },
+    {
+        'id': 'ghl-grow', 'service': 'gohighlevel', 'name': 'GHL Grow', 'tier': 'Grow',
+        'price': {'CAD': 5400, 'USD': 4000}, 'from': False, 'timeline': '4–6 weeks', 'revisions': '3 rounds',
+        'for': 'Businesses ready to run sales and follow-up in GHL.',
+        'includes': ['Everything in GHL Start', 'Up to 3 funnels or pages', 'Email and text follow-up sequences', 'Migration from your current CRM', 'Review requests and missed-call text back', 'Reporting dashboard'],
+        'chosen': True,
+    },
+    {
+        'id': 'ghl-scale', 'service': 'gohighlevel', 'name': 'GHL Scale', 'tier': 'Scale',
+        'price': {'CAD': 10800, 'USD': 8000}, 'from': True, 'timeline': '6–10 weeks', 'revisions': 'Weekly reviews',
+        'for': 'Multiple locations, agencies and custom integrations.',
+        'includes': ['Everything in GHL Grow', 'Several locations or sub-accounts', 'Reusable snapshots', 'Custom integrations and webhooks', 'Rollout support'],
+        'chosen': False,
+    },
+    {
+        'id': 'product-start', 'service': 'product-design-engineering', 'name': 'Product Start', 'tier': 'Start',
+        'price': {'CAD': 5400, 'USD': 4000}, 'from': False, 'timeline': '3–4 weeks', 'revisions': '2 rounds',
+        'for': 'Testing an idea before committing to a build.',
+        'includes': ['Discovery workshops', 'User flows and wireframes', 'A clickable prototype', 'A build plan and estimate'],
+        'chosen': False,
+    },
+    {
+        'id': 'product-grow', 'service': 'product-design-engineering', 'name': 'Product Grow', 'tier': 'Grow',
+        'price': {'CAD': 20000, 'USD': 15000}, 'from': True, 'timeline': '8–12 weeks', 'revisions': 'Weekly reviews',
+        'for': 'A first version real users can start on.',
+        'includes': ['Everything in Product Start', 'UI design and design system', 'Build of the first version', 'Testing on real devices', 'Launch and 30 days of support'],
+        'chosen': True,
+    },
+    {
+        'id': 'product-scale', 'service': 'product-design-engineering', 'name': 'Product Scale', 'tier': 'Scale',
+        'price': {'CAD': 32000, 'USD': 24000}, 'from': True, 'timeline': '12–16 weeks', 'revisions': 'Weekly reviews',
+        'for': 'Growing a product with a dedicated design and engineering team.',
+        'includes': ['Roadmap and priorities', 'New features in planned releases', 'Performance and accessibility work', 'Documentation and handover'],
+        'chosen': False,
+    },
+    {
+        'id': 'video-intro', 'service': 'video-motion', 'name': 'Intro', 'tier': 'Start',
+        'price': {'CAD': 1350, 'USD': 1000}, 'from': False, 'timeline': '1–2 weeks', 'revisions': '2 rounds',
+        'for': 'A short animated intro for your brand or product.',
+        'includes': ['30–45 second motion intro', 'Script and storyboard', 'Music and sound design', 'Formats for web and social'],
+        'chosen': False,
+    },
+    {
+        'id': 'video-explainer', 'service': 'video-motion', 'name': 'Explainer', 'tier': 'Grow',
+        'price': {'CAD': 3400, 'USD': 2500}, 'from': False, 'timeline': '3–4 weeks', 'revisions': '3 rounds',
+        'for': 'Explaining your product clearly in about a minute.',
+        'includes': ['60–90 second product explainer', 'Script and storyboard', 'Custom motion graphics', 'Voiceover and captions', 'Social cut-downs'],
+        'chosen': True,
+    },
+    {
+        'id': 'video-launch', 'service': 'video-motion', 'name': 'Launch Film', 'tier': 'Scale',
+        'price': {'CAD': 8000, 'USD': 6000}, 'from': True, 'timeline': '4–6 weeks', 'revisions': '3 rounds',
+        'for': 'Product launches and campaigns.',
+        'includes': ['Launch film', 'A series of cut-downs', 'Campaign assets', 'Captions and formats for every channel'],
+        'chosen': False,
+    },
+]
+
+OFFERS = [
+    {
+        'id': 'starter-sprint', 'name': 'Starter Sprint', 'price': {'CAD': 1600, 'USD': 1200}, 'cadence': 'once',
+        'summary': 'One week to audit, plan and show first concepts, with a fixed quote at the end. Credited in full if you continue within 30 days.',
+    },
+    {
+        'id': 'launch-kit', 'name': 'Launch Kit', 'price': {'CAD': 6100, 'USD': 4500}, 'cadence': 'once',
+        'summary': 'Brand Start, Website Start and an Intro together, about 10% less than separately.',
+        'packages': ['brand-start', 'web-start', 'video-intro'],
+    },
+    {
+        'id': 'ops-upgrade', 'name': 'Ops Upgrade', 'price': {'CAD': 8500, 'USD': 6300}, 'cadence': 'once',
+        'summary': 'Systems Start and Product Start together.',
+        'packages': ['systems-start', 'product-start'],
+    },
+    {
+        'id': 'site-care', 'name': 'Site Care', 'price': {'CAD': 540, 'USD': 400}, 'cadence': 'month',
+        'summary': 'Updates, small edits, monitoring and a monthly report.',
+    },
+    {
+        'id': 'systems-care', 'name': 'Systems Care', 'price': {'CAD': 950, 'USD': 700}, 'cadence': 'month',
+        'summary': 'Monitoring, fixes and small improvements to your tools.',
+    },
+]
+
+PRICING_INCLUDED = [
+    ('Scope in writing', 'Every deliverable, date and price in one document that you approve before we start.'),
+    ('Search setup', 'Page titles, structure and a sitemap on every website and web app.'),
+    ('Analytics', 'Cookie-free reports on visits and enquiries, on every website and web app.'),
+    ('Speed check', 'Every page tested on a mid-range phone before launch.'),
+    ('Handover and support', 'Training, documentation and 30 days of support for fixes.'),
+    ('You own it', 'Files, designs and code are yours once the project is paid.'),
+]
+
+PRICING_NOT_INCLUDED = [
+    'Domain names, hosting and software licences, billed by the provider at cost',
+    'Stock photos, footage and font licences, unless your quote says otherwise',
+    'Paid advertising and usage fees for AI services',
+    'Writing long-form content, unless your quote includes it',
+]
+
+PRICING_PAYMENT = [
+    ('Projects up to $9,500 CAD', '50% to start and 50% on delivery.'),
+    ('Larger projects', 'Paid in milestones: 40% to start, 30% at the midpoint and 30% on delivery.'),
+    ('Starter Sprint', 'Paid up front. If you continue within 30 days, the full amount is credited to your project.'),
+    ('Care plans', 'Billed monthly, with no lock-in after the first three months.'),
+]
+
+PRICING_FAQ = [
+    ('Are these prices final?', 'They are starting prices for a typical project of that size. After a short call you get a fixed quote in writing, and that is the price you pay. Most quotes land close to the starting price.'),
+    ('What does “from” mean next to a price?', 'Those packages depend on what we find in discovery, so the starting price is a floor rather than a typical total. The fixed quote comes at the end of discovery.'),
+    ('What is not included in the price?', 'Third-party costs such as domains, hosting, software licences and stock assets, which are billed at cost. Your quote lists anything that applies to your project.'),
+    ('How do payments work?', 'Smaller projects are paid half to start and half on delivery. Larger ones are paid in three milestones. Care plans are billed monthly.'),
+    ('Can I start small before committing to a project?', 'Yes. The Starter Sprint is one week of audit, planning and first concepts. If you go ahead within 30 days, its full price is credited to your project.'),
+    ('What happens if I want to change something mid-project?', 'Feedback on the agreed work is covered by your revision rounds. Anything new is written up with its cost and effect on the dates, and you approve it before we do it.'),
 ]

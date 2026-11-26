@@ -341,3 +341,63 @@ if (form) {
     }
   });
 }
+
+// Pricing: the currency toggle (both amounts are in the HTML; the choice is remembered) and the
+// service tabs (every panel is in the HTML; ?service= picks one).
+const currencyButtons = $$("[data-currency]");
+function setCurrency(code) {
+  document.documentElement.dataset.currency = code;
+  currencyButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.currency === code)));
+  try {
+    localStorage.setItem("pixeltec-currency", code);
+  } catch (e) {}
+}
+if (currencyButtons.length) {
+  let saved = "CAD";
+  try {
+    saved = localStorage.getItem("pixeltec-currency") || saved;
+  } catch (e) {}
+  setCurrency(saved === "USD" ? "USD" : "CAD");
+  currencyButtons.forEach((b) => b.addEventListener("click", () => setCurrency(b.dataset.currency)));
+}
+const priceTabs = $$("[role=tab][data-tab]");
+function selectTab(tab, focus) {
+  priceTabs.forEach((t) => {
+    const on = t === tab;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    const panel = $(`[data-panel="${t.dataset.tab}"]`);
+    if (panel) panel.hidden = !on;
+  });
+  if (focus) tab.focus();
+  if (location.pathname.startsWith("/pricing")) history.replaceState(null, "", `${location.pathname}?service=${tab.dataset.tab}${location.hash}`);
+}
+if (priceTabs.length) {
+  const wanted = new URLSearchParams(location.search).get("service");
+  const initial = priceTabs.find((t) => t.dataset.tab === wanted);
+  if (initial) selectTab(initial, false);
+  priceTabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => selectTab(tab, false));
+    tab.addEventListener("keydown", (e) => {
+      const move = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: priceTabs.length - 1 - i }[e.key];
+      if (move === undefined) return;
+      e.preventDefault();
+      selectTab(priceTabs[(i + move + priceTabs.length) % priceTabs.length], true);
+    });
+  });
+}
+
+// The wordmark at the foot of every page is sized to span the full width exactly.
+const footerMark = $(".footer-mark .logo-word");
+function fitMark() {
+  if (!footerMark) return;
+  footerMark.style.fontSize = "100px";
+  const width = footerMark.getBoundingClientRect().width;
+  const box = footerMark.parentElement;
+  const style = getComputedStyle(box);
+  const room = box.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  if (width) footerMark.style.fontSize = `${Math.floor((100 * room) / width)}px`;
+}
+fitMark();
+addEventListener("resize", fitMark, { passive: true });
+if (document.fonts) document.fonts.ready.then(fitMark);

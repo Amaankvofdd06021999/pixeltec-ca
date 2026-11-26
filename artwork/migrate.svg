@@ -1,0 +1,8 @@
+<svg class="sketch art art-migrate" viewBox="0 0 240 150" role="img" aria-label="Contacts moving from an old spreadsheet into a new CRM" xmlns="http://www.w3.org/2000/svg"><g class="art-ink" fill="none" stroke="#253b78" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <g class="sheet"><rect x="10" y="30" width="80" height="90" rx="6" fill="#faf7ec" stroke-width="5"/><path d="M10 60H90M10 90H90M50 30V120" stroke-width="3"/></g>
+        <g class="no-draw"><path class="flow" d="M96 75H144" stroke-width="4"/></g>
+        <rect x="150" y="24" width="80" height="102" rx="10" fill="#ccd9ed" stroke-width="5"/>
+        <circle cx="168" cy="50" r="7" fill="#faf7ec" stroke-width="3"/><circle cx="168" cy="76" r="7" fill="#faf7ec" stroke-width="3"/><circle cx="168" cy="102" r="7" fill="#faf7ec" stroke-width="3"/>
+        <path d="M182 50H216M182 76H216M182 102H216" stroke-width="4"/>
+        <circle class="mover" style="--i:0;--dy:-25px" cx="50" cy="75" r="7" fill="#eeb4a0" stroke-width="3"/><circle class="mover" style="--i:1;--dy:1px" cx="50" cy="75" r="7" fill="#f3df86" stroke-width="3"/><circle class="mover" style="--i:2;--dy:27px" cx="50" cy="75" r="7" fill="#f1dad8" stroke-width="3"/>
+        </g></svg>

@@ -15,3 +15,5 @@ Static agency site. Python 3 standard library only, generating HTML into `dist/`
 - Every illustration line is redrawn in pencil by `src/static/ink.js` (p5.brush). In `art.css`, select animated parts by class, never by tag or `:nth-child`. Use `<g class="no-brush">` for lines that must stay clean.
 - Arrows are the single `arrow()` component. Do not type arrow glyphs such as ↗ into templates.
 - The hero is sized from `--fig-w` in `src/static/style.css`. The character's seat is y=800 in its viewBox; keep that if you redraw it.
+- Pixel dissolves come from `src/static/pixel.js`: add `data-pixel-reveal` to a colour band to have it dissolve in; page links get the transition automatically.
+- Prices live in `PACKAGES` and `OFFERS` in `src/content.py`, in both CAD and USD, and are rendered only through `price()`.

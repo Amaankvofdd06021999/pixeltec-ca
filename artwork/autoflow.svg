@@ -1,0 +1,8 @@
+<svg class="sketch art art-autoflow" viewBox="0 0 240 150" role="img" aria-label="An email, a short wait and a text reply sent automatically" xmlns="http://www.w3.org/2000/svg"><g class="art-ink" fill="none" stroke="#253b78" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <g class="no-draw"><path class="flow" d="M70 74H96M144 74H172" stroke-width="4"/></g>
+        <g class="packets" stroke="none" fill="#eeb4a0"><circle r="5"><animateMotion dur="2s" repeatCount="indefinite" path="M70 74H172"/></circle></g>
+        <rect x="12" y="54" width="58" height="40" rx="6" fill="#faf7ec" stroke-width="5"/><path d="M15 58L41 78L67 58" stroke-width="4"/>
+        <circle cx="120" cy="74" r="24" fill="#f3df86" stroke-width="5"/><path d="M120 60V74H131" stroke-width="4"/>
+        <g class="bubble"><path d="M186 92L182 106L200 92" fill="#e7e7f7" stroke-width="4"/><rect class="bubble-fill" x="172" y="52" width="58" height="42" rx="16" fill="#e7e7f7" stroke-width="5"/>
+        <g stroke="none" fill="#253b78"><circle class="dot" style="--i:0" cx="190" cy="73" r="3.5"/><circle class="dot" style="--i:1" cx="201" cy="73" r="3.5"/><circle class="dot" style="--i:2" cx="212" cy="73" r="3.5"/></g></g>
+        </g></svg>

@@ -1,6 +1,6 @@
 """Home page."""
 
-from components import arrow, article_cards, button, cta, faqs, label, pixel_word, service_list, work_cases
+from components import arrow, article_cards, button, cta, faqs, label, pixel_word, price_tabs, promises, service_list, starter_sprint, work_cases
 from layout import page
 from content import FAQ
 from illustrations import browser, hero_mascot, lightbulb, mascot, rocket
@@ -9,12 +9,11 @@ from illustrations import browser, hero_mascot, lightbulb, mascot, rocket
 def build():
     home = f'''
     <section class="hero lavender">
-        <h1 class="hero-title"><span class="hero-line hero-line-a">Good <br>{pixel_word('ideas.', 2, 4)}</span> <span class="hero-line hero-line-b">Great <br>chemistry.</span></h1>
+        <h1 class="hero-title"><span class="hero-line hero-line-a">Every <br>{pixel_word('pixel,', 1, 3)}</span> <span class="hero-line hero-line-b">on <br>purpose.</span></h1>
         <div class="hero-intro">
-            <p>We mix curious thinking with hands-on making. Brands, digital products, and business tools, made for people.</p>
+            <p>Brands, websites, business tools, GoHighLevel setups, products and video, designed and built by one team. Clear prices. No surprises.</p>
             <div class="hero-actions">
                 {button('Let’s make something')}
-                <button class="button outline wave-hello" type="button">Say hello</button>
             </div>
         </div>
         <div class="hero-figure">
@@ -115,13 +114,29 @@ def build():
         </div>
         {article_cards()}
     </section>
+    <section class="deal-section section cream" id="the-deal">
+        <div class="section-heading">
+            <div>
+                {label('07 / THE DEAL')}
+                <h2>Know what it costs<br>before we start.</h2>
+                <p>Every price is a starting point. After a short call you get a fixed written quote, and nothing begins until you’ve said yes.</p>
+            </div>
+        </div>
+        {price_tabs(compact=True)}
+        {starter_sprint('NOT SURE YET?', 'Start with a one-week Starter Sprint.')}
+        {promises()}
+        <div class="section-foot">
+            {button('See all pricing','/pricing/','outline')}
+            <p class="bridge">Still have questions? Good.</p>
+        </div>
+    </section>
     <section class="home-faq section cream">
         <div>
-            {label('07 / GOOD QUESTIONS')}
+            {label('08 / GOOD QUESTIONS')}
             <h2>Curious?<br>We like that.</h2>
             <a class="underlink" href="/faq/">More questions, answered {arrow()}</a>
         </div>
         {faqs(FAQ[:4])}
     </section>{cta()}
     '''
-    page('', 'Good ideas. Great chemistry.', home, theme='home')
+    page('', 'Every pixel, on purpose', home, theme='home')

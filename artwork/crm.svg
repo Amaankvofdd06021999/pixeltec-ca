@@ -1,0 +1,21 @@
+<svg class="sketch art art-crm" viewBox="0 0 640 560" role="img" aria-label="Leads dropping into a funnel and moving across a sales pipeline, with a text reply on a phone" xmlns="http://www.w3.org/2000/svg"><g class="art-ink" fill="none" stroke="#253b78" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <g class="leads"><circle class="lead" style="--i:0;--dx:50px" cx="140" cy="50" r="13" fill="#eeb4a0" stroke-width="5"/><circle class="lead" style="--i:1;--dx:-2px" cx="192" cy="30" r="13" fill="#ccd9ed" stroke-width="5"/><circle class="lead" style="--i:2;--dx:-54px" cx="244" cy="54" r="13" fill="#f1dad8" stroke-width="5"/></g>
+        <g class="funnel"><path d="M80 92H300L222 204V250H158V204Z" fill="#f3df86"/><path d="M112 132H268" stroke-width="5" opacity=".5"/></g>
+        <g class="no-draw"><path class="flow" d="M190 250V318Q190 340 212 340H262"/></g>
+        <g class="packets" stroke="none" fill="#eeb4a0"><circle r="8"><animateMotion dur="1.8s" repeatCount="indefinite" path="M190 250V318Q190 340 212 340H262"/></circle></g>
+        <rect x="262" y="266" width="330" height="214" rx="12" fill="#faf7ec"/>
+        <rect class="col" style="--i:0" x="280" y="284" width="88" height="176" rx="8" fill="#e7e7f7" stroke-width="4"/><rect class="col" style="--i:1" x="383" y="284" width="88" height="176" rx="8" fill="#e7e7f7" stroke-width="4"/><rect class="col won" style="--i:2" x="486" y="284" width="88" height="176" rx="8" fill="#e7e7f7" stroke-width="4"/>
+        <path d="M292 304H352M395 304H455M528 304H558" stroke-width="8"/>
+        <g class="no-draw" stroke-width="5"><path class="tick" pathLength="1" d="M498 304l7 7l13-15"/></g>
+        <rect class="col" style="--i:0" x="292" y="324" width="64" height="28" rx="6" fill="#faf7ec" stroke-width="4"/><rect class="col" style="--i:1" x="395" y="324" width="64" height="28" rx="6" fill="#faf7ec" stroke-width="4"/><rect class="col" style="--i:2" x="498" y="324" width="64" height="28" rx="6" fill="#faf7ec" stroke-width="4"/>
+        <g class="deal"><rect x="292" y="366" width="64" height="30" rx="6" fill="#eeb4a0" stroke-width="4"/><path d="M304 381H340" stroke-width="4"/></g>
+        <g class="phone-wrap"><g class="phone">
+        <rect x="62" y="300" width="112" height="200" rx="18" fill="#ccd9ed"/>
+        <rect x="76" y="322" width="84" height="150" rx="8" fill="#faf7ec" stroke-width="4"/>
+        <rect class="msg" style="--i:0" x="84" y="334" width="56" height="22" rx="10" fill="#e7e7f7" stroke-width="4"/>
+        <rect class="msg" style="--i:1" x="96" y="366" width="56" height="22" rx="10" fill="#eeb4a0" stroke-width="4"/>
+        <g class="typing" stroke="none" fill="#253b78"><circle class="dot" style="--i:0" cx="104" cy="414" r="4"/><circle class="dot" style="--i:1" cx="118" cy="414" r="4"/><circle class="dot" style="--i:2" cx="132" cy="414" r="4"/></g>
+        <path d="M106 486H130" stroke-width="5"/>
+        </g></g>
+        <g class="floaters"><path class="f1" d="M580 72h24M592 60v24" stroke-width="5"/><path class="f2" d="M430 76L435.6 90.4L450 96L435.6 101.6L430 116L424.4 101.6L410 96L424.4 90.4Z" fill="#f3df86" stroke-width="5"/><circle class="f3" cx="36" cy="250" r="9" fill="#eeb4a0" stroke-width="5"/></g>
+        </g></svg>

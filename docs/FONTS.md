@@ -4,7 +4,7 @@ All fonts are self-hosted in `src/static/assets/`.
 
 | Font | Role | Where it is used | Licence |
 | --- | --- | --- | --- |
-| Bayon | Display headings | Every heading | SIL Open Font Licence (`bayon-OFL.txt`) |
+| ZT Hakimi | Display headings | Every heading, in sentence case (`hakimi.woff2`, a variable subset, weights 400–700) | Commercial, licensed to Pixeltec; taken from the earlier Pixeltec site build. Do not redistribute the file. |
 | Manrope | Body and interface text | Everything else | SIL Open Font Licence (`manrope-OFL.txt`) |
 | Magic Pixel | Wordmark accent (`.pxw`) | The logo, the home loader, and one word in a display heading | Envato, licensed to the Pixeltec account |
 
@@ -19,4 +19,4 @@ Magic Pixel has two voices in one file: bold sans capitals, and a slanted pixel 
 
 ## Licensing
 
-Magic Pixel (The Halal Design Studio) is a commercial font downloaded from Envato on 5 November 2026. The licence covers this project, not redistribution of the font file. Keep the repository private, or remove `magic-pixel.woff2` before making it public. `make package` includes it in its ZIP, so share that ZIP only with people covered by the licence.
+Magic Pixel (The Halal Design Studio) is a commercial font downloaded from Envato on 5 November 2026. The licence covers this project, not redistribution of the font file. Keep the repository private, or remove `magic-pixel.woff2` and `hakimi.woff2` before making it public. `make package` includes it in its ZIP, so share that ZIP only with people covered by the licence.

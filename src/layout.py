@@ -1,5 +1,6 @@
 """The page shell: document head, site header and footer."""
 
+import hashlib
 import re
 from html import escape
 from pathlib import Path
@@ -15,6 +16,9 @@ DEFAULT_DESCRIPTION = (
 LOGO = '<span class="logo-flower">✳</span><span class="logo-word">P<i>ix</i>ELTEC</span>'
 # The home page plays a short intro once per browser tab. The head script decides before first paint;
 # src/static/app.js lifts the loader, and CSS hides it on its own if the script never runs.
+# Set by src/static/pixel.js on the page being left, so the next page starts under a solid cover that
+# then pixel-dissolves away (the cover is drawn by CSS until the script takes over).
+PIXEL_HEAD = '<script>try{if(sessionStorage.getItem("pixeltec-dissolve")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("pixel-in")}catch(e){}</script>'
 LOADER_HEAD = '<script>try{if(!sessionStorage.getItem("pixeltec-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("loading")}catch(e){}</script>'
 LOADER = (
     '<div class="loader" aria-hidden="true"><div class="loader-words">'
@@ -26,6 +30,15 @@ LOADER = (
     '<b>%</b>'
     + '</div><p>Warming up the good ideas</p></div>'
 )
+
+
+def asset(path):
+    """A site-relative URL for a file in src/static, with a version taken from its contents, so a
+    browser never keeps an old stylesheet or script after a change."""
+    data = (ROOT / 'src' / 'static' / path.lstrip('/')).read_bytes()
+    return path + '?v=' + hashlib.sha1(data).hexdigest()[:8]
+
+
 PAGES = []  # Routes rendered so far, in build order. Written to page-manifest.json.
 
 
@@ -33,6 +46,7 @@ def header(active):
     links = [
         ('Work', '/work/'),
         ('Services', '/services/'),
+        ('Pricing', '/pricing/'),
         ('Studio', '/studio/'),
         ('Our process', '/process/'),
         ('Journal', '/journal/'),
@@ -67,6 +81,7 @@ def footer():
             <p>Curious minds.<br>Good things in the making.</p>
             <div>
                 <a href="/services/">Services</a>
+                <a href="/pricing/">Pricing</a>
                 <a href="/work/">Work</a>
                 <a href="/studio/">Studio</a>
             </div>
@@ -85,6 +100,7 @@ def footer():
             <button id="motion-toggle" aria-pressed="false">Motion: on</button>
             <a href="#top">Back to top ↑</a>
         </div>
+        <div class="footer-mark" aria-hidden="true"><span class="logo-word">P<i>ix</i>ELTEC</span></div>
     </footer>
     '''
 
@@ -102,7 +118,7 @@ def page(slug, title, body, active='', theme='', desc=None, filename=None, noind
     desc = escape(desc or DEFAULT_DESCRIPTION, quote=True)
     robots = '<meta name="robots" content="noindex">' if noindex else ''
     # p5.brush re-inks the illustrations (src/static/ink.js). It must load before ink.js.
-    brush = '<script defer src="/assets/brush.js"></script>'
+    brush = f'<script defer src="{asset("/assets/brush.js")}"></script>'
     html = f'''<!doctype html>
     <html lang="en">
     <head>
@@ -115,13 +131,14 @@ def page(slug, title, body, active='', theme='', desc=None, filename=None, noind
         <meta property="og:title" content="{escape(title, quote=True)} — Pixeltec">
         <meta property="og:description" content="{desc}">
         <link rel="icon" href="/assets/favicon.svg">
-        <link rel="preload" href="/assets/bayon.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="stylesheet" href="/style.css">
+        <link rel="preload" href="{asset("/assets/hakimi.woff2")}" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="{asset("/style.css")}">
         {brush}
         {LOADER_HEAD if theme == "home" else ""}
-        <script defer src="/app.js"></script>
-        <link rel="stylesheet" href="/motion.css"><link rel="stylesheet" href="/art.css">
-        <script defer src="/motion.js"></script><script defer src="/art.js"></script><script defer src="/ink.js"></script>
+        {PIXEL_HEAD}
+        <script defer src="{asset("/app.js")}"></script>
+        <link rel="stylesheet" href="{asset("/motion.css")}"><link rel="stylesheet" href="{asset("/art.css")}">
+        <script defer src="{asset("/motion.js")}"></script><script defer src="{asset("/art.js")}"></script><script defer src="{asset("/ink.js")}"></script><script defer src="{asset("/pixel.js")}"></script>
     </head>
     <body class="{theme}" id="top">{LOADER if theme == "home" else ""}{header(active)}<main id="main">{body}</main>{footer()}</body>
     </html>'''
