@@ -27,7 +27,7 @@ DEFAULT_DESCRIPTION = (
     'Pixeltec is a design and technology studio for brands, digital products, business systems, '
     'web apps, and motion. Human thinking, thoughtfully built.'
 )
-LOGO = '<span class="logo-flower">✳</span><span class="logo-word">P<i>ix</i>ELTEC</span>'
+LOGO = '<span class="logo-word">P<i>ix</i>ELTEC</span>'
 # The home page plays a short intro once per browser tab. The head script decides before first paint;
 # src/static/app.js lifts the loader, and CSS hides it on its own if the script never runs.
 # Set by src/static/pixel.js on the page being left, so the next page starts under a solid cover that
@@ -182,7 +182,7 @@ def page(slug, title, body, active='', theme='', desc=None, filename=None, noind
         {PIXEL_HEAD}
         <script defer src="{asset("/app.js")}"></script>
         <link rel="stylesheet" href="{asset("/motion.css")}"><link rel="stylesheet" href="{asset("/art.css")}">
-        <script defer src="{asset("/motion.js")}"></script><script defer src="{asset("/art.js")}"></script><script defer src="{asset("/ink.js")}"></script><script defer src="{asset("/pixel.js")}"></script>
+        <script defer src="{asset("/motion.js")}"></script><script defer src="{asset("/art.js")}"></script><script defer src="{asset("/ink.js")}"></script><script defer src="{asset("/pixel.js")}"></script><script defer src="{asset("/mark.js")}"></script>
     </head>
     <body class="{theme}" id="top">{LOADER if theme == "home" else ""}{header(active)}<main id="main">{body}</main>{footer()}</body>
     </html>'''

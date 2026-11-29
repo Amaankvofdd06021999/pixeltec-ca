@@ -36,6 +36,15 @@ preference.addEventListener("change", (e) => {
   setMotion();
 });
 $$("[data-year]").forEach((e) => (e.textContent = new Date().getFullYear()));
+// The header is sticky. Its height is shared with CSS so anchors, the process story and the phone
+// menu start just below it.
+const siteHeader = $(".site-header");
+function measureHeader() {
+  if (siteHeader) document.documentElement.style.setProperty("--header-h", `${siteHeader.offsetHeight}px`);
+}
+measureHeader();
+addEventListener("resize", measureHeader, { passive: true });
+if (document.fonts) document.fonts.ready.then(measureHeader);
 const menu = $("#mobile-menu"),
   menuButton = $(".menu-toggle");
 function closeMenu() {

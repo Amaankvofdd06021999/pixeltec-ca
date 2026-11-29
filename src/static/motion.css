@@ -34,21 +34,6 @@
 .article-card:hover .article-art .sketch {
   transform: scale(1.06);
 }
-.process-chapter {
-  position: relative;
-}
-.process-chapter:after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 8%;
-  bottom: 8%;
-  width: 1px;
-  background: var(--ink);
-  opacity: 0.2;
-  transform-origin: top;
-  transform: scaleY(var(--chapter-progress, 0));
-}
 .story-scene.active[data-scene="1"] .sketch {
   animation: interface-float 5s ease-in-out infinite;
 }
@@ -119,9 +104,6 @@
   translate: none !important;
 }
 @media (max-width: 800px) {
-  .process-chapter:after {
-    display: none;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .motion-enter {

@@ -14,7 +14,7 @@
     hero = one(".hero");
   const cable = one(".hero-mascot .cable-ink");
   const cableLength = cable ? cable.getTotalLength() : 0;
-  const chapters = all(".process-chapter"),
+  const chapters = all(".step-chapter"),
     banners = all(".contact-banner");
   let queued = false;
   function schedule() {
@@ -67,7 +67,7 @@
     { threshold: 0.12 },
   );
   all(
-    ".section-heading, .svc, .case, .article-card, .step-grid article, .three-columns article, .deliverables article, .role-grid, .output, .pkg, .bundle, .care, .sprint, .footer-mark",
+    ".section-heading, .svc, .case, .article-card, .step-grid article, .three-columns article, .deliverables article, .step-card, .pkg, .care, .sprint, .footer-mark",
   ).forEach((el, i) => {
     el.classList.add("motion-enter");
     el.style.setProperty("--reveal-delay", `${(i % 3) * 65}ms`);

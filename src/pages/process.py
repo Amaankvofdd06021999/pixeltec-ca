@@ -73,21 +73,19 @@ def story():
 
 def build():
     chapters = ''
-    for i, ((name, _), (title, human, ai, out)) in enumerate(zip(PROCESS, ROLES)):
+    for i, ((name, text), (title, human, ai, out)) in enumerate(zip(PROCESS, ROLES)):
         chapters += f'''
-        <section class="process-chapter text-only section {"cream" if i % 2 == 0 else "blue"}">
-            <div>
-                {label(f"0{i+1} / {name.upper()}")}
+        <section class="step-chapter section {"cream" if i % 2 == 0 else "blue"}">
+            <div class="step-number" aria-hidden="true">0{i+1}</div>
+            <div class="step-main">
+                {label(f"STEP 0{i+1} / {name.upper()}")}
                 <h2>{title}</h2>
-                <div class="role-grid">
-                    <div><span>✳ PEOPLE LEAD</span>
-                        <p>{human}</p>
-                    </div>
-                    <div><span>✧ AI ASSISTS</span>
-                        <p>{ai}</p>
-                    </div>
+                <p class="step-lead">{text}</p>
+                <div class="step-cards">
+                    <div class="step-card step-people"><span class="step-icon" aria-hidden="true">✳</span><b>People lead</b><p>{human}</p></div>
+                    <div class="step-card step-ai"><span class="step-icon" aria-hidden="true">✧</span><b>AI assists</b><p>{ai}</p></div>
+                    <div class="step-card step-get"><span class="step-icon" aria-hidden="true">{i+1}/{len(PROCESS)}</span><b>You get</b><p>{out}</p></div>
                 </div>
-                <div class="output"><b>YOU GET</b> {out}</div>
             </div>
         </section>
         '''
