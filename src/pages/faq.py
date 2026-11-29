@@ -23,4 +23,5 @@ def build():
         </section>{cta()}
         ''',
         schema=[faq_schema(FAQ)],
+        desc='Answers about working with Pixeltec: how we use AI, what happens after launch, white-label work for agencies, and what to bring to the first conversation.',
     )

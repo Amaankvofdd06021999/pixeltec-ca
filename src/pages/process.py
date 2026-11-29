@@ -110,4 +110,5 @@ def build():
         </section>{cta()}
         ''',
         '/process/',
+        desc='How a Pixeltec project runs in four steps: a paid one-week Discovery Sprint, design and validation, build, then launch with 30 days of support. Plus how we use AI, with people in charge.',
     )

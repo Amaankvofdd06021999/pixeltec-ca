@@ -98,4 +98,4 @@ def build():
         {article_cards()}
     </section>{cta()}
     '''
-    page('', 'Pixeltec — Design & Engineering Studio', home, theme='home', full_title=True)
+    page('', 'Pixeltec — Design & Engineering Studio', home, theme='home', full_title=True, desc='Pixeltec designs and builds brands, websites, business tools, GoHighLevel setups, digital products and video. Clear starting prices and a fixed quote before work begins.')

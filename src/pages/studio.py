@@ -58,4 +58,5 @@ def build():
         </section>{cta('A good project<br>starts with hello.')}
         ''',
         '/studio/',
+        desc='Pixeltec is a design and engineering studio connecting branding, product design, engineering, business systems and motion. How we think and how we work with clients.',
     )

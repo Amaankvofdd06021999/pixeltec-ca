@@ -119,6 +119,25 @@ def footer():
     '''
 
 
+SECTIONS = {'services': 'Services', 'work': 'Work', 'journal': 'Journal'}
+
+
+def breadcrumbs(slug, title):
+    """BreadcrumbList structured data for a page below a section, such as /services/branding/."""
+    parts = slug.strip('/').split('/') if slug else []
+    if len(parts) < 2 or parts[0] not in SECTIONS:
+        return []
+    trail = [('Home', '/'), (SECTIONS[parts[0]], f'/{parts[0]}/'), (title, f'/{slug.strip("/")}/')]
+    return [{
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'name': name, 'item': SITE_URL + url}
+            for i, (name, url) in enumerate(trail)
+        ],
+    }]
+
+
 def json_ld(data):
     """A structured-data script tag. '</' is escaped so the JSON can never close the tag early."""
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
@@ -139,7 +158,7 @@ def page(slug, title, body, active='', theme='', desc=None, filename=None, noind
     robots = '<meta name="robots" content="noindex">' if noindex else ''
     doc_title = escape(title if full_title else title + ' — Pixeltec', quote=True)
     canonical = '' if filename else f'<link rel="canonical" href="{SITE_URL}{url}">'
-    structured = ''.join(json_ld(d) for d in ([ORGANIZATION] if not slug and not filename else []) + list(schema))
+    structured = ''.join(json_ld(d) for d in ([ORGANIZATION] if not slug and not filename else []) + breadcrumbs(slug, title) + list(schema))
     # p5.brush re-inks the illustrations (src/static/ink.js). It must load before ink.js.
     brush = f'<script defer src="{asset("/assets/brush.js")}"></script>'
     html = f'''<!doctype html>

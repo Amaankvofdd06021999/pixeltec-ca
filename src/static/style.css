@@ -3523,3 +3523,15 @@ h2 .pxw {
     margin-left: 0;
   }
 }
+.more-notes {
+  display: grid;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.case-details .underlink {
+  display: inline-flex;
+  margin-top: 22px;
+}

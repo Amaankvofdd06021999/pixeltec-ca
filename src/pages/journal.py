@@ -28,6 +28,7 @@ def build():
         </section>{cta()}
         ''',
         '/journal/',
+        desc='Notes from the Pixeltec studio on business systems, brand thinking, and using AI with human judgement.',
     )
     for a in ARTICLES:
         sections = ''.join(
@@ -62,6 +63,10 @@ def build():
                     <div class="article-end">Have a similar challenge? 
                         <a href="/contact/">{PRIMARY_CTA} {arrow()}</a>
                     </div>
+                    <nav class="more-notes" aria-label="More notes">
+                        {label("MORE NOTES")}
+                        {''.join(f'<a class="underlink" href="/journal/{o["slug"]}/">{o["title"]} {arrow()}</a>' for o in ARTICLES if o is not a)}
+                    </nav>
                 </article>
             </div>{cta()}
             ''',

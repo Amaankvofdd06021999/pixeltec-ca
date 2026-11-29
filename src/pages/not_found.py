@@ -17,5 +17,6 @@ def build():
         </section>
         ''',
         filename='404.html',
+        desc='This page could not be found on the Pixeltec website.',
         noindex=True,
     )

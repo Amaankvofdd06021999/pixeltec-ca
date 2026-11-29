@@ -51,7 +51,7 @@ def build():
         {process_steps()}
     </section>{cta('What are you<br>working on?')}
     '''
-    page('services', 'Services', services, '/services/')
+    page('services', 'Services', services, '/services/', desc='Six services from one team: branding, websites and web apps, business systems, GoHighLevel CRM and automation, product design and engineering, and video and motion.')
     for s in SERVICES:
         minis = [art(name, 'deliverable-art') for name in s.get('deliverable_art', [])] or [''] * len(s['deliverables'])
         deliver = (

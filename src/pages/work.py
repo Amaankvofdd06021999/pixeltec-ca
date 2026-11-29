@@ -1,6 +1,6 @@
 """Work overview and concept study pages."""
 
-from components import art, cta, label, morrow_visual, orbit_visual, work_cases
+from components import arrow, art, cta, label, morrow_visual, orbit_visual, work_cases
 from layout import page
 
 
@@ -27,6 +27,7 @@ def build():
         </section>{cta('Imagine what<br>we could make.')}
         ''',
         '/work/',
+        desc='Original concept studies from Pixeltec: Orbit, a calmer workspace for a service business, and Morrow, a fictional wellbeing brand identity.',
     )
     for name, theme, visual, headline, description, challenge, approach in [
         (
@@ -94,8 +95,10 @@ def build():
                     <h2>{'Make the everyday task easier.' if name=='orbit' else 'Make the system work everywhere.'}</h2>
                     <p>{'A real engagement would test the main workflows with the people doing the job, then validate permissions, data accuracy, and integration requirements before development.' if name=='orbit' else 'A real engagement would test the direction with the intended audience and check legibility, small-size use, print applications, and the brand’s motion behaviour.'}</p>
                     <p class="small-note">No client or commercial results are claimed for this concept.</p>
+                    <a class="underlink" href="/work/{'morrow' if name == 'orbit' else 'orbit'}/">Next concept: {'Morrow' if name == 'orbit' else 'Orbit'} {arrow()}</a>
                 </div>
             </section>{cta('Your challenge.<br>Our next conversation.')}
             ''',
             '/work/',
+            desc=description,
         )
