@@ -2,7 +2,7 @@
 
 from html import escape
 
-from content import ARTICLES, CONCEPTS, OFFERS, PACKAGES, SERVICES
+from content import ARTICLES, CONCEPTS, OFFERS, PACKAGES, PROCESS, SERVICES
 from illustrations import SKETCHES, rocket
 
 
@@ -15,11 +15,19 @@ def arrow():
 
 
 def pixel_word(word, start, end):
-    """One display word in Magic Pixel: bold capitals, with letters start:end in its pixel script."""
-    return f'<span class="pxw">{word[:start].upper()}<i>{word[start:end].lower()}</i>{word[end:].upper()}</span>'
+    """One display word in Magic Pixel: bold capitals, with letters start:end in its pixel script.
+
+    The markup keeps the word in lower case and CSS sets the capitals, so screen readers and search
+    engines read the real word ("hello."), not "HEllO".
+    """
+    word = word.lower()
+    return f'<span class="pxw">{word[:start]}<i>{word[start:end]}</i>{word[end:]}</span>'
 
 
-def button(text, href='/contact/', kind=''):
+PRIMARY_CTA = 'Book a discovery call'
+
+
+def button(text=PRIMARY_CTA, href='/contact/', kind=''):
     return f'<a class="button {kind}" href="{href}">{text}{arrow()}</a>'
 
 
@@ -58,15 +66,15 @@ def faqs(items):
     )
 
 
-def cta(title='Got a little<br>“what if”?'):
+def cta(title='Bring the problem,<br>the budget and<br>the deadline.'):
     return f'''
     <section class="contact-banner">
         <div>
-            {label('LET’S MAKE SOMETHING GOOD')}
+            {label('GOT A LITTLE “WHAT IF”?')}
             <h2>{title}</h2>
-            <p class="banner-note">Big ideas welcome. Half-formed ones, too.</p>
+            <p class="banner-note">Tell us what you need and when. We’ll come back with next steps.</p>
         </div>
-        <a class="circle-cta" href="/contact/" aria-label="Start a project">{arrow()}LET’S TALK</a>
+        <a class="circle-cta" href="/contact/" aria-label="{PRIMARY_CTA}">{arrow()}BOOK A CALL</a>
         <div class="banner-doodle" aria-hidden="true">
             {rocket()}
         </div>
@@ -175,8 +183,6 @@ def article_cards():
 
 
 def package_card(pkg, compact=False):
-    service = next(s for s in SERVICES if s['slug'] == pkg['service'])
-    chip = '<span class="chip">Most chosen</span>' if pkg['chosen'] else ''
     if compact:
         action = button('See what’s included', '/pricing/?service=' + pkg['service'] + '#packages', 'outline')
         items = ''
@@ -184,8 +190,8 @@ def package_card(pkg, compact=False):
         action = button('Choose ' + pkg['name'], '/contact/?service=' + pkg['service'] + '&amp;package=' + pkg['id'], 'outline')
         items = '<ul class="pkg-list">' + ''.join(f'<li>{item}</li>' for item in pkg['includes']) + '</ul>'
     return f'''
-    <article class="pkg{' pkg-chosen' if pkg['chosen'] else ''}{' pkg-compact' if compact else ''}">
-        <div class="pkg-top"><span class="pkg-service">{pkg['tier']}</span>{chip}</div>
+    <article class="pkg{' pkg-compact' if compact else ''}">
+        <div class="pkg-top"><span class="pkg-service">{pkg['tier']}</span></div>
         <h3>{pkg['name']}</h3>
         <p class="pkg-for">{pkg['for']}</p>
         {price(pkg['price'], prefix='from' if pkg['from'] else '')}
@@ -214,8 +220,8 @@ def price_tabs(compact=False):
     )
 
 
-def starter_sprint(eyebrow, title, tag='h3'):
-    sprint = next(o for o in OFFERS if o['id'] == 'starter-sprint')
+def discovery_sprint(eyebrow, title, tag='h3'):
+    sprint = next(o for o in OFFERS if o['id'] == 'discovery-sprint')
     return f'''
     <div class="sprint">
         <div>
@@ -225,7 +231,7 @@ def starter_sprint(eyebrow, title, tag='h3'):
         </div>
         <div class="sprint-side">
             {price(sprint['price'])}
-            {button('Book a Starter Sprint', '/contact/?offer=starter-sprint')}
+            {button('Start with the Discovery Sprint', '/contact/?offer=discovery-sprint')}
         </div>
     </div>
     '''
@@ -240,3 +246,17 @@ PROMISES = [
 
 def promises():
     return '<div class="promises">' + ''.join(f'<div><b>{t}</b><p>{d}</p></div>' for t, d in PROMISES) + '</div>'
+
+
+def process_steps(details=None):
+    """The four process steps. details, when given, replaces each step's description with a
+    service-specific (title, text) pair, so a service page keeps its own wording under the shared names."""
+    rows = []
+    for i, (name, text) in enumerate(PROCESS):
+        if details:
+            title, text = details[i]
+            head = f'<span class="step-no">0{i+1}</span><span class="step-name">{name}</span><h3>{title}</h3>'
+        else:
+            head = f'<span class="step-no">0{i+1}</span><h3>{name}</h3>'
+        rows.append(f'<article>{head}<p>{text}</p></article>')
+    return '<div class="step-grid">' + ''.join(rows) + '</div>'

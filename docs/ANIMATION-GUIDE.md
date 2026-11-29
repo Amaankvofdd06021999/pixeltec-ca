@@ -16,7 +16,7 @@ The original vector artwork and readable animation source are included. No anima
 | Illustration animation: scroll build, scroll position, pointer, click | `src/static/art.css`, one block per illustration |
 | Scroll, pointer and click values for illustrations | `src/static/art.js` |
 | Stroke-by-stroke sketch entrances | `src/static/app.js`: `drawSketch` |
-| Scroll-controlled idea → interface → rocket story | `src/static/app.js`: `updateScroll` |
+| Scroll-controlled process story on the Process page, one stage per step | `src/static/app.js`: `updateScroll` (stage count comes from the number of `[data-scene]` elements) |
 | Staggered section entrances | `src/static/motion.js`: IntersectionObserver |
 | Process illustration movement and connecting line | `src/static/motion.js`: `chapters`; `src/static/motion.css`: `.process-chapter` |
 | Launch illustration movement | `src/static/motion.js`: `banners`; `src/static/motion.css` |

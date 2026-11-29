@@ -1,14 +1,28 @@
 """The page shell: document head, site header and footer."""
 
 import hashlib
+import json
 import re
 from html import escape
 from pathlib import Path
 
-from components import arrow, button
+from components import PRIMARY_CTA, arrow, button
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
+SITE_URL = 'https://www.pixeltec.ca'
+# Organization structured data for search engines and AI answer engines. Add profile URLs (LinkedIn,
+# Clutch, Behance) to sameAs once they exist.
+ORGANIZATION = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    'name': 'Pixeltec',
+    'url': SITE_URL + '/',
+    'logo': SITE_URL + '/assets/favicon.svg',
+    'email': 'hi@pixeltec.ca',
+    'description': 'Design and engineering studio for brands, websites, business systems, GoHighLevel CRM, digital products and motion.',
+    'sameAs': [],
+}
 DEFAULT_DESCRIPTION = (
     'Pixeltec is a design and technology studio for brands, digital products, business systems, '
     'web apps, and motion. Human thinking, thoughtfully built.'
@@ -62,12 +76,12 @@ def header(active):
         <nav aria-label="Main navigation" class="desktop-nav">
             {nav}
         </nav>
-        {button('Let’s talk',kind='nav-cta')}
+        {button(kind='nav-cta')}
         <button class="menu-toggle" aria-controls="mobile-menu" aria-expanded="false">Menu <span>+</span></button>
     </header>
     <nav id="mobile-menu" aria-label="Mobile navigation" hidden>
         {nav}
-        <a href="/contact/">Let’s talk {arrow()}</a>
+        <a href="/contact/">{PRIMARY_CTA} {arrow()}</a>
         <a href="/faq/">FAQs</a>
     </nav>
     '''
@@ -105,18 +119,27 @@ def footer():
     '''
 
 
-def page(slug, title, body, active='', theme='', desc=None, filename=None, noindex=False):
+def json_ld(data):
+    """A structured-data script tag. '</' is escaped so the JSON can never close the tag early."""
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+
+
+def page(slug, title, body, active='', theme='', desc=None, filename=None, noindex=False, full_title=False, schema=()):
     """Render one page into dist/.
 
     Newlines and indentation in templates are removed from the output, so a template line may only
     break between tags, never inside a run of text. Pass filename to write a file outside the
-    route list, such as 404.html.
+    route list, such as 404.html. full_title uses title as the whole <title> instead of adding
+    " — Pixeltec"; schema is a list of structured-data dicts for the page.
     """
     url = '/' + slug.strip('/') + '/' if slug else '/'
     path = DIST / filename if filename else DIST / slug / 'index.html'
     path.parent.mkdir(parents=True, exist_ok=True)
     desc = escape(desc or DEFAULT_DESCRIPTION, quote=True)
     robots = '<meta name="robots" content="noindex">' if noindex else ''
+    doc_title = escape(title if full_title else title + ' — Pixeltec', quote=True)
+    canonical = '' if filename else f'<link rel="canonical" href="{SITE_URL}{url}">'
+    structured = ''.join(json_ld(d) for d in ([ORGANIZATION] if not slug and not filename else []) + list(schema))
     # p5.brush re-inks the illustrations (src/static/ink.js). It must load before ink.js.
     brush = f'<script defer src="{asset("/assets/brush.js")}"></script>'
     html = f'''<!doctype html>
@@ -125,12 +148,14 @@ def page(slug, title, body, active='', theme='', desc=None, filename=None, noind
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <meta name="theme-color" content="#e7e7f7">
-        <title>{escape(title)} — Pixeltec</title>
+        <title>{doc_title}</title>
         <meta name="description" content="{desc}">
         {robots}
-        <meta property="og:title" content="{escape(title, quote=True)} — Pixeltec">
+        {canonical}
+        <meta property="og:title" content="{doc_title}">
         <meta property="og:description" content="{desc}">
         <link rel="icon" href="/assets/favicon.svg">
+        {structured}
         <link rel="preload" href="{asset("/assets/hakimi.woff2")}" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" href="{asset("/style.css")}">
         {brush}
@@ -143,5 +168,5 @@ def page(slug, title, body, active='', theme='', desc=None, filename=None, noind
     <body class="{theme}" id="top">{LOADER if theme == "home" else ""}{header(active)}<main id="main">{body}</main>{footer()}</body>
     </html>'''
     path.write_text(re.sub(r'\n\s*', '', html), encoding='utf-8')
-    if not filename:
+    if not filename and not noindex:
         PAGES.append(url)

@@ -1,8 +1,28 @@
 """Services overview and one detail page per service."""
 
-from components import arrow, art, button, cta, faqs, label, service_list
-from layout import page
-from content import SERVICES
+from components import arrow, art, button, cta, faqs, label, price, process_steps, service_list
+from layout import SITE_URL, page
+from content import PACKAGES, SERVICES
+
+
+def faq_schema(items):
+    """FAQPage structured data for a list of (question, answer) pairs."""
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        'mainEntity': [
+            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in items
+        ],
+    }
+
+
+def timeline_answer(s, packages):
+    """How long it takes, from the service's own packages, so the answer always matches the prices."""
+    parts = [f"{p['timeline']} for {p['name']}" for p in packages]
+    return (
+        'How long will it take?',
+        f"Usually {', '.join(parts[:-1])} or {parts[-1]}. The Discovery Sprint adds one week at the start, and your fixed quote confirms the dates.",
+    )
 
 
 def build():
@@ -12,7 +32,7 @@ def build():
             {label('OUR SERVICES / THE WHOLE PICTURE')}
             <h1>Good thinking.<br>Hands-on making.</h1>
             <p>From how your brand feels to how your business runs. Six connected disciplines, shaped around what you need.</p>
-            {button('Find your starting point','/contact/')}
+            {button()}
         </div>
         {art('mascot')}
         <span class="aside page-note">a few useful superpowers.</span>
@@ -22,23 +42,13 @@ def build():
     </section>
     <section class="section blue">
         <div class="section-heading">
-            <h2>Meet us where<br>you are.</h2>
-            <p>A focused project or a connected journey.<br>We work out the right shape together.</p>
+            <div>
+                {label('GOOD THINGS TAKE SHAPE')}
+                <h2>How a project runs,<br>from sprint to launch.</h2>
+            </div>
+            <p>The same four steps for every service.<br>Prices are on the <a class="underlink" href="/pricing/">pricing page {arrow()}</a></p>
         </div>
-        <div class="three-columns">
-            <article><span>01</span>
-                <h3>Starting something</h3>
-                <p>Find a clear direction, define the first useful version, and bring a new brand or product into the world.</p>
-            </article>
-            <article><span>02</span>
-                <h3>Making it better</h3>
-                <p>Refresh an identity, simplify a journey, or replace a workflow that’s slowing the team down.</p>
-            </article>
-            <article><span>03</span>
-                <h3>Growing together</h3>
-                <p>Bring design and engineering support into a developing product, with priorities and milestones agreed along the way.</p>
-            </article>
-        </div>
+        {process_steps()}
     </section>{cta('What are you<br>working on?')}
     '''
     page('services', 'Services', services, '/services/')
@@ -52,14 +62,25 @@ def build():
             )
             + '</div>'
         )
-        steps = (
-            '<div class="step-grid">'
-            + ''.join(
-                f'<article><span class="step-no">0{i+1}</span><h3>{t}</h3><p>{d}</p></article>'
-                for i, (t, d) in enumerate(s['steps'])
-            )
-            + '</div>'
-        )
+        steps = process_steps(s['steps'])
+        packages = [p for p in PACKAGES if p['service'] == s['slug']]
+        first = packages[0]
+        service_faq = s['faq'] + [timeline_answer(s, packages)]
+        schema = [
+            {
+                '@context': 'https://schema.org',
+                '@type': 'Service',
+                'name': s['name'],
+                'description': s['intro'],
+                'url': f"{SITE_URL}/services/{s['slug']}/",
+                'provider': {'@type': 'Organization', 'name': 'Pixeltec', 'url': SITE_URL + '/'},
+                'offers': [
+                    {'@type': 'Offer', 'name': p['name'], 'price': p['price']['CAD'], 'priceCurrency': 'CAD'}
+                    for p in packages
+                ],
+            },
+            faq_schema(service_faq),
+        ]
         related = ''.join(
             f'<a href="/services/{r["slug"]}/">{r["name"]} {arrow()}</a>' for r in SERVICES if r != s
         )
@@ -71,7 +92,8 @@ def build():
                 {label(s['name'].upper())}
                 <h1>{s['title'].replace(chr(10),'<br>')}</h1>
                 <p>{s['intro']}</p>
-                {button('Talk about your project','/contact/?service='+s['slug'])}
+                <p class="service-answer">{first['name']} starts at {price(first['price'], kind='inline')}, with a fixed quote before anything begins.</p>
+                {button(href='/contact/?service='+s['slug'])}
             </div>
             {art(s['art'])}
             <span class="aside page-note">{s['short']}</span>
@@ -98,7 +120,7 @@ def build():
                 {label('A FEW USEFUL ANSWERS')}
                 <h2>Before we<br>get going.</h2>
             </div>
-            {faqs(s['faq'])}
+            {faqs(service_faq)}
         </section>
         <section class="related section cream">
             {label('BETTER TOGETHER')}
@@ -108,4 +130,4 @@ def build():
             </div>
         </section>{cta()}
         '''
-        page('services/' + s['slug'], s['name'], body, '/services/', desc=s['intro'])
+        page('services/' + s['slug'], s['name'], body, '/services/', desc=s['intro'], schema=schema)

@@ -16,4 +16,6 @@ Static agency site. Python 3 standard library only, generating HTML into `dist/`
 - Arrows are the single `arrow()` component. Do not type arrow glyphs such as ↗ into templates.
 - The hero is sized from `--fig-w` in `src/static/style.css`. The character's seat is y=800 in its viewBox; keep that if you redraw it.
 - Pixel dissolves come from `src/static/pixel.js`: add `data-pixel-reveal` to a colour band to have it dissolve in; page links get the transition automatically.
-- Prices live in `PACKAGES` and `OFFERS` in `src/content.py`, in both CAD and USD, and are rendered only through `price()`.
+- Prices live in `PACKAGES` and `OFFERS` in `src/content.py`. Set them in CAD with `money()`, which derives USD from one rate; render them only through `price()`.
+- The process is `PROCESS` in `src/content.py`, rendered by `process_steps()`. Do not write a different set of steps on any page.
+- Use `button()` with no label for the primary call to action (`PRIMARY_CTA`). Do not invent new button labels for it.

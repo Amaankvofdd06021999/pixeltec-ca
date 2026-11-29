@@ -16,7 +16,7 @@ make package  # check, export artwork, and write a ZIP to exports/
 
 | To change | Edit |
 | --- | --- |
-| Service, FAQ and journal copy | `src/content.py` |
+| Service, FAQ, process and journal copy | `src/content.py` (`PROCESS` is the one four-step model; `HOME_FAQ`, `FAQ` and `PRICING_FAQ` each hold different questions) |
 | A page's layout and copy | `src/pages/` (one module per page group) |
 | Shared fragments such as buttons, cards and the call to action | `src/components.py` |
 | Document head, header and footer | `src/layout.py` |
@@ -50,9 +50,9 @@ Home; services overview; six service details (branding, business systems and too
 - Hero character: blinks, follows the pointer with its eyes, waves and blinks once on load, and swings its legs while its seat is on screen. Its power cable draws itself into the next section on scroll.
 - Every character (the hero and the smaller ones on inner pages) waves and blinks when the pointer reaches it or it is tapped.
 - Eighteen animated illustrations (`src/illustrations.py`). Each one builds as it scrolls into view, moves with the scroll position, follows the pointer, and changes when clicked: the bulb switches on and off, the rocket launches, the brand board swaps palette, the video pauses, the CRM deal is won, the roadmap switch flips. The four small GHL deliverable drawings play when their row is hovered.
-- Sticky three-stage scroll story with progressive line drawing, reversible stage changes and matching captions.
+- On the Process page, a sticky scroll story with one stage per step in `PROCESS` (four), progressive line drawing, reversible stage changes and matching captions.
 - Hand-inked lines: as each illustration nears the screen, p5.brush draws its outlines in pencil and they fade in stroke by stroke. The pencil lines move with every animation.
-- A pricing page (`src/pages/pricing.py`, data in `PACKAGES`, `OFFERS` and friends in `src/content.py`): three packages per service behind tabs, bundles, the Starter Sprint, care plans and the deal. Prices are in the HTML in both CAD and USD; the toggle (`currency_toggle()`, `price()`) shows one and remembers the choice. The figures are placeholders until confirmed (`docs/BACKLOG.md`).
+- A pricing page (`src/pages/pricing.py`, data in `PACKAGES`, `OFFERS` and friends in `src/content.py`): three packages per service behind tabs, the Discovery Sprint, care plans and the deal. Prices are set in CAD; `money()` derives USD from one rate (`USD_PER_CAD`). Both are in the HTML; the toggle (`currency_toggle()`, `price()`) shows one, CAD by default, and remembers the choice on every page. The figures are placeholders until confirmed (`docs/BACKLOG.md`).
 - Pixel dissolves (`src/static/pixel.js`): a band marked `data-pixel-reveal` dissolves in from paper as it scrolls into view, and every link to another page of the site pixelates the page out and the next one in. Both stand down with reduced motion and the footer switch.
 - The wordmark closes every page at full width (`.footer-mark`, sized by `fitMark()` in `src/static/app.js`).
 - Services open as the page scrolls over them, on native `<details>` elements. A row opens when its heading crosses a line just below the middle of the screen and closes when the heading drops back under it, so everything that moves is below what is being read and the scroll position is never corrected mid-scroll. Rows can still be opened and closed by hand.
@@ -62,6 +62,13 @@ Home; services overview; six service details (branding, business systems and too
 - OS reduced-motion preference and a manual motion switch. Both stop every illustration.
 - Service-specific inquiry links preselect the corresponding service.
 - Contact validates locally, prepares a visible email draft, and offers email-app handoff or copy. It does not submit to a backend or store visitor data.
+
+## Buying path and search
+
+- One process everywhere: `PROCESS` in `src/content.py` (Discovery Sprint, Design & validate, Build, Launch & support), rendered by `process_steps()` on home, Services, every service page and Contact. Service pages keep their own step titles under the shared names.
+- One call to action: `PRIMARY_CTA` ("Book a discovery call") is the default for `button()`, the header and the closing banner. The contact form's button is "Send a project brief"; "See the work" is the text link.
+- Each FAQ question lives in one place. Service pages add a "How long will it take?" answer built from their packages' timelines.
+- The build writes `robots.txt` (open to search and AI crawlers) and `sitemap.xml`, and every page has a canonical URL. Structured data: Organization on home, Service and FAQPage on service pages, FAQPage on FAQ and Pricing, Article on journal notes. `SITE_URL` in `src/layout.py` sets the domain.
 
 ## Content and launch notes
 

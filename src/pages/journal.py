@@ -1,8 +1,15 @@
 """Journal overview and article pages."""
 
-from components import arrow, art, article_cards, cta, label
-from layout import page
+from datetime import date
+
+from components import arrow, art, article_cards, cta, label, PRIMARY_CTA
+from layout import SITE_URL, page
 from content import ARTICLES
+
+
+def byline(a):
+    day = date.fromisoformat(a['published'])
+    return f'<p class="byline">By {a["author"]} · <time datetime="{a["published"]}">{day.day} {day:%B %Y}</time></p>'
 
 
 def build():
@@ -40,6 +47,7 @@ def build():
                 {label(a["category"]+" / A PIXELTEC STUDIO NOTE")}
                 <h1>{a["title"]}</h1>
                 <p>{a["intro"]}</p>
+                {byline(a)}
             </section>
             <div class="article-wide-art blue">
                 {art(a["art"])}
@@ -52,11 +60,23 @@ def build():
                 <article>
                     {sections}
                     <div class="article-end">Have a similar challenge? 
-                        <a href="/contact/">Let’s talk it through {arrow()}</a>
+                        <a href="/contact/">{PRIMARY_CTA} {arrow()}</a>
                     </div>
                 </article>
             </div>{cta()}
             ''',
             '/journal/',
             desc=a['intro'],
+            schema=[
+                {
+                    '@context': 'https://schema.org',
+                    '@type': 'Article',
+                    'headline': a['title'],
+                    'description': a['intro'],
+                    'datePublished': a['published'],
+                    'author': {'@type': 'Organization', 'name': 'Pixeltec', 'url': SITE_URL + '/'},
+                    'publisher': {'@type': 'Organization', 'name': 'Pixeltec', 'url': SITE_URL + '/'},
+                    'mainEntityOfPage': f"{SITE_URL}/journal/{a['slug']}/",
+                }
+            ],
         )

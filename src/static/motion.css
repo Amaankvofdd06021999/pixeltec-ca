@@ -49,10 +49,6 @@
   transform-origin: top;
   transform: scaleY(var(--chapter-progress, 0));
 }
-.process-chapter .chapter-art {
-  transform: translateY(var(--chapter-y, 0px));
-  transition: transform 0.12s linear;
-}
 .story-scene.active[data-scene="1"] .sketch {
   animation: interface-float 5s ease-in-out infinite;
 }
@@ -118,7 +114,6 @@
   opacity: 1;
   translate: none;
 }
-.no-motion .chapter-art,
 .no-motion .banner-doodle {
   transform: none !important;
   translate: none !important;
@@ -126,9 +121,6 @@
 @media (max-width: 800px) {
   .process-chapter:after {
     display: none;
-  }
-  .process-chapter .chapter-art {
-    transform: none !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -285,8 +285,8 @@ summary:focus-visible {
   opacity: 1;
 }
 .story {
-  height: 230vh;
-  min-height: 1450px;
+  height: calc(var(--steps, 3) * 77vh);
+  min-height: calc(var(--steps, 3) * 480px);
   background: var(--yellow);
   position: relative;
   border-block: 1px solid var(--line);
@@ -556,35 +556,6 @@ summary:focus-visible {
   font-size: 10px;
   line-height: 1.6;
   margin-top: 35px;
-}
-.ai-section {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 8vw;
-}
-.ai-art {
-  position: relative;
-}
-.ai-art > .aside {
-  position: absolute;
-  bottom: 8%;
-  left: 5%;
-}
-.ai-section h2 {
-  font-size: clamp(60px, 5.8vw, 88px);
-}
-.ai-section p {
-  margin-top: 25px;
-  font-size: 14px;
-  max-width: 480px;
-}
-.ai-lines {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-  padding: 25px 0 30px;
-  font-size: 12px;
 }
 .article-grid {
   display: grid;
@@ -895,6 +866,33 @@ details > p {
 .step-grid .step-no {
   font-size: 40px;
 }
+.step-grid .step-name {
+  display: block;
+  margin-top: 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.step-grid .step-name + h3 {
+  margin-top: 8px;
+}
+.service-answer {
+  font-size: 14px;
+  font-weight: 600;
+}
+.byline {
+  margin-top: 18px;
+  font-size: 13px;
+  color: #425176;
+}
+.faq-more {
+  margin-top: 36px;
+  font-size: 14px;
+}
+.home-process .step-grid {
+  margin-top: 40px;
+}
 .step-grid h3 {
   font-size: 22px;
   margin: 20px 0 15px;
@@ -980,16 +978,14 @@ details > p {
   gap: 8vw;
   align-items: center;
 }
-.chapter-art {
-  position: relative;
-}
-.chapter-art > .aside {
-  position: absolute;
-  bottom: 0;
-  left: 15%;
-}
 .process-chapter h2 {
   font-size: 70px;
+}
+.process-chapter.text-only {
+  grid-template-columns: minmax(0, 860px);
+}
+.process-chapter.text-only:after {
+  display: none;
 }
 .process-chapter > div > p {
   font-size: 14px;
@@ -1585,8 +1581,8 @@ legend {
     margin: 8px 0 0;
   }
   .story {
-    height: 240vh;
-    min-height: 1600px;
+    height: calc(var(--steps, 3) * 80vh);
+    min-height: calc(var(--steps, 3) * 530px);
   }
   .story-sticky {
     height: 100svh;
@@ -1703,32 +1699,6 @@ legend {
   .small-note {
     font-size: 9px;
     margin-top: 24px;
-  }
-  .ai-section {
-    display: flex;
-    flex-direction: column-reverse;
-    gap: 25px;
-  }
-  .ai-section h2 {
-    font-size: 55px;
-  }
-  .ai-section p {
-    font-size: 13px;
-    margin-top: 24px;
-  }
-  .ai-lines {
-    font-size: 11px;
-    gap: 12px;
-    padding: 23px 0;
-  }
-  .ai-art {
-    width: 100%;
-    max-width: 400px;
-    align-self: center;
-  }
-  .ai-art > .aside {
-    bottom: 4%;
-    left: 5%;
   }
   .article-grid {
     grid-template-columns: 1fr;
@@ -1975,11 +1945,6 @@ legend {
   }
   .process-chapter > div > p {
     font-size: 13px;
-  }
-  .chapter-art {
-    width: 100%;
-    max-width: 370px;
-    margin: 0 auto 20px;
   }
   .role-grid {
     gap: 23px;
@@ -2231,9 +2196,6 @@ legend {
     grid-template-columns: 1fr 1fr;
     gap: 30px;
   }
-  .chapter-art {
-    margin: 0;
-  }
   .role-grid {
     grid-template-columns: 1fr;
     gap: 15px;
@@ -2340,7 +2302,8 @@ and its legs and cable hang into the next section. -----------------------------
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  align-items: center;
+  gap: 10px 24px;
   margin-top: 22px;
 }
 .hero-actions .button {
@@ -2798,11 +2761,12 @@ and its legs and cable hang into the next section. -----------------------------
   font-family: var(--pixel);
   font-weight: 400;
   letter-spacing: 0;
-  text-transform: none;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 .pxw i {
   font-style: normal;
+  text-transform: lowercase;
 }
 h1 .pxw,
 h2 .pxw {
@@ -2856,19 +2820,6 @@ a:hover > span > .arrow {
 }
 .banner-doodle {
   color: var(--paper);
-}
-.ai-lines span {
-  position: relative;
-  padding-left: 20px;
-}
-.ai-lines span:before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.55em;
-  width: 7px;
-  height: 7px;
-  background: var(--ink);
 }
 
 /* Illustrations placed in page heroes and headings. */
@@ -3077,7 +3028,7 @@ a:hover > span > .arrow {
   color: var(--paper);
 }
 /* Both amounts are in the HTML; the toggle shows one. Without JavaScript both show. */
-html[data-currency="CAD"] [data-cur="USD"],
+html:not([data-currency="USD"]) [data-cur="USD"],
 html[data-currency="USD"] [data-cur="CAD"] {
   display: none;
 }
@@ -3166,7 +3117,6 @@ html[data-currency="USD"] [data-cur="CAD"] {
   }
 }
 .pkg,
-.bundle,
 .care {
   display: flex;
   flex-direction: column;
@@ -3174,9 +3124,6 @@ html[data-currency="USD"] [data-cur="CAD"] {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 14px;
-}
-.pkg-chosen {
-  border-color: var(--ink);
 }
 .pkg-top {
   display: flex;
@@ -3192,18 +3139,7 @@ html[data-currency="USD"] [data-cur="CAD"] {
   font-weight: 650;
   text-transform: uppercase;
 }
-.chip {
-  display: inline-flex;
-  align-items: center;
-  height: 26px;
-  padding: 0 11px;
-  border-radius: 100px;
-  background: var(--yellow);
-  font-size: 11px;
-  font-weight: 650;
-}
 .pkg h3,
-.bundle h3,
 .care h3 {
   font-size: 26px;
 }
@@ -3241,8 +3177,7 @@ html[data-currency="USD"] [data-cur="CAD"] {
   border-bottom: 2px solid var(--ink);
   transform: rotate(-45deg);
 }
-.pkg .button,
-.bundle .button {
+.pkg .button {
   justify-content: center;
   margin-top: auto;
   padding-top: 26px;
@@ -3250,25 +3185,6 @@ html[data-currency="USD"] [data-cur="CAD"] {
 .pkg .button {
   margin-top: 30px;
   padding: 14px 20px;
-}
-.bundle .button {
-  margin-top: 26px;
-  padding: 14px 20px;
-}
-.bundle-band {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  padding: 34px;
-  background: var(--lavender);
-  border-radius: 22px;
-}
-.bundle .pkg-list {
-  margin-top: 0;
-  padding-top: 0;
-  border: 0;
-  margin-bottom: 24px;
 }
 .sprint-section {
   padding-top: 0;
@@ -3375,7 +3291,6 @@ html[data-currency="USD"] [data-cur="CAD"] {
 }
 @media (max-width: 1000px) {
   .price-panel,
-  .bundle-band,
   .care-grid,
   .deal,
   .sprint {
@@ -3386,9 +3301,6 @@ html[data-currency="USD"] [data-cur="CAD"] {
   }
   .sprint-side {
     align-items: flex-start;
-  }
-  .bundle-band {
-    padding: 20px;
   }
 }
 
@@ -3466,7 +3378,6 @@ h3 {
   line-height: 1.02;
 }
 .story-heading h2,
-.ai-section h2,
 .service-overview h2,
 .related h2,
 .studio-note h2,

@@ -1,6 +1,6 @@
 """Studio page."""
 
-from components import art, button, cta, label, pixel_word
+from components import arrow, art, button, cta, label, pixel_word
 from layout import page
 
 
@@ -14,7 +14,7 @@ def build():
                 {label('HELLO. WE’RE PIXELTEC.')}
                 <h1>Curious minds.<br>Rolled-up sleeves.</h1>
                 <p>A design and technology studio for people making something that matters. We bring imagination, practical thinking, and a healthy interest in the details.</p>
-                {button('Say hello')}
+                {button()}
             </div>
             {art('mascot')}
             <span class="aside page-note">nice to meet you, by the way.</span>
@@ -52,10 +52,10 @@ def build():
                 <h2>A partner for<br>the whole picture.</h2>
             </div>
             <div>
-                <p>Bring a brief, a challenge, or an idea you haven’t quite figured out. We’ll help define the work, choose the right starting point, and agree how we’ll get there.</p>
-                {button('See how we work','/process/','outline')}
+                <p>Bring the problem, the timing and the budget you’re working with. We’ll help define the work, choose the right starting point, often a one-week Discovery Sprint, and agree how we’ll get there.</p>
+                <a class="underlink" href="/process/">How a project runs {arrow()}</a>
             </div>
-        </section>{cta('A good project<br>starts with hello.') }
+        </section>{cta('A good project<br>starts with hello.')}
         ''',
         '/studio/',
     )

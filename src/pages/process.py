@@ -1,69 +1,84 @@
-"""Process and AI page."""
+"""Process and AI page: the four project steps, drawn as a scroll story, then who does what at each."""
 
 from components import art, cta, label
 from layout import page
+from content import PROCESS
+from illustrations import SKETCHES
+
+# One scene per step in PROCESS: the illustration and its handwritten aside.
+SCENES = [
+    ('idea', 'what if…?'),
+    ('web', 'let’s try it.'),
+    ('systems', 'nuts and bolts.'),
+    ('rocket', 'hello, world.'),
+]
+
+# Who does what at each step: (headline, people lead, AI assists, you get).
+ROLES = [
+    (
+        'What is worth solving?',
+        'Interviews, problem framing, business priorities, scope.',
+        'Research organisation, pattern finding, questions to investigate.',
+        'An agreed scope, first concepts and a fixed quote.',
+    ),
+    (
+        'Make the important calls early.',
+        'Creative direction, user flows, test design, decisions.',
+        'Alternative directions, rough content, prototype scaffolding, organising feedback.',
+        'A chosen direction and a prototype tested with real users.',
+    ),
+    (
+        'Bring the details together.',
+        'Visual craft, architecture, code review, accessibility, QA.',
+        'Repetitive code, component drafts, documentation, test ideas.',
+        'A working product or a complete creative system, reviewed weekly.',
+    ),
+    (
+        'Help it find its feet.',
+        'Launch approval, handover, training, priorities for what comes next.',
+        'Feedback organisation and approved routine automation.',
+        'A considered launch, 30 days of support and an optional care plan.',
+    ),
+]
+
+
+def story():
+    count = len(PROCESS)
+    dots = '<i></i>'.join(
+        f'<span data-story-dot="{i}"{" class=active" if i == 0 else ""}>0{i+1}</span>' for i in range(count)
+    )
+    scenes = ''.join(
+        f'<div class="story-scene{" active" if i == 0 else ""}" data-scene="{i}">{SKETCHES[name]()}<span class="aside">{aside}</span></div>'
+        for i, (name, aside) in enumerate(SCENES)
+    )
+    captions = ''.join(
+        f'<div data-story-copy="{i}"{" class=active" if i == 0 else ""}><span>0{i+1} / {name.upper()}</span><h3>{name}</h3><p>{text}</p></div>'
+        for i, (name, text) in enumerate(PROCESS)
+    )
+    return f'''
+    <section class="story" id="from-scribble" style="--steps: {count}">
+        <div class="story-sticky">
+            <div class="story-heading">
+                {label('GOOD THINGS TAKE SHAPE')}
+                <h2>How a project runs,<br>from sprint to launch.</h2>
+                <div class="story-progress" aria-label="Story progress">{dots}</div>
+                <span class="aside story-aside">Keep scrolling.<br>Watch an idea grow. ↓</span>
+            </div>
+            <div class="story-stage">{scenes}</div>
+            <div class="story-captions">{captions}</div>
+        </div>
+    </section>
+    '''
 
 
 def build():
-    process_steps = [
-        (
-            'Understand',
-            'What is worth solving?',
-            'We meet the people, explore the context, and agree the goals and constraints.',
-            'Interviews, problem framing, business priorities.',
-            'Research organisation, pattern finding, questions to investigate.',
-            'A shared brief and an agreed scope.',
-            'idea',
-        ),
-        (
-            'Explore',
-            'Let’s try a few things.',
-            'We turn the brief into creative directions and early prototypes that you can see and discuss.',
-            'Creative direction, user flows, concept selection.',
-            'Alternative directions, rough content, prototype scaffolding.',
-            'A chosen direction and a testable concept.',
-            'brand',
-        ),
-        (
-            'Validate',
-            'Make the important calls early.',
-            'We use feedback and appropriate user testing to check the assumptions that matter before deepening the build.',
-            'Test design, observation, interpretation, decisions.',
-            'Organising feedback and drafting possible refinements.',
-            'A clearer plan for what to keep, change, or remove.',
-            'web',
-        ),
-        (
-            'Craft & build',
-            'Bring the details together.',
-            'Design and engineering refine the experience, including the less obvious states and technical requirements.',
-            'Visual craft, architecture, code review, accessibility, QA.',
-            'Repetitive code, component drafts, documentation, test ideas.',
-            'A working product or a complete creative system.',
-            'systems',
-        ),
-        (
-            'Launch & evolve',
-            'Help it find its feet.',
-            'We prepare the release, hand over the agreed assets, and discuss what should happen next.',
-            'Launch approval, handover, priorities, quality checks.',
-            'Feedback organisation and approved routine automation.',
-            'A considered launch and a practical way forward.',
-            'rocket',
-        ),
-    ]
-    process_content = ''
-    for i, (name, title, desc, human, ai, out, a) in enumerate(process_steps):
-        process_content += f'''
-        <section class="process-chapter section {"cream" if i%2==0 else "blue"}">
-            <div class="chapter-art">
-                {art(a)}
-                <span class="aside">0{i+1} / {name}</span>
-            </div>
+    chapters = ''
+    for i, ((name, _), (title, human, ai, out)) in enumerate(zip(PROCESS, ROLES)):
+        chapters += f'''
+        <section class="process-chapter text-only section {"cream" if i % 2 == 0 else "blue"}">
             <div>
                 {label(f"0{i+1} / {name.upper()}")}
                 <h2>{title}</h2>
-                <p>{desc}</p>
                 <div class="role-grid">
                     <div><span>✳ PEOPLE LEAD</span>
                         <p>{human}</p>
@@ -83,9 +98,9 @@ def build():
         <section class="wide-hero has-art lavender">
             {label("OUR PROCESS & AI")}
             <h1>More possibilities.<br>The same human care.</h1>
-            <p>Good tools help us move. Good judgement tells us where to go. Here’s how we bring both into the work.</p>
+            <p>Four steps, the same for every service. Good tools help us move. Good judgement tells us where to go.</p>
             {art('motion', 'hero-art')}
-        </section>{process_content}
+        </section>{story()}{chapters}
         <section class="section pink split-note">
             <h2>Clear boundaries.<br>Better collaboration.</h2>
             <div>

@@ -173,8 +173,9 @@ function updateScroll() {
     const r = story.getBoundingClientRect();
     const distance = Math.max(1, story.offsetHeight - vh);
     const progress = clamp(-r.top / distance);
-    const segment = Math.min(2, Math.floor(progress * 3));
-    const local = clamp(progress * 3 - segment);
+    const count = scenes.length;
+    const segment = Math.min(count - 1, Math.floor(progress * count));
+    const local = clamp(progress * count - segment);
     story.dataset.scrollStage = String(segment + 1);
     story.style.setProperty("--story-progress", progress);
     scenes.forEach((s, i) => {
@@ -308,19 +309,26 @@ filterButtons.forEach((button) =>
 const form = $("#contact-form");
 let inquiry = "";
 if (form) {
-  const service = new URLSearchParams(location.search).get("service");
+  const params = new URLSearchParams(location.search);
+  const service = params.get("service");
   const match = $$("[data-service]", form).find((e) => e.dataset.service === service);
   if (match) match.checked = true;
+  // A link from a pricing card or the Discovery Sprint names the package in the brief.
+  let choices = {};
+  try {
+    choices = JSON.parse(form.dataset.choices || "{}");
+  } catch {}
+  const picked = choices[params.get("package") || params.get("offer")] || "";
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
     const data = new FormData(form);
     const selected = data.getAll("services");
-    inquiry = `Hello Pixeltec,\n\nI'm ${data.get("name")}.\nEmail: ${data.get("email")}\nCompany / website: ${data.get("company") || "Not provided"}\n\nI'm interested in: ${selected.join(", ") || "Let’s figure it out together"}.\nBudget: ${data.get("budget")}\nTiming: ${data.get("timing")}\n\n${data.get("message")}\n\nLooking forward to talking,\n${data.get("name")}`;
+    inquiry = `Hello Pixeltec,\n\nI'm ${data.get("name")}.\nEmail: ${data.get("email")}\nCompany / website: ${data.get("company")}\n\nI need: ${selected.join(", ") || "Not sure yet"}.\n${picked ? `Package: ${picked}\n` : ""}Budget: ${data.get("budget")}\nTimeline: ${data.get("timing")}\n\n${data.get("message") || "Happy to explain on a call."}\n\nLooking forward to talking,\n${data.get("name")}`;
     $("#prepared-inquiry").value = inquiry;
     $("#email-draft").href =
       "mailto:hi@pixeltec.ca?subject=" +
-      encodeURIComponent("A new project — " + data.get("name")) +
+      encodeURIComponent("Project brief — " + data.get("name")) +
       "&body=" +
       encodeURIComponent(inquiry);
     $("#inquiry-result").hidden = false;
@@ -352,7 +360,8 @@ function setCurrency(code) {
     localStorage.setItem("pixeltec-currency", code);
   } catch (e) {}
 }
-if (currencyButtons.length) {
+// Every page with a price shows the remembered currency, CAD by default (also without JavaScript).
+if ($("[data-cur]")) {
   let saved = "CAD";
   try {
     saved = localStorage.getItem("pixeltec-currency") || saved;
