@@ -102,7 +102,12 @@ def main():
     dist = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / 'dist'
     if not (dist / 'index.html').is_file():
         sys.exit(f'No build found at {dist}. Run python3 src/build.py first.')
-    pages = {path: parse(path) for path in sorted(dist.rglob('*.html'))}
+    # Search Console verification files (googleXXXX.html) are plain text, not pages.
+    pages = {
+        path: parse(path)
+        for path in sorted(dist.rglob('*.html'))
+        if not re.fullmatch(r'google[0-9a-f]+\.html', path.name)
+    }
     problems = check_css(dist) + check_manifest(dist)
     for path, page in pages.items():
         problems += check_page(dist, path, page, pages)
